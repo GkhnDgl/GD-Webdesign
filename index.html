@@ -330,50 +330,14 @@
     <section id="contact" class="contact-section" aria-labelledby="contact-title">
       <div class="contact-container mx-auto w-full max-w-3xl">
         <div class="contact-header">
-          <span class="section-tag">Kontakt</span>
-          <h2 id="contact-title">Lassen Sie uns über Ihr Projekt sprechen</h2>
-          <p class="section-lead">
-            Haben Sie Fragen oder möchten Sie ein konkretes Projekt anfragen? Füllen Sie einfach das Formular aus. Wir melden uns so bald wie möglich bei Ihnen.
-          </p>
+          <span class="section-tag">Nächster Schritt</span>
+          <h2 id="contact-title">Bereit für einen neuen Auftritt?</h2>
+          <p class="section-lead">Erzählen Sie uns kurz, was Sie vorhaben. Wir besprechen gemeinsam, wie GDesign Ihr Unternehmen online sichtbar machen kann.</p>
         </div>
-
-        <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-          <!-- Required hidden input for Netlify form processing -->
-          <input type="hidden" name="form-name" value="contact" />
-
-          <!-- Honeypot field for spam prevention -->
-          <p class="hidden-field hidden">
-            <label>Don't fill this out if you're human: <input name="bot-field" /></label>
-          </p>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="name">Ihr Name <span class="required" aria-hidden="true">*</span></label>
-              <input type="text" id="name" name="name" required autocomplete="name" placeholder="z. B. Max Mustermann" />
-            </div>
-
-            <div class="form-group">
-              <label for="email">E-Mail-Adresse <span class="required" aria-hidden="true">*</span></label>
-              <input type="email" id="email" name="email" required autocomplete="email" placeholder="max@beispiel.de" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="subject">Betreff / Anliegen</label>
-            <input type="text" id="subject" name="subject" autocomplete="off" placeholder="z. B. Neue Website für mein Unternehmen" />
-          </div>
-
-          <div class="form-group">
-            <label for="message">Ihre Nachricht <span class="required" aria-hidden="true">*</span></label>
-            <textarea id="message" name="message" rows="5" required placeholder="Beschreiben Sie kurz Ihr Vorhaben, Ihre Wünsche oder Fragen..."></textarea>
-          </div>
-
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary btn-submit" disabled>Nachricht senden</button>
-            <p class="form-unavailable-note" role="status"><span data-contact-unavailable>Das Online-Formular ist auf dem aktuellen Website-Hosting noch nicht für den Empfang eingerichtet. Bitte senden Sie Ihre Anfrage direkt per E-Mail.</span> <a href="kontakt.html#direct-contact"><span data-contact-unavailable-link>Direktkontakt per E-Mail</span></a></p>
-            <p class="form-privacy-note">Ihre Angaben werden zur Bearbeitung Ihrer Anfrage verwendet. Weitere Informationen finden Sie in der <a href="datenschutz.html" class="form-privacy-link">Datenschutzerklärung</a>.</p>
-          </div>
-        </form>
+        <div class="section-cta-row">
+          <a href="kontakt.html" class="btn btn-primary">Projekt besprechen</a>
+          <a href="projekte.html" class="btn btn-secondary">Projekte entdecken</a>
+        </div>
       </div>
     </section>
   </main>
