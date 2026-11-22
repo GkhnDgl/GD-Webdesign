@@ -98,7 +98,7 @@ npx serve .
 
 The public agency website provides a short, non-binding enquiry form. Only a name, email address, and message are required; detailed business, branding, content, and asset information is collected only after a contract has been agreed.
 
-The repository is currently published through GitHub Pages. GitHub Pages does not process Netlify Forms, so the existing Netlify form markup must not be treated as a working submission endpoint on the current host. Until the M1.4 hosting migration and a real form receiver have been verified, use the direct contact option on the contact page. Never display a success state unless the configured host confirms receipt.
+The repository is currently published through GitHub Pages. GitHub Pages does not process Netlify Forms, so the existing Netlify form markup must not be treated as a working submission endpoint on the current host. Both public form submit buttons are disabled while GitHub Pages is the active host. The pages display this limitation and link to direct email contact. Enable a form only after the selected host/provider is configured and an actual test submission has been received and verified. Never display a success state unless the configured host confirms receipt.
 
 Post-contract onboarding is a separate workflow and is not implemented in this public repository. It is intended to support a personal customer link, authenticated internal iPad-assisted intake, and phone-assisted intake. All three channels should ultimately populate one consistent customer/project data model. Provider selection (Tally, Google Forms, another provider, or a custom solution) remains open for a separate evaluation. Do not store customer submissions or assets in this public repository.
 
