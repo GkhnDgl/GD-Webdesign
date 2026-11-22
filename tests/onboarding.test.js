@@ -20,6 +20,9 @@ test('Public contact form requires only name, email and message', () => {
   }
   assert.match(html, /unverbindlich/i);
   assert.match(html, /mailto:/);
+  assert.match(form, /type="submit"[^>]*disabled/);
+  assert.ok(html.includes('data-contact-unavailable'));
+  assert.ok(html.includes('data-contact-unavailable-link'));
 });
 
 test('Public pages do not link to a detailed onboarding journey', () => {
@@ -40,6 +43,8 @@ test('German and English locale files have matching key hierarchies', () => {
     value[key] && typeof value[key] === 'object' && !Array.isArray(value[key]) ? keys(value[key]) : typeof value[key]
   ]);
   assert.deepEqual(keys(de), keys(en));
+  assert.ok(de.contact.unavailable_notice && en.contact.unavailable_notice);
+  assert.ok(de.contact.unavailable_link && en.contact.unavailable_link);
 });
 
 test('Existing public navigation and showcase remain linked to the contact journey', () => {
@@ -49,6 +54,10 @@ test('Existing public navigation and showcase remain linked to the contact journ
   assert.ok(index.includes('id="template-showcase"'));
   assert.ok(index.includes('href="kontakt.html"'));
   assert.ok(projects.includes('href="kontakt.html"'));
+  const homeForm = index.slice(index.indexOf('<form'), index.indexOf('</form>') + 7);
+  assert.equal((homeForm.match(/required/g) || []).length, 3);
+  assert.ok(homeForm.includes('disabled'));
+  assert.ok(homeForm.includes('data-contact-unavailable'));
   assert.ok(contact.includes('id="direct-contact"'));
   assert.ok(contact.includes('href="mailto:'));
 });
