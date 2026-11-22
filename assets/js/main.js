@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'nav.about': ['.nav-list a[href="#about"]', '.footer-nav-group a[href="#about"]'],
     'nav.contact': ['.nav-list a[href="#contact"]', '.footer-nav-group a[href="#contact"]'],
     'nav.cta': ['.nav-cta'],
-    'hero.badge': ['.hero-content > .badge'],
+    'hero.badge': ['.hero-copy > .badge'],
     'hero.title': ['#hero-title'],
     'hero.subtitle': ['.hero-description'],
     'hero.primary': ['.hero-actions .btn-primary'],
