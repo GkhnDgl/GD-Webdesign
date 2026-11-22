@@ -94,13 +94,11 @@
     "lead": "Your enquiry is non-binding. Your name, email address, and a short message are enough — we will discuss any further details personally.",
     "name": "Your Name",
     "email": "Email Address",
-    "subject": "Subject / Topic",
     "message": "Your Message",
     "submit": "Send Message",
     "placeholders": {
       "name": "e.g. John Doe",
       "email": "john@example.com",
-      "subject": "e.g. New website for my business",
       "message": "Briefly describe your project, requirements, or questions..."
     },
     "privacy_prefix": "Your details will be used to respond to your enquiry. Read our",
