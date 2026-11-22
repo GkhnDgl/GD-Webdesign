@@ -99,13 +99,15 @@
     "placeholders": {
       "name": "e.g. John Doe",
       "email": "john@example.com",
-      "message": "Briefly describe your project, requirements, or questions..."
+      "message": "Briefly describe your project, requirements, or questions...",
+      "subject": "e.g. New website for my business"
     },
     "privacy_prefix": "Your details will be used to respond to your enquiry. Read our",
     "privacy_link": "privacy policy",
     "privacy_suffix": " for more information.",
     "unavailable_notice": "The online form is not yet configured to receive enquiries on the current website host. Please contact us directly by email.",
-    "unavailable_link": "Contact us by email"
+    "unavailable_link": "Contact us by email",
+    "subject": "Subject / Topic"
   },
   "footer": {
     "tagline": "Refined web design and digital brand experiences shaped by aesthetics, performance, and accessible interaction.",
