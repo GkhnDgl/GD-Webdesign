@@ -94,13 +94,11 @@
     "lead": "Ihre Anfrage ist unverbindlich. Name, E-Mail-Adresse und eine kurze Nachricht genügen – alle weiteren Details besprechen wir persönlich.",
     "name": "Ihr Name",
     "email": "E-Mail-Adresse",
-    "subject": "Betreff / Anliegen",
     "message": "Ihre Nachricht",
     "submit": "Nachricht senden",
     "placeholders": {
       "name": "z. B. Max Mustermann",
       "email": "max@beispiel.de",
-      "subject": "z. B. Neue Website für mein Unternehmen",
       "message": "Beschreiben Sie kurz Ihr Vorhaben, Ihre Wünsche oder Fragen..."
     },
     "privacy_prefix": "Ihre Angaben werden zur Bearbeitung Ihrer Anfrage verwendet. Weitere Informationen finden Sie in der",
