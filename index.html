@@ -61,120 +61,82 @@
               <span class="metric-label">Individuell für Ihre Marke</span>
             </div>
             <div class="metric-item">
-              <span class="metric-value">Leistung</span>
-              <span class="metric-label">Schnell und zuverlässig</span>
+              <span class="metric-value">Durchdacht</span>
+              <span class="metric-label">Sorgfältig umgesetzt</span>
             </div>
             <div class="metric-item">
-              <span class="metric-value">Barrierefreiheit</span>
-              <span class="metric-label">Persönliche Betreuung</span>
+              <span class="metric-value">Persönlich</span>
+              <span class="metric-label">Direkter Kontakt</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <div class="studio-marquee" aria-label="Konzeption, Design, Entwicklung und Betreuung">
+      <div class="studio-marquee-track" aria-hidden="true">
+        <span>Konzeption</span><i></i><span>Webdesign</span><i></i><span>Entwicklung</span><i></i><span>Betreuung</span><i></i>
+        <span>Konzeption</span><i></i><span>Webdesign</span><i></i><span>Entwicklung</span><i></i><span>Betreuung</span><i></i>
+      </div>
+    </div>
+
     <!-- Template Showcase Section: Master Template A -->
     <section id="template-showcase" class="showcase-section" aria-labelledby="showcase-title">
       <div class="showcase-container mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="section-header mx-auto w-full max-w-2xl text-center">
-          <span class="section-tag showcase-tag">Ein Einblick in unsere Arbeit</span>
-          <h2 id="showcase-title">So könnte Ihre neue Website aussehen</h2>
+          <span class="section-tag showcase-tag">Live-Vorschau</span>
+          <h2 id="showcase-title">Erleben Sie eine Website in Aktion</h2>
           <p class="section-lead showcase-lead">
-            Entdecken Sie eine interaktive Beispiel-Website. Gestaltung, Inhalte und Funktionen stimmen wir später individuell auf Ihr Unternehmen ab.
+            Sehen Sie dasselbe Website-Konzept auf verschiedenen Geräten. Die Vorschau zeigt eine Beispielseite für einen regionalen Garten- und Handwerksbetrieb.
           </p>
         </div>
 
-        <!-- Interactive Control Bar -->
-        <div class="showcase-controls" role="tablist" aria-label="Template Vorschau Ansichten">
+        <div class="showcase-controls" role="tablist" aria-label="Geräteansicht der Website-Vorschau">
           <button type="button" class="showcase-tab is-active" role="tab" id="tab-desktop" aria-selected="true" aria-controls="view-desktop" tabindex="0">
-            <svg class="tab-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            <span class="tab-label">Desktop-Vorschau</span>
+            <span class="tab-label">Desktop</span>
+          </button>
+          <button type="button" class="showcase-tab" role="tab" id="tab-tablet" aria-selected="false" aria-controls="view-tablet" tabindex="-1">
+            <span class="tab-label">Tablet</span>
           </button>
           <button type="button" class="showcase-tab" role="tab" id="tab-mobile" aria-selected="false" aria-controls="view-mobile" tabindex="-1">
-            <svg class="tab-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-            <span class="tab-label">Mobile Ansicht</span>
+            <span class="tab-label">Smartphone</span>
           </button>
         </div>
 
-        <!-- Showcase Stage / Tab Panels -->
-        <div class="showcase-stage">
-          <!-- Panel 1: Desktop Viewport Mockup -->
+        <div class="showcase-stage project-preview-stage">
           <div id="view-desktop" class="showcase-panel is-active" role="tabpanel" aria-labelledby="tab-desktop" tabindex="0">
-            <div class="browser-frame">
+            <div class="browser-frame project-browser-frame">
               <div class="browser-header">
-                <div class="browser-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-                <div class="browser-address-bar">
-                  <span class="browser-security-lock" aria-hidden="true">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                  </span>
-                  <span class="browser-url">www.meisterbetrieb-gartenbau.example</span>
-                </div>
-                <div class="browser-badge">Performance-orientiert</div>
+                <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="browser-address-bar"><span class="browser-url">Ihre Beispiel-Website · Desktop</span></div>
+                <div class="browser-badge">Live-Vorschau</div>
               </div>
               <div class="browser-viewport">
-                <iframe
-                  class="desktop-preview-frame"
-                  src="templates/one-pager-boilerplate/index.html"
-                  title="Live desktop preview of the Master Template A homepage"
-                  loading="lazy"></iframe>
+                <iframe class="desktop-preview-frame" src="templates/one-pager-boilerplate/index.html" title="Interaktive Desktop-Vorschau des GDesign Branchenkonzepts" loading="lazy"></iframe>
               </div>
             </div>
           </div>
 
-          <!-- Panel 2: Mobile Viewport Mockup -->
+          <div id="view-tablet" class="showcase-panel hidden" role="tabpanel" aria-labelledby="tab-tablet" tabindex="0">
+            <div class="tablet-frame" aria-label="Tablet-Vorschau">
+              <div class="tablet-camera" aria-hidden="true"></div>
+              <iframe src="templates/one-pager-boilerplate/index.html" title="Interaktive Tablet-Vorschau des GDesign Branchenkonzepts" loading="lazy"></iframe>
+            </div>
+          </div>
+
           <div id="view-mobile" class="showcase-panel hidden" role="tabpanel" aria-labelledby="tab-mobile" tabindex="0">
-            <div class="phone-frame">
+            <div class="phone-frame project-phone-frame">
               <div class="phone-notch" aria-hidden="true"></div>
               <div class="phone-viewport">
-              <iframe
-                class="phone-preview-frame"
-                src="templates/one-pager-boilerplate/index.html"
-                title="Live mobile preview of the Master Template A homepage"
-                loading="lazy"></iframe>
+                <iframe class="phone-preview-frame" src="templates/one-pager-boilerplate/index.html" title="Interaktive Smartphone-Vorschau des GDesign Branchenkonzepts" loading="lazy"></iframe>
+              </div>
             </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Spec Feature Pillars -->
-        <div class="showcase-meta-grid">
-          <div class="showcase-feature-card">
-            <div class="feature-card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            </div>
-            <h4 class="showcase-feature-title">Schnell und durchdacht</h4>
-            <p class="showcase-feature-desc">Eine moderne technische Basis sorgt für kurze Ladezeiten und eine zuverlässige Nutzung.</p>
-          </div>
-
-          <div class="showcase-feature-card">
-            <div class="feature-card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h4 class="showcase-feature-title">Einfach zu bedienen</h4>
-            <p class="showcase-feature-desc">Eine klare Struktur hilft Ihren Besuchern, schnell die richtigen Informationen zu finden.</p>
-          </div>
-
-          <div class="showcase-feature-card">
-            <div class="feature-card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-            </div>
-            <h4 class="showcase-feature-title">Individuell gestaltet</h4>
-            <p class="showcase-feature-desc">Farben, Bildsprache und Inhalte richten wir auf Ihre Marke und Ihre Kunden aus.</p>
           </div>
         </div>
 
-        <!-- Showcase Actions / Live Demo Link -->
         <div class="showcase-actions">
-          <a href="templates/one-pager-boilerplate/index.html" class="btn btn-primary showcase-btn-demo" target="_blank" rel="noopener noreferrer">
-            <span>Live-Demo im Vollbild öffnen</span>
-            <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-          <a href="kontakt.html" class="btn btn-secondary showcase-btn-contact">
-            Template für Ihr Unternehmen anfragen
-          </a>
+          <a href="templates/one-pager-boilerplate/index.html" class="btn btn-primary showcase-btn-demo" target="_blank" rel="noopener noreferrer">Beispiel-Website im Vollbild öffnen</a>
+          <a href="kontakt.html" class="btn btn-secondary showcase-btn-contact">Ein ähnliches Projekt besprechen</a>
         </div>
       </div>
     </section>
