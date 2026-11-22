@@ -40,7 +40,23 @@ Important distinctions:
 - GitHub Pages does not apply Netlify-specific settings from `netlify.toml`. Validate headers, redirects, caching, and form handling on Netlify itself.
 - Do not claim a production migration is complete based only on a green CI or deploy job.
 
-## 3. Internal dashboard
+
+## 3. Public lead capture and post-contract onboarding
+
+The public agency website is responsible only for the agency showcase and low-friction, non-binding enquiries. The public contact form asks only for a name, email address, and short message. It must not collect detailed customer onboarding data from prospects.
+
+Detailed onboarding starts only after a contract has been agreed. It is a separate customer/project workflow and must support three equivalent intake channels:
+- A personal link the customer can complete independently.
+- Authenticated internal intake during an in-person meeting, for example on an iPad.
+- Phone-assisted intake, with the agency owner recording the customer's answers.
+
+All channels should populate one consistent, provider-independent customer/project data model. The data model should cover customer/contact details, agreed package and contract status, business description and services, audience and website goals, branding, assets, page content, project planning, open questions, and approval status. This is a target model, not an implemented database.
+
+Provider selection remains open. Evaluate hosted form providers and a custom implementation against privacy/data-processing terms, storage location, access control, file handling, portability, dashboard integration, cost, and administrative effort before the first pilot. Do not store customer submissions or private assets in this public repository. AI-assisted intake or copywriting is a later extension; customer confirmation is required before information becomes binding project data.
+
+The private dashboard owns authenticated internal intake and subsequent customer operations. The public website must not expose an internal admin workflow or detailed onboarding form.
+
+## 4. Internal dashboard
 
 The dashboard is a separate private application, not an admin route in the public agency website.
 
@@ -69,7 +85,7 @@ The dashboard is a separate private application, not an admin route in the publi
 
 Provider choice, plan limits, pricing, data-processing agreements, retention, backups, and security settings must be checked before production use.
 
-## 4. Lead acquisition workflow and safeguards
+## 5. Lead acquisition workflow and safeguards
 
 The intended assisted workflow is:
 1. Research a local business and its publicly accessible website.
@@ -83,7 +99,7 @@ The intended assisted workflow is:
 
 Do not build indiscriminate scraping or automated cold-email campaigns. Before any outreach automation is enabled, verify the applicable legal basis, channel-specific marketing rules, data minimization, retention, and opt-out handling. The tool must not send messages or make external commitments without explicit approval.
 
-## 5. Customer website operating model
+## 6. Customer website operating model
 
 - Create a private GitHub repository and an independent Netlify project when a real customer project begins.
 - Initialize the customer repository from the approved client-neutral master template; never place real customer data back into the shared master template.
@@ -91,7 +107,7 @@ Do not build indiscriminate scraping or automated cold-email campaigns. Before a
 - Initially perform domain provisioning, project setup, and deployment manually with a documented checklist. Automate only after the manual workflow has been proven.
 - Keep each customer's deployment, environment variables, domain configuration, and access independent.
 
-## 6. Automation and approval policy
+## 7. Automation and approval policy
 
 Start with human-reviewed assistance. Require explicit confirmation before:
 - changing repository visibility or permissions;
@@ -103,7 +119,7 @@ Start with human-reviewed assistance. Require explicit confirmation before:
 
 Log important actions and their actor, timestamp, target, and result. Never report an action as successful until the provider confirms it.
 
-## 7. Delivery sequence
+## 8. Delivery sequence
 
 The roadmap defines the staged delivery:
 - **M1.4:** migrate the agency website from GitHub Pages to Netlify and make the source repository private after verification and approval.

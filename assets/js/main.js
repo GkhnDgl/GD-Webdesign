@@ -449,12 +449,6 @@ document.addEventListener('DOMContentLoaded', () => {
         setPageEl('#kontakt-title', locale.kontakt_page.title);
         setPageEl('.kontakt-hero-lead', locale.kontakt_page.lead);
         setPageEl('#contact-form-title', locale.kontakt_page.form_title);
-        setPageEl('label[for="project-type"]', locale.kontakt_page.project_type_label);
-        setPageEl('label[for="budget"]', locale.kontakt_page.budget_label);
-        setPageEl('label[for="timeline"]', locale.kontakt_page.timeline_label);
-        const ptInput = document.querySelector('#project-type'); if (ptInput) ptInput.placeholder = locale.kontakt_page.project_type_placeholder;
-        const budgetInput = document.querySelector('#budget'); if (budgetInput) budgetInput.placeholder = locale.kontakt_page.budget_placeholder;
-        const timelineInput = document.querySelector('#timeline'); if (timelineInput) timelineInput.placeholder = locale.kontakt_page.timeline_placeholder;
         setPageEl('#faq .section-tag', locale.kontakt_page.faq_tag);
         setPageEl('#faq-title', locale.kontakt_page.faq_title);
         document.querySelectorAll('.faq-item').forEach((item, i) => {
@@ -529,6 +523,13 @@ document.addEventListener('DOMContentLoaded', () => {
         languageButton.setAttribute('aria-label', language === 'de' ? locale.accessibility.switch_to_english : locale.accessibility.switch_to_german);
         languageButton.setAttribute('aria-pressed', String(language === 'en'));
       }
+
+      document.querySelectorAll('[data-contact-unavailable]').forEach((element) => {
+        element.textContent = locale.contact.unavailable_notice;
+      });
+      document.querySelectorAll('[data-contact-unavailable-link]').forEach((element) => {
+        element.textContent = locale.contact.unavailable_link;
+      });
 
       const placeholders = locale.contact.placeholders;
       Object.entries(placeholders).forEach(([field, value]) => {

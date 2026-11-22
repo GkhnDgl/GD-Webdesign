@@ -359,7 +359,7 @@
 
           <div class="form-group">
             <label for="subject">Betreff / Anliegen</label>
-            <input type="text" id="subject" name="subject" placeholder="z. B. Neue Website für mein Unternehmen" />
+            <input type="text" id="subject" name="subject" autocomplete="off" placeholder="z. B. Neue Website für mein Unternehmen" />
           </div>
 
           <div class="form-group">
@@ -368,10 +368,9 @@
           </div>
 
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary btn-submit">Nachricht senden</button>
-            <p class="form-privacy-note">
-              Mit dem Absenden stimmen Sie zu, dass Ihre Angaben zur Kontaktaufnahme verwendet werden. Weitere Informationen finden Sie in der <a href="datenschutz.html" class="form-privacy-link">Datenschutzerklärung</a>.
-            </p>
+            <button type="submit" class="btn btn-primary btn-submit" disabled>Nachricht senden</button>
+            <p class="form-unavailable-note" role="status"><span data-contact-unavailable>Das Online-Formular ist auf dem aktuellen Website-Hosting noch nicht für den Empfang eingerichtet. Bitte senden Sie Ihre Anfrage direkt per E-Mail.</span> <a href="kontakt.html#direct-contact"><span data-contact-unavailable-link>Direktkontakt per E-Mail</span></a></p>
+            <p class="form-privacy-note">Ihre Angaben werden zur Bearbeitung Ihrer Anfrage verwendet. Weitere Informationen finden Sie in der <a href="datenschutz.html" class="form-privacy-link">Datenschutzerklärung</a>.</p>
           </div>
         </form>
       </div>

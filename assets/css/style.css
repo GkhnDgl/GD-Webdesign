@@ -963,6 +963,9 @@ section { padding-block: clamp(4rem, 7vw, 6.5rem); }
   border-color: var(--brand-champagne-ink);
   box-shadow: 0 0 0 3px rgb(114 91 63 / .18);
 }
+.form-unavailable-note { margin-top: 1rem; padding: 1rem; border: 1px solid #D8D0C4; border-radius: .5rem; color: var(--brand-midnight); font-size: .9rem; line-height: 1.6; }
+.form-unavailable-note a { color: var(--brand-midnight); font-weight: 700; text-decoration: underline; }
+.btn-submit:disabled { opacity: .6; cursor: not-allowed; }
 .form-privacy-note { color: #4B5563; line-height: 1.65; }
 .form-privacy-link {
   color: var(--brand-midnight);
