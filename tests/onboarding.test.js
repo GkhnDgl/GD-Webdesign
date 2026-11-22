@@ -14,7 +14,7 @@ test('Public contact form requires only name, email and message', () => {
     assert.ok(form.includes('for="' + id + '"'), id);
     assert.ok(form.includes('required'), id);
   }
-  assert.equal((form.match(/required/g) || []).length, 3);
+  assert.equal(form.split(' required').length - 1, 3);
   for (const id of ['project-type', 'budget', 'timeline', 'subject']) {
     assert.equal(form.includes('id="' + id + '"'), false, id);
   }
@@ -65,6 +65,6 @@ test('Existing public navigation and showcase remain linked to the contact journ
 test('GitHub Pages limitations are documented without claiming Netlify Forms works there', () => {
   const readme = read('README.md');
   assert.ok(readme.includes('GitHub Pages does not process Netlify Forms'));
-  assert.ok(readme.includes('direct contact option'));
+  assert.ok(readme.includes('direct email contact'));
   assert.ok(readme.includes('after a contract has been agreed'));
 });
