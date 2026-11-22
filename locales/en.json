@@ -91,7 +91,7 @@
   "contact": {
     "tag": "Contact",
     "title": "Let's discuss your project",
-    "lead": "Have questions or want to request a project quote? Simply fill out the form below. We will get back to you as soon as possible.",
+    "lead": "Your enquiry is non-binding. Your name, email address, and a short message are enough — we will discuss any further details personally.",
     "name": "Your Name",
     "email": "Email Address",
     "subject": "Subject / Topic",
@@ -105,7 +105,9 @@
     },
     "privacy_prefix": "Your details will be used to respond to your enquiry. Read our",
     "privacy_link": "privacy policy",
-    "privacy_suffix": " for more information."
+    "privacy_suffix": " for more information.",
+    "unavailable_notice": "The online form is not yet configured to receive enquiries on the current website host. Please contact us directly by email.",
+    "unavailable_link": "Contact us by email"
   },
   "footer": {
     "tagline": "Refined web design and digital brand experiences shaped by aesthetics, performance, and accessible interaction.",
@@ -265,7 +267,7 @@
     "hero_badge": "Get in touch",
     "title": "Request your project",
     "form_title": "Submit Project Enquiry",
-    "lead": "Tell us about your project — we will coordinate the next step with you.",
+    "lead": "Your enquiry is non-binding. Your name, email address, and a short message are enough — we will discuss any further details personally.",
     "project_type_label": "Project type",
     "project_type_placeholder": "e.g. New website, redesign, landing page",
     "budget_label": "Budget (optional)",
