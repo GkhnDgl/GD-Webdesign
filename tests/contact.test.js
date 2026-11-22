@@ -15,7 +15,10 @@ test('Public contact form requires only name, email and message', () => {
     assert.ok(form.includes('required'), id);
   }
   assert.equal(form.split(' required').length - 1, 3);
-  for (const id of ['project-type', 'budget', 'timeline', 'subject']) {
+  assert.ok(form.includes('id="subject"'));
+  assert.ok(form.includes('name="subject"'));
+  assert.equal(/id="subject"[^>]*required/.test(form), false, 'subject remains optional');
+  for (const id of ['project-type', 'budget', 'timeline']) {
     assert.equal(form.includes('id="' + id + '"'), false, id);
   }
   assert.match(html, /unverbindlich/i);
@@ -57,6 +60,8 @@ test('Existing public navigation and showcase remain linked to the contact journ
   const homeForm = index.slice(index.indexOf('<form'), index.indexOf('</form>') + 7);
   const requiredControls = homeForm.split('\n').filter((line) => /<(input|textarea)/.test(line) && line.includes(' required')).length;
   assert.equal(requiredControls, 3);
+  assert.ok(homeForm.includes('id="subject"'));
+  assert.equal(/id="subject"[^>]*required/.test(homeForm), false);
   assert.ok(homeForm.includes('disabled'));
   assert.ok(homeForm.includes('data-contact-unavailable'));
   assert.ok(contact.includes('id="direct-contact"'));
