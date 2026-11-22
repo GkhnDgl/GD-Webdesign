@@ -94,6 +94,19 @@ npx serve .
 - The GitHub source repository is intended to become private before production launch, after confirming Netlify's GitHub integration still has the required least-privilege access. The deployed agency website remains public.
 - Do not disable GitHub Pages until the Netlify deployment, production domain, HTTPS, and critical user journeys have been verified and accepted.
 
+## Customer onboarding delivery
+
+`onboarding.html` is separate from the general enquiry forms. Its fields describe a Master Template A project; they stay in the browser until submission and are not saved locally or committed to this repository. The published GitHub Pages site is static and cannot receive this form (nor process the existing Netlify Forms). The onboarding submit button therefore starts disabled, with an explanation and a link to general contact. JavaScript and a configured receiver are required; disabling JavaScript does not send anything.
+
+Before accepting real submissions, a maintainer must:
+
+1. Select and approve a suitable provider or server-side receiver and hosting arrangement. GitHub Pages alone cannot provide one. Review data processing, retention, access, deletion, privacy notices, and any provider agreement; the existing legal text is a placeholder and needs professional review. Do not send customer details to an unapproved destination.
+2. Deploy an HTTPS receiver on the **same origin** as the page (for example via a hosting platform's server-side route or a same-origin reverse proxy). It must accept a `POST` with URL-encoded named fields, validate required fields and consent on the server, protect against abuse and cross-site requests, and store or deliver data privately. Client validation is not a security boundary. Protect any provider credentials on the server, never in the repository or page.
+3. Configure the receiver to return a successful HTTP status and JSON `{"accepted":true}` only after it has actually accepted the submission. Errors must return a non-success status or no positive acknowledgement. Redirects, malformed responses, network failures, and other responses are treated as unconfirmed; entries remain on the page. A failed confirmation can be ambiguous, so check the receiver before retrying to avoid duplicate enquiries.
+4. Set `data-endpoint` on `#onboarding-form` in `onboarding.html` to the approved same-origin route (for example `api/onboarding`, relative to the page). The empty default, invalid URLs, and cross-origin URLs keep submission disabled. Preserve the existing `connect-src 'self'` CSP, and verify HTTPS, delivery, failure handling, privacy, and browser behavior on the actual host before enabling it publicly.
+
+No file upload control or file storage is included. Customers can indicate whether images or a logo exist; arrange an agreed secure transfer separately. Do not add an upload control until a real approved receiver supports private file storage and server-side file type, size, and malware checks, with corresponding client-side usability validation and updated privacy information. Do not store submissions or customer assets in this public repository.
+
 ## GDesign Bespoke Heritage Brand
 
 The agency homepage uses the approved GDesign brand identity:

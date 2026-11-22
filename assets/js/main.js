@@ -270,6 +270,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (typeof value === 'string') selectors.forEach((selector) => setText(selector, value));
       });
 
+      if (locale.onboarding) {
+        document.querySelectorAll('[data-onboarding-text]').forEach((element) => {
+          const value = locale.onboarding[element.getAttribute('data-onboarding-text')];
+          if (typeof value === 'string') element.textContent = value;
+        });
+      }
+
       // Apply the template's gallery translations directly within its own section.
       // Explicit section scoping avoids collisions with other page layouts and ensures
       // the lead copy and all four card descriptions are updated consistently.
@@ -492,7 +499,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       let pageTitle = locale.meta.title;
       let pageDesc = locale.meta.description;
-      if (document.querySelector('#leistungen-hero') && locale.leistungen && locale.leistungen.meta_title) {
+      if (document.querySelector('#onboarding-hero') && locale.onboarding) {
+        pageTitle = locale.onboarding.meta_title;
+        pageDesc = locale.onboarding.meta_description;
+      } else if (document.querySelector('#leistungen-hero') && locale.leistungen && locale.leistungen.meta_title) {
         pageTitle = locale.leistungen.meta_title;
         pageDesc = locale.leistungen.meta_description || pageDesc;
       } else if (document.querySelector('#projekte-hero') && locale.projekte && locale.projekte.meta_title) {
