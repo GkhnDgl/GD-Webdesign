@@ -55,7 +55,8 @@ test('Existing public navigation and showcase remain linked to the contact journ
   assert.ok(index.includes('href="kontakt.html"'));
   assert.ok(projects.includes('href="kontakt.html"'));
   const homeForm = index.slice(index.indexOf('<form'), index.indexOf('</form>') + 7);
-  assert.equal((homeForm.match(/required/g) || []).length, 3);
+  const requiredControls = homeForm.split('\n').filter((line) => /<(input|textarea)/.test(line) && line.includes(' required')).length;
+  assert.equal(requiredControls, 3);
   assert.ok(homeForm.includes('disabled'));
   assert.ok(homeForm.includes('data-contact-unavailable'));
   assert.ok(contact.includes('id="direct-contact"'));
