@@ -96,7 +96,7 @@ npx serve .
 
 ## Customer onboarding delivery
 
-`onboarding.html` is separate from the general enquiry forms. Its fields describe a Master Template A project; they stay in the browser until submission and are not saved locally or committed to this repository. The published GitHub Pages site is static and cannot receive this form (nor process the existing Netlify Forms). The onboarding submit button therefore starts disabled, with an explanation and a link to general contact. JavaScript and a configured receiver are required; disabling JavaScript does not send anything.
+`onboarding.html` is separate from the general enquiry forms. Its fields describe a Master Template A project; they stay in the browser until submission and are not saved locally or committed to this repository. The published GitHub Pages site is static and cannot receive this form (nor process the existing Netlify Forms). The onboarding submit button therefore starts disabled, with an explanation and a link to the direct-contact option. JavaScript and a configured receiver are required; disabling JavaScript does not send anything.
 
 Before accepting real submissions, a maintainer must:
 

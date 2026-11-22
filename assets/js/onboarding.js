@@ -19,19 +19,25 @@ document.addEventListener('DOMContentLoaded', () => {
     unavailable.hidden = true;
   }
 
+  let version = 0;
+  let currentState = '';
   const showStatus = (state) => {
+    currentState = state;
     status.querySelectorAll('[data-state]').forEach((item) => { item.hidden = item.dataset.state !== state; });
   };
   form.addEventListener('invalid', (event) => {
     event.target.setAttribute('aria-invalid', 'true');
   }, true);
   form.addEventListener('input', (event) => {
+    version += 1;
+    if (currentState === 'success' || currentState === 'changed') showStatus('');
     if (event.target.validity && event.target.validity.valid) event.target.removeAttribute('aria-invalid');
   });
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!endpoint || button.disabled || !form.reportValidity()) return;
     button.disabled = true;
+    const submittedVersion = version;
     showStatus('sending');
     try {
       const response = await fetch(endpoint, {
@@ -42,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
         headers: { Accept: 'application/json' }
       });
       if (!response.ok || (await response.json()).accepted !== true) throw new Error('Submission not confirmed');
-      showStatus('success');
+      showStatus(version === submittedVersion ? 'success' : 'changed');
     } catch (_) {
       showStatus('failure');
     } finally {

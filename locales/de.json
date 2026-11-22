@@ -8,7 +8,8 @@
     "required_note": "Pflichtfelder sind mit * gekennzeichnet. Alle anderen Angaben sind optional.",
     "general_contact": "Sie möchten zunächst nur eine allgemeine Anfrage stellen?",
     "entry": "Projektinformationen vorbereiten",
-    "unavailable": "Das Formular kann derzeit nicht übermittelt werden. Bitte nutzen Sie die allgemeine Kontaktseite, um einen sicheren Austausch zu vereinbaren. Ihre Eingaben werden nicht gespeichert.",
+    "unavailable": "Das Formular kann derzeit nicht übermittelt werden. Ihre Eingaben werden nicht gespeichert. Bitte nutzen Sie den Direktkontakt, um einen sicheren Austausch zu vereinbaren.",
+    "direct_contact": "Zum Direktkontakt",
     "business_section": "Unternehmen und Kontakt",
     "business": "Firmen- oder Geschäftsname *",
     "legal_name": "Rechtlicher Name, falls abweichend",
@@ -42,6 +43,7 @@
     "submit": "Projektinformationen senden",
     "sending": "Ihre Angaben werden übermittelt …",
     "success": "Ihre Projektinformationen wurden empfangen. Vielen Dank!",
+    "changed": "Die vorherige Version wurde empfangen. Ihre späteren Änderungen wurden nicht gesendet.",
     "failure": "Die Übermittlung konnte nicht bestätigt werden. Ihre Eingaben bleiben erhalten. Bitte versuchen Sie es erneut oder kontaktieren Sie uns über die Kontaktseite."
   },
   "meta": {

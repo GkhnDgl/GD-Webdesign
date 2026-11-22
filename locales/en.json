@@ -8,7 +8,8 @@
     "required_note": "Required fields are marked with *. All other details are optional.",
     "general_contact": "Would you prefer to make a general enquiry first?",
     "entry": "Prepare project information",
-    "unavailable": "This form cannot currently be submitted. Please use the general contact page to arrange a secure exchange. Your entries are not saved.",
+    "unavailable": "This form cannot currently be submitted. Your entries are not saved. Please use direct contact to arrange a secure exchange.",
+    "direct_contact": "Go to direct contact",
     "business_section": "Business and contact",
     "business": "Business or trading name *",
     "legal_name": "Legal name, if different",
@@ -42,6 +43,7 @@
     "submit": "Send project information",
     "sending": "Sending your information …",
     "success": "Your project information has been received. Thank you!",
+    "changed": "The previous version was received. Your later edits were not sent.",
     "failure": "Delivery could not be confirmed. Your entries are still here. Please try again or reach us through the contact page."
   },
   "meta": {

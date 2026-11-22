@@ -49,7 +49,7 @@
           <p><a href="kontakt.html" data-onboarding-text="general_contact">Sie möchten zunächst nur eine allgemeine Anfrage stellen?</a></p>
         </div>
         <form id="onboarding-form" class="contact-form onboarding-form" method="post" data-endpoint="">
-          <p class="onboarding-notice" id="onboarding-unavailable" role="status" data-onboarding-text="unavailable">Das Formular kann derzeit nicht übermittelt werden. Bitte nutzen Sie die allgemeine Kontaktseite, um einen sicheren Austausch zu vereinbaren. Ihre Eingaben werden nicht gespeichert.</p>
+          <p class="onboarding-notice" id="onboarding-unavailable" role="status"><span data-onboarding-text="unavailable">Das Formular kann derzeit nicht übermittelt werden. Ihre Eingaben werden nicht gespeichert. Bitte nutzen Sie den Direktkontakt, um einen sicheren Austausch zu vereinbaren.</span> <a href="kontakt.html#direct-contact" data-onboarding-text="direct_contact">Zum Direktkontakt</a></p>
           <fieldset>
             <legend data-onboarding-text="business_section">Unternehmen und Kontakt</legend>
             <div class="form-row">
@@ -106,6 +106,7 @@
             <div id="onboarding-status" role="status" aria-live="polite">
               <p class="onboarding-notice" data-state="sending" data-onboarding-text="sending" hidden>Ihre Angaben werden übermittelt …</p>
               <p class="onboarding-notice" data-state="success" data-onboarding-text="success" hidden>Ihre Projektinformationen wurden empfangen. Vielen Dank!</p>
+              <p class="onboarding-notice" data-state="changed" data-onboarding-text="changed" hidden>Die vorherige Version wurde empfangen. Ihre späteren Änderungen wurden nicht gesendet.</p>
               <p class="onboarding-notice" data-state="failure" data-onboarding-text="failure" hidden>Die Übermittlung konnte nicht bestätigt werden. Ihre Eingaben bleiben erhalten. Bitte versuchen Sie es erneut oder kontaktieren Sie uns über die Kontaktseite.</p>
             </div>
           </div>

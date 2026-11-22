@@ -51,13 +51,15 @@ test('Onboarding is linked independently of the existing enquiry forms', () => {
   assert.match(read('index.html'), /name="contact"[^>]*data-netlify="true"/);
   assert.match(read('kontakt.html'), /name="contact-anfrage"[^>]*data-netlify="true"/);
   assert.match(html, /href="kontakt\.html"/);
+  assert.match(html, /href="kontakt\.html#direct-contact"/);
+  assert.match(read('kontakt.html'), /id="direct-contact"[^>]*class="direct-contact-section"/);
 });
 
 function setup(endpoint, response) {
   const handlers = {};
   const button = { disabled: true };
   const unavailable = { hidden: false };
-  const states = ['sending', 'success', 'failure'].map((state) => ({ dataset: { state }, hidden: true }));
+  const states = ['sending', 'success', 'changed', 'failure'].map((state) => ({ dataset: { state }, hidden: true }));
   const status = { querySelectorAll: () => states };
   const form = {
     dataset: { endpoint },
@@ -123,4 +125,17 @@ test('Invalid fields expose and clear their invalid state', () => {
   target.validity.valid = true;
   view.handlers.input({ target });
   assert.equal(attrs['aria-invalid'], undefined);
+});
+
+test('Edits during and after submission do not appear to have been sent', async () => {
+  let resolveResponse;
+  const responseBody = new Promise((resolve) => { resolveResponse = resolve; });
+  const view = setup('api/onboarding', { ok: true, json: () => responseBody });
+  const pending = view.handlers.submit({ preventDefault() {} });
+  view.handlers.input({ target: {} });
+  resolveResponse({ accepted: true });
+  await pending;
+  assert.equal(view.states.find((item) => !item.hidden).dataset.state, 'changed');
+  view.handlers.input({ target: {} });
+  assert.equal(view.states.every((item) => item.hidden), true);
 });
