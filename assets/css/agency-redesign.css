@@ -633,3 +633,163 @@ body { background: var(--brand-ivory); }
   .hero-section.hero-redesign .hero-copy h1,
   .hero-section.hero-redesign #hero-title { animation: none !important; }
 }
+
+
+/* =========================================================
+   Hero composition correction — balanced spacing and device
+   mockups that stay fully inside their presentation stage.
+   ========================================================= */
+.hero-section.hero-redesign {
+  min-height: 0;
+  align-items: center;
+}
+.hero-redesign .hero-container {
+  max-width: 84rem;
+  grid-template-columns: minmax(19rem, .9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 4vw, 4.25rem);
+  padding-block: clamp(3.25rem, 6vh, 5.25rem);
+}
+.hero-redesign .hero-copy {
+  max-width: 38rem;
+}
+.hero-redesign .hero-copy h1 {
+  max-width: 11ch;
+  font-size: clamp(3.15rem, 5.15vw, 5.45rem);
+  line-height: 1.01;
+}
+.hero-redesign .hero-description {
+  max-width: 33rem;
+}
+.hero-redesign .hero-art {
+  width: 100%;
+  max-width: 46rem;
+  justify-self: end;
+  padding: 2.5rem 0 3.25rem;
+  margin: 0;
+}
+.hero-redesign .hero-art-note {
+  top: .35rem;
+  right: 3.5rem;
+}
+.hero-redesign .hero-browser {
+  width: calc(100% - 5.25rem);
+  margin-right: auto;
+  transform: perspective(1400px) rotateY(-3deg) rotateX(1deg);
+  transform-origin: center center;
+}
+.hero-redesign .hero-browser-screen {
+  height: clamp(22rem, 31vw, 30rem);
+}
+.hero-redesign .hero-phone {
+  right: .35rem;
+  bottom: .35rem;
+  width: clamp(8rem, 9.2vw, 9.25rem);
+  padding: .38rem;
+  border-radius: 1.55rem;
+  transform: rotate(2deg);
+}
+.hero-redesign .hero-phone iframe {
+  top: .38rem;
+  left: .38rem;
+  width: 390px;
+  height: 820px;
+  transform: scale(calc(100cqw / 390));
+  transform-origin: top left;
+  border-radius: 1.12rem;
+}
+.hero-redesign .hero-art-caption {
+  left: 0;
+  bottom: -.15rem;
+}
+.hero-redesign .hero-art-glow {
+  width: 72%;
+  left: 10%;
+  top: 12%;
+}
+@media (max-width: 1050px) and (min-width: 761px) {
+  .hero-redesign .hero-container {
+    grid-template-columns: minmax(17rem, .88fr) minmax(0, 1.12fr);
+    gap: 1.75rem;
+  }
+  .hero-redesign .hero-copy h1 {
+    font-size: clamp(2.9rem, 5vw, 4.35rem);
+  }
+  .hero-redesign .hero-phone {
+    width: clamp(7.5rem, 10vw, 8.5rem);
+    right: .15rem;
+  }
+  .hero-redesign .hero-browser {
+    width: calc(100% - 4.5rem);
+  }
+}
+@media (max-width: 760px) {
+  .hero-redesign .hero-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+    padding-block: 3.25rem 3.75rem;
+  }
+  .hero-redesign .hero-copy h1 {
+    max-width: 12ch;
+    font-size: clamp(3rem, 10.5vw, 4.35rem);
+  }
+  .hero-redesign .hero-art {
+    width: min(100%, 43rem);
+    justify-self: center;
+    margin-top: .5rem;
+    padding: 2.2rem 0 3.2rem;
+  }
+  .hero-redesign .hero-art-note {
+    right: 1rem;
+  }
+  .hero-redesign .hero-browser {
+    width: calc(100% - 4.5rem);
+    transform: none;
+  }
+  .hero-redesign .hero-browser-screen {
+    height: clamp(17rem, 62vw, 24rem);
+  }
+  .hero-redesign .hero-phone {
+    right: .15rem;
+    bottom: .25rem;
+    width: clamp(7.6rem, 23vw, 9rem);
+    transform: rotate(1.5deg);
+  }
+  .hero-redesign .hero-art-caption {
+    left: .25rem;
+    bottom: -.15rem;
+  }
+}
+@media (max-width: 420px) {
+  .hero-redesign .hero-container {
+    padding-inline: 1.1rem;
+  }
+  .hero-redesign .hero-copy h1 {
+    font-size: clamp(2.75rem, 11.5vw, 3.35rem);
+  }
+  .hero-redesign .hero-art {
+    padding-top: 2rem;
+  }
+  .hero-redesign .hero-art-note {
+    right: .1rem;
+    font-size: .48rem;
+    letter-spacing: .1em;
+  }
+  .hero-redesign .hero-browser {
+    width: calc(100% - 3.9rem);
+  }
+  .hero-redesign .hero-phone {
+    width: 7.2rem;
+    right: .05rem;
+  }
+  .hero-redesign .hero-art-caption {
+    max-width: 12rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-redesign .hero-browser,
+  .hero-redesign .hero-phone,
+  .hero-redesign .hero-art-glow {
+    animation: none !important;
+    transform: none !important;
+  }
+}
