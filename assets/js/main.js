@@ -701,6 +701,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Editorial scroll reveals are progressive and never hide content when JavaScript is unavailable.
 document.addEventListener('DOMContentLoaded', () => {
+  if (document.body.classList.contains('template-master-a')) return;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion || !('IntersectionObserver' in window)) return;
   const targets = document.querySelectorAll(
