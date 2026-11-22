@@ -91,7 +91,7 @@
   "contact": {
     "tag": "Kontakt",
     "title": "Lassen Sie uns über Ihr Projekt sprechen",
-    "lead": "Haben Sie Fragen oder möchten Sie ein konkretes Projekt anfragen? Füllen Sie einfach das Formular aus. Wir melden uns so bald wie möglich bei Ihnen.",
+    "lead": "Ihre Anfrage ist unverbindlich. Name, E-Mail-Adresse und eine kurze Nachricht genügen – alle weiteren Details besprechen wir persönlich.",
     "name": "Ihr Name",
     "email": "E-Mail-Adresse",
     "subject": "Betreff / Anliegen",
@@ -105,7 +105,9 @@
     },
     "privacy_prefix": "Ihre Angaben werden zur Bearbeitung Ihrer Anfrage verwendet. Weitere Informationen finden Sie in der",
     "privacy_link": "Datenschutzerklärung",
-    "privacy_suffix": "."
+    "privacy_suffix": ".",
+    "unavailable_notice": "Das Online-Formular ist auf dem aktuellen Website-Hosting noch nicht für den Empfang eingerichtet. Bitte senden Sie Ihre Anfrage direkt per E-Mail.",
+    "unavailable_link": "Direktkontakt per E-Mail"
   },
   "footer": {
     "tagline": "Hochwertiges Webdesign und digitale Markenauftritte – mit Blick auf Ästhetik, Performance und zugängliche Bedienung.",
@@ -265,7 +267,7 @@
     "hero_badge": "Jetzt anfragen",
     "title": "Ihr Projekt anfragen",
     "form_title": "Projektanfrage stellen",
-    "lead": "Beschreiben Sie Ihr Vorhaben — wir stimmen den nächsten Schritt zeitnah mit Ihnen ab.",
+    "lead": "Ihre Anfrage ist unverbindlich. Name, E-Mail-Adresse und eine kurze Nachricht genügen – alle weiteren Details besprechen wir persönlich.",
     "project_type_label": "Projekttyp",
     "project_type_placeholder": "z. B. Neue Website, Redesign, Landing Page",
     "budget_label": "Budget (optional)",
