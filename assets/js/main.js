@@ -70,6 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'contact.lead': ['#contact .section-lead'],
     'contact.name': ['label[for="name"]'],
     'contact.email': ['label[for="email"]'],
+    'contact.subject': ['label[for="subject"]'],
     'contact.message': ['label[for="message"]'],
     'contact.submit': ['.btn-submit'],
     'footer.tagline': ['.footer-tagline'],
