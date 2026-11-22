@@ -190,3 +190,9 @@ body { background: var(--brand-ivory); }
   .package-card { padding: 1.4rem; }
   .case-study-card { padding: 1.4rem; }
 }
+
+.package-price { display: flex; align-items: baseline; gap: .45rem; margin: .9rem 0 .1rem; color: var(--brand-midnight); }
+.package-price strong { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 500; line-height: 1; }
+.package-price span { color: #647084; font-size: .82rem; }
+.package-monthly { color: var(--brand-midnight); font-size: .95rem; font-weight: 600; margin-bottom: .8rem; }
+.contact-section .section-cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 2rem; }
