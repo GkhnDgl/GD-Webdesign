@@ -1,437 +1,127 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GDesign – Bespoke Digital Experiences</title>
-  <meta name="description" content="GDesign gestaltet hochwertige, maßgeschneiderte Websites und digitale Markenauftritte für anspruchsvolle Unternehmen.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GDesign gestaltet und entwickelt durchdachte Websites für lokale Unternehmen.">
   <meta name="theme-color" content="#0E1726">
+  <title>GDesign – Webdesign für lokale Unternehmen</title>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/tailwind.generated.css">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/tabletop.css">
+  <script src="assets/js/tabletop.js" defer></script>
 </head>
 <body>
-  <!-- Header / Sticky Navigation -->
-  <header class="site-header">
-    <div class="nav-container mx-auto w-full max-w-6xl px-5">
-      <a href="index.html" class="brand" aria-label="GDesign Startseite">
-        <img class="brand-wordmark" src="assets/images/gdesign-logo.png" alt="" width="374" height="118">
-        <span class="brand-text visually-hidden">GDesign</span>
-      </a>
-
-      <button type="button" class="mobile-menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Menü öffnen">
-        <span class="hamburger-bar"></span>
-        <span class="hamburger-bar"></span>
-        <span class="hamburger-bar"></span>
-      </button>
-
-      <nav id="primary-navigation" class="primary-navigation" aria-label="Hauptnavigation">
-        <ul class="nav-list">
-          <li><a href="index.html" class="nav-link">Start</a></li>
-          <li><a href="leistungen.html" class="nav-link">Leistungen</a></li>
-          <li><a href="projekte.html" class="nav-link">Projekte</a></li>
-          <li><a href="ueber-uns.html" class="nav-link">Über uns</a></li>
-          <li><a href="kontakt.html" class="nav-link">Kontakt</a></li>
-        </ul>
-        <a href="kontakt.html" class="btn btn-primary nav-cta">Projekt anfragen</a>
+  <a class="skip-link" href="#hero" data-copy="skip">Zum Inhalt springen</a>
+  <div class="table">
+    <header class="table-header">
+      <a href="index.html" class="brand" aria-label="GDesign Startseite" data-label="brandLabel"><img src="assets/images/gdesign-logo.png" alt="GDesign" width="374" height="118"></a>
+      <nav aria-label="Hauptnavigation" data-label="navigation">
+        <a href="leistungen.html" data-copy="navServices">Leistungen</a>
+        <a href="projekte.html" data-copy="navProjects">Projekte</a>
+        <a href="ueber-uns.html" data-copy="navAbout">Über uns</a>
+        <a href="kontakt.html" data-copy="navContact">Kontakt</a>
       </nav>
-      <button type="button" class="language-toggle" id="language-toggle" aria-label="Switch language to English" aria-pressed="false">EN</button>
-    </div>
-  </header>
+      <button class="language" id="language-toggle" type="button" aria-label="Switch language to English" aria-pressed="false">EN</button>
+    </header>
 
-  <main>
-    <!-- Hero Section -->
-    <section id="hero" class="hero-section" aria-labelledby="hero-title">
-      <div class="hero-container mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div class="hero-content">
-          <span class="badge">Webdesign &amp; Entwicklung aus Expertenhand</span>
-          <h1 id="hero-title">Hochwertige Website-Templates. Individuell für Ihre Marke.</h1>
-          <p class="hero-description">
-            Wir verbinden hochwertige, wiederverwendbare Website-Templates mit individueller Markenanpassung und passenden Inhalten – für lokale Unternehmen, die professionell online auftreten möchten.
-          </p>
-          <div class="hero-actions">
-            <a href="kontakt.html" class="btn btn-primary">Jetzt Projekt starten</a>
-            <a href="leistungen.html" class="btn btn-secondary">Leistungen entdecken</a>
+    <main>
+      <section id="hero" class="opening" aria-labelledby="welcome-title">
+        <div class="opening-sticky">
+          <div class="welcome paper">
+            <p class="paper-mark">GDesign <span data-copy="studioMark">Studio für Web &amp; Gestaltung</span></p>
+            <h1 id="welcome-title" data-copy="welcomeTitle">Gute Ideen verdienen einen guten Auftritt.</h1>
+            <p data-copy="welcomeText">Wir gestalten Websites für lokale Unternehmen. Durchdacht, persönlich und gemacht für den Alltag.</p>
+            <a class="scroll-invitation" href="#template-showcase" data-copy="scroll">Entdecken Sie unseren Tisch <span aria-hidden="true">↓</span></a>
           </div>
-          <div class="hero-metrics">
-            <div class="metric-item">
-              <span class="metric-value">Individuell</span>
-              <span class="metric-label">Maßgeschneiderter Code</span>
-            </div>
-            <div class="metric-item">
-              <span class="metric-value">Leistung</span>
-              <span class="metric-label">Optimierung im Fokus</span>
-            </div>
-            <div class="metric-item">
-              <span class="metric-value">Barrierefreiheit</span>
-              <span class="metric-label">Barrierefreiheit im Fokus</span>
-            </div>
+          <div class="desk-details" aria-hidden="true"><div class="pencil"></div><div class="swatch swatch-one"></div><div class="swatch swatch-two"></div></div>
+          <div class="laptop" aria-hidden="true">
+            <div class="laptop-lid"><span>GDesign</span></div>
+            <div class="laptop-base"><div class="keyboard"></div><div class="trackpad"></div></div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Template Showcase Section: Master Template A -->
-    <section id="template-showcase" class="showcase-section" aria-labelledby="showcase-title">
-      <div class="showcase-container mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="section-header mx-auto w-full max-w-2xl text-center">
-          <span class="section-tag showcase-tag">Flagship Boilerplate</span>
-          <h2 id="showcase-title">Master Template A · Handwerk &amp; Meisterbetriebe</h2>
-          <p class="section-lead showcase-lead">
-            Ein hochwertiges Fundament für Handwerksbetriebe – modular aufgebaut und individuell an Marke, Leistungen und Inhalte des jeweiligen Unternehmens anpassbar.
-          </p>
+      <section id="template-showcase" class="chapter preview-chapter" aria-labelledby="preview-title">
+        <div class="preview-note paper">
+          <p class="chapter-label" data-copy="previewLabel">Ein Blick auf unsere Arbeit</p>
+          <h2 id="preview-title" data-copy="previewTitle">Ein Fundament, viele Möglichkeiten.</h2>
+          <p data-copy="previewText">Diese interaktive Vorlage zeigt, wie ein klarer, individuell anpassbarer Webauftritt aussehen kann. Sie ist ein Beispiel, kein Kundenprojekt.</p>
+          <p class="preview-instructions" data-copy="previewInstructions">In der Vorschau klicken oder tippen und separat scrollen. Danach außerhalb der Vorschau weiterscrollen.</p>
+          <a href="#studio" class="text-link" data-copy="continue">Weiter zur Geschichte</a>
         </div>
-
-        <!-- Interactive Control Bar -->
-        <div class="showcase-controls" role="tablist" aria-label="Template Vorschau Ansichten">
-          <button type="button" class="showcase-tab is-active" role="tab" id="tab-desktop" aria-selected="true" aria-controls="view-desktop" tabindex="0">
-            <svg class="tab-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            <span class="tab-label">Desktop-Vorschau</span>
-          </button>
-          <button type="button" class="showcase-tab" role="tab" id="tab-mobile" aria-selected="false" aria-controls="view-mobile" tabindex="-1">
-            <svg class="tab-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-            <span class="tab-label">Mobile Ansicht</span>
-          </button>
+        <div class="open-laptop">
+          <div class="screen">
+            <div class="screen-bar"><span aria-hidden="true">● ● ●</span><span>Master Template A</span></div>
+            <iframe src="templates/one-pager-boilerplate/index.html" title="Interaktive Vorschau von Master Template A" data-label="frame" loading="lazy"></iframe>
+          </div>
+          <div class="open-base" aria-hidden="true"><div class="open-keyboard"></div><div class="open-trackpad"></div></div>
+          <a class="preview-return" href="#studio" data-copy="continue">Weiter zur Geschichte</a>
         </div>
+      </section>
 
-        <!-- Showcase Stage / Tab Panels -->
-        <div class="showcase-stage">
-          <!-- Panel 1: Desktop Viewport Mockup -->
-          <div id="view-desktop" class="showcase-panel is-active" role="tabpanel" aria-labelledby="tab-desktop" tabindex="0">
-            <div class="browser-frame">
-              <div class="browser-header">
-                <div class="browser-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-                <div class="browser-address-bar">
-                  <span class="browser-security-lock" aria-hidden="true">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                  </span>
-                  <span class="browser-url">www.meisterbetrieb-gartenbau.example</span>
-                </div>
-                <div class="browser-badge">Performance-orientiert</div>
-              </div>
-              <div class="browser-viewport">
-                <iframe
-                  class="desktop-preview-frame"
-                  src="templates/one-pager-boilerplate/index.html"
-                  title="Live desktop preview of the Master Template A homepage"
-                  loading="lazy"></iframe>
-              </div>
-            </div>
-          </div>
-
-          <!-- Panel 2: Mobile Viewport Mockup -->
-          <div id="view-mobile" class="showcase-panel hidden" role="tabpanel" aria-labelledby="tab-mobile" tabindex="0">
-            <div class="phone-frame">
-              <div class="phone-notch" aria-hidden="true"></div>
-              <div class="phone-viewport">
-              <iframe
-                class="phone-preview-frame"
-                src="templates/one-pager-boilerplate/index.html"
-                title="Live mobile preview of the Master Template A homepage"
-                loading="lazy"></iframe>
-            </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Spec Feature Pillars -->
-        <div class="showcase-meta-grid">
-          <div class="showcase-feature-card">
-            <div class="feature-card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            </div>
-            <h4 class="showcase-feature-title">Schlanke, semantische Umsetzung</h4>
-            <p class="showcase-feature-desc">Semantisches HTML, schlanke Stylesheets und wenig JavaScript bilden eine wartbare technische Grundlage.</p>
-          </div>
-
-          <div class="showcase-feature-card">
-            <div class="feature-card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h4 class="showcase-feature-title">Datenschutz &amp; Barrierefreiheit</h4>
-            <p class="showcase-feature-desc">Datenschutz und barrierearme Bedienung werden bei Konzeption und Umsetzung mitgedacht und projektbezogen geprüft.</p>
-          </div>
-
-          <div class="showcase-feature-card">
-            <div class="feature-card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-            </div>
-            <h4 class="showcase-feature-title">JSON-basierte Pflege</h4>
-            <p class="showcase-feature-desc">Kontaktdaten, Akzentfarben und Galeriebilder lassen sich sekundenschnell ohne Entwickler-Kenntnisse pflegen.</p>
-          </div>
-        </div>
-
-        <!-- Showcase Actions / Live Demo Link -->
-        <div class="showcase-actions">
-          <a href="templates/one-pager-boilerplate/index.html" class="btn btn-primary showcase-btn-demo" target="_blank" rel="noopener noreferrer">
-            <span>Live-Demo im Vollbild öffnen</span>
-            <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-          <a href="kontakt.html" class="btn btn-secondary showcase-btn-contact">
-            Template für Ihr Unternehmen anfragen
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services Bento Grid Section -->
-    <section id="services" class="services-section" aria-labelledby="services-title">
-      <div class="section-header mx-auto w-full max-w-2xl text-center">
-        <span class="section-tag">Unsere Expertise</span>
-        <h2 id="services-title">Hochwertige Website-Templates, individuell angepasst</h2>
-        <p class="section-lead">
-          Ein durchdachtes Fundament statt jedes Mal bei null zu beginnen: Wir verbinden erprobte Strukturen mit Ihrem individuellen Branding, Ihren Inhalten und den Anforderungen Ihres Unternehmens.
-        </p>
-      </div>
-
-      <div class="bento-grid">
-        <!-- Main Highlight Card -->
-        <article class="bento-card bento-card-featured">
-          <div class="bento-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <span class="bento-badge">Kernkompetenz</span>
-          <h3>Webdesign &amp; Frontend-Entwicklung</h3>
-          <p>
-            Responsive Websites auf Basis hochwertiger Templates – individuell angepasst an Ihre Marke, Ihre Leistungen und Ihre Zielgruppe.
-          </p>
-          <ul class="bento-list">
-            <li>Mobile-First &amp; Responsive Layouts</li>
-            <li>Barrierefreiheit mit Blick auf etablierte Standards</li>
-            <li>Sauberer, zukunftssicherer Code</li>
-          </ul>
+      <section id="studio" class="chapter studio-chapter" aria-labelledby="studio-title">
+        <div class="closed-laptop" aria-hidden="true"><span>GDesign</span></div>
+        <article class="studio-sheet paper">
+          <p class="chapter-label" data-copy="studioLabel">Das Studio</p>
+          <h2 id="studio-title" data-copy="studioTitle">Für Unternehmen, die nah an ihren Kunden sind.</h2>
+          <p data-copy="studioText">GDesign ist ein fokussiertes Studio für Webdesign und Entwicklung. Wir helfen kleinen, lokalen Unternehmen, online klar und unverwechselbar aufzutreten.</p>
+          <a href="ueber-uns.html" class="text-link" data-copy="aboutLink">Mehr über uns</a>
         </article>
-
-        <!-- Card 2: Performance & SEO -->
-        <article class="bento-card">
-          <div class="bento-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-          </div>
-          <h3>Performance &amp; Suchmaschinenoptimierung</h3>
-          <p>
-            Optimierte Ladezeiten und technische Suchmaschinenoptimierung für maximale Sichtbarkeit und die Nutzererfahrung und technische Qualität verbessern.
-          </p>
+        <article class="values-card paper">
+          <p class="chapter-label" data-copy="valuesLabel">Was uns wichtig ist</p>
+          <h2 data-copy="valuesTitle">Sorgfalt bis ins Detail.</h2>
+          <p data-copy="valuesText">Durchdachte Gestaltung und klare Kommunikation treffen auf responsive Umsetzung. Performance, Barrierefreiheit und eine wartbare Grundlage denken wir von Anfang an mit.</p>
+          <a href="leistungen.html" class="text-link" data-copy="servicesLink">Unsere Leistungen</a>
         </article>
+      </section>
 
-        <!-- Card 3: Brand Strategy & UI/UX -->
-        <article class="bento-card">
-          <div class="bento-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <h3>Brand Strategy &amp; UX/UI Design</h3>
-          <p>
-            Einzigartige digitale Markenauftritte und durchdachte Nutzerführung, die Ihre Zielgruppe begeistert und Vertrauen schafft.
-          </p>
+      <section class="chapter process-chapter" aria-labelledby="process-title">
+        <div class="folder" aria-hidden="true"><span>GDesign / Studio</span></div>
+        <article class="process-sheet paper">
+          <p class="chapter-label" data-copy="processLabel">Unsere Zusammenarbeit</p>
+          <h2 id="process-title" data-copy="processTitle">Von der ersten Frage bis zum Start.</h2>
+          <ol>
+            <li><strong data-copy="step1Title">Verstehen</strong><span data-copy="step1Text">Ihr Unternehmen, Ihre Ziele und Ihre Kunden kennenlernen.</span></li>
+            <li><strong data-copy="step2Title">Gestalten</strong><span data-copy="step2Text">Inhalte und Gestaltung zu einem klaren Erlebnis formen.</span></li>
+            <li><strong data-copy="step3Title">Umsetzen</strong><span data-copy="step3Text">Entwickeln, gemeinsam prüfen und verfeinern.</span></li>
+            <li><strong data-copy="step4Title">Starten &amp; begleiten</strong><span data-copy="step4Text">Die Website veröffentlichen und auch danach unterstützen.</span></li>
+          </ol>
         </article>
+      </section>
 
-        <!-- Card 4: Modern Web Platforms & CMS -->
-        <article class="bento-card">
-          <div class="bento-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-          </div>
-          <h3>Moderne Jamstack &amp; Headless Lösungen</h3>
-          <p>
-            Flexible, sichere und wartungsarme Webarchitekturen – perfekt abgestimmt auf modulare Landing Pages und moderne Web-Anwendungen.
-          </p>
+      <section class="chapter invitation-chapter" aria-labelledby="contact-title">
+        <div class="business-card" aria-hidden="true"><span>GDesign</span><small>Webdesign &amp; Entwicklung</small></div>
+        <article class="invitation paper">
+          <p class="chapter-label" data-copy="contactLabel">Eine Einladung</p>
+          <h2 id="contact-title" data-copy="contactTitle">Lassen Sie uns über Ihr Vorhaben sprechen.</h2>
+          <p data-copy="contactText">Ob eine erste Idee oder ein konkretes Projekt: Wir freuen uns, Ihr Unternehmen kennenzulernen.</p>
+          <a class="contact-button" href="kontakt.html" data-copy="contactButton">Kontakt aufnehmen</a>
+          <details class="contact-details">
+            <summary data-copy="formSummary">Kontaktformular anzeigen</summary>
+            <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+              <input type="hidden" name="form-name" value="contact">
+              <p class="hidden-field hidden"><label>Don't fill this out if you're human: <input name="bot-field"></label></p>
+              <label for="name" data-copy="formName">Ihr Name</label>
+              <input type="text" id="name" name="name" required autocomplete="name">
+              <label for="email" data-copy="formEmail">E-Mail-Adresse</label>
+              <input type="email" id="email" name="email" required autocomplete="email">
+              <label for="subject" data-copy="formSubject">Betreff / Anliegen</label>
+              <input type="text" id="subject" name="subject" autocomplete="off">
+              <label for="message" data-copy="formMessage">Ihre Nachricht</label>
+              <textarea id="message" name="message" rows="5" required></textarea>
+              <button type="submit" disabled data-copy="formSubmit">Nachricht senden</button>
+              <p role="status"><span data-contact-unavailable data-copy="formUnavailable">Das Online-Formular ist auf dem aktuellen Website-Hosting noch nicht für den Empfang eingerichtet. Bitte senden Sie Ihre Anfrage direkt per E-Mail.</span> <a href="kontakt.html#direct-contact" data-contact-unavailable-link data-copy="formDirect">Direktkontakt per E-Mail</a></p>
+              <p><span data-copy="formPrivacy">Ihre Angaben werden zur Bearbeitung Ihrer Anfrage verwendet. Weitere Informationen finden Sie in der</span> <a href="datenschutz.html" class="form-privacy-link" data-copy="privacy">Datenschutz</a>.</p>
+            </form>
+          </details>
         </article>
-
-        <!-- Card 5: Maintenance & Security -->
-        <article class="bento-card bento-card-wide">
-          <div class="bento-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <h3>Wartung, Betreuung &amp; Datenschutz</h3>
-          <p>
-            Zuverlässige Betreuung nach dem Launch: Regelmäßige Updates, Sicherheits-Monitoring und kontinuierliche Weiterentwicklung Ihres Webprojekts.
-          </p>
-        </article>
-      </div>
-
-      <div class="section-cta-row">
-        <a href="leistungen.html" class="btn btn-secondary">Alle Leistungen &amp; Pakete ansehen</a>
-      </div>
-    </section>
-
-    <!-- Process Section -->
-    <section id="process" class="process-section" aria-labelledby="process-title">
-      <div class="section-header">
-        <span class="section-tag">Transparenter Ablauf</span>
-        <h2 id="process-title">In drei einfachen Schritten zu Ihrer neuen Website</h2>
-        <p class="section-lead">
-          Klar strukturiert, partnerschaftlich und ohne unnötige Komplexität.
-        </p>
-      </div>
-
-      <div class="process-grid">
-        <div class="process-step">
-          <div class="step-number">01</div>
-          <div class="step-content">
-            <h3>Konzeption &amp; Strategie</h3>
-            <p>
-              In einem Erstgespräch analysieren wir Ihre Ziele, Zielgruppe und Anforderungen. Wir erstellen ein maßgeschneidertes Konzept und ein klares Design-Framework.
-            </p>
-          </div>
-        </div>
-
-        <div class="process-step">
-          <div class="step-number">02</div>
-          <div class="step-content">
-            <h3>Umsetzung &amp; Design</h3>
-            <p>
-              Wir entwickeln Ihr Projekt mit modernstem HTML, CSS und JavaScript. Wir achten dabei rigoros auf Barrierefreiheit, Performance und responsive Perfektion auf allen Geräten.
-            </p>
-          </div>
-        </div>
-
-        <div class="process-step">
-          <div class="step-number">03</div>
-          <div class="step-content">
-            <h3>Go-live &amp; Betreuung</h3>
-            <p>
-              Nach gründlicher Qualitätsprüfung und Abstimmung schalten wir Ihre neue Website live. Auch danach bleiben wir als zuverlässiger Partner an Ihrer Seite.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about-section" aria-labelledby="about-title">
-      <div class="about-card">
-        <div class="about-content">
-          <span class="section-tag">Über GDesign</span>
-          <h2 id="about-title">Qualität, Transparenz und technische Exzellenz</h2>
-          <p>
-            GDesign entwickelt hochwertige, wiederverwendbare Website-Templates für lokale kleine und mittlere Unternehmen. Wir kombinieren ein solides technisches Fundament mit individueller Markenanpassung, passenden Inhalten und einem klar strukturierten Ablauf.
-          </p>
-          <div class="about-features">
-            <div class="feature-item">
-              <strong>Nutzerzentriert</strong>
-              <p>Optimale Bedienbarkeit auf allen Smartphones, Tablets und Desktops.</p>
-            </div>
-            <div class="feature-item">
-              <strong>Zukunftssicher</strong>
-              <p>Mit Blick auf Bedienbarkeit, Sicherheit und Datenschutz entwickelt.</p>
-            </div>
-          </div>
-          <div class="section-cta-row-left">
-            <a href="ueber-uns.html" class="btn btn-secondary">Mehr über GDesign erfahren</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section" aria-labelledby="contact-title">
-      <div class="contact-container mx-auto w-full max-w-3xl">
-        <div class="contact-header">
-          <span class="section-tag">Kontakt</span>
-          <h2 id="contact-title">Lassen Sie uns über Ihr Projekt sprechen</h2>
-          <p class="section-lead">
-            Haben Sie Fragen oder möchten Sie ein konkretes Projekt anfragen? Füllen Sie einfach das Formular aus. Wir melden uns so bald wie möglich bei Ihnen.
-          </p>
-        </div>
-
-        <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-          <!-- Required hidden input for Netlify form processing -->
-          <input type="hidden" name="form-name" value="contact" />
-
-          <!-- Honeypot field for spam prevention -->
-          <p class="hidden-field hidden">
-            <label>Don't fill this out if you're human: <input name="bot-field" /></label>
-          </p>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="name">Ihr Name <span class="required" aria-hidden="true">*</span></label>
-              <input type="text" id="name" name="name" required autocomplete="name" placeholder="z. B. Max Mustermann" />
-            </div>
-
-            <div class="form-group">
-              <label for="email">E-Mail-Adresse <span class="required" aria-hidden="true">*</span></label>
-              <input type="email" id="email" name="email" required autocomplete="email" placeholder="max@beispiel.de" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="subject">Betreff / Anliegen</label>
-            <input type="text" id="subject" name="subject" autocomplete="off" placeholder="z. B. Neue Website für mein Unternehmen" />
-          </div>
-
-          <div class="form-group">
-            <label for="message">Ihre Nachricht <span class="required" aria-hidden="true">*</span></label>
-            <textarea id="message" name="message" rows="5" required placeholder="Beschreiben Sie kurz Ihr Vorhaben, Ihre Wünsche oder Fragen..."></textarea>
-          </div>
-
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary btn-submit" disabled>Nachricht senden</button>
-            <p class="form-unavailable-note" role="status"><span data-contact-unavailable>Das Online-Formular ist auf dem aktuellen Website-Hosting noch nicht für den Empfang eingerichtet. Bitte senden Sie Ihre Anfrage direkt per E-Mail.</span> <a href="kontakt.html#direct-contact"><span data-contact-unavailable-link>Direktkontakt per E-Mail</span></a></p>
-            <p class="form-privacy-note">Ihre Angaben werden zur Bearbeitung Ihrer Anfrage verwendet. Weitere Informationen finden Sie in der <a href="datenschutz.html" class="form-privacy-link">Datenschutzerklärung</a>.</p>
-          </div>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="footer-container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a href="index.html" class="brand" aria-label="GDesign Startseite">
-            <img class="brand-wordmark brand-wordmark-footer" src="assets/images/gdesign-logo.png" alt="" width="366" height="114">
-            <span class="brand-text visually-hidden">GDesign</span>
-          </a>
-          <p class="footer-tagline">
-            Moderne Webentwicklung &amp; Digitalagentur für performante und barrierefreie digitale Erlebnisse.
-          </p>
-        </div>
-
-        <div class="footer-nav-group">
-          <span class="footer-heading">Navigation</span>
-          <ul class="footer-links">
-            <li><a href="leistungen.html">Leistungen</a></li>
-            <li><a href="projekte.html">Projekte</a></li>
-            <li><a href="ueber-uns.html">Über uns</a></li>
-            <li><a href="kontakt.html">Kontakt</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-nav-group">
-          <span class="footer-heading">Rechtliches</span>
-          <ul class="footer-links">
-            <li><a href="impressum.html">Impressum</a></li>
-            <li><a href="datenschutz.html">Datenschutz</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>&copy; GDesign. Alle Rechte vorbehalten.</p>
-        <p class="legal-notice">Rechtliche Angaben und Datenschutzhinweise müssen vor dem Produktivstart ergänzt und geprüft werden.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Legal information placeholders: required for DOM hooks, hidden from view. -->
-  <section id="impressum" class="legal-information" aria-hidden="true" hidden>
-    <div class="section-container">
-      <h2>Impressum – Platzhalter</h2>
-      <p class="legal-copy">Vollständige Angaben auf der <a href="impressum.html">Impressums-Seite</a>.</p>
-    </div>
-  </section>
-
-  <section id="datenschutz" class="legal-information" aria-hidden="true" hidden>
-    <div class="section-container">
-      <h2>Datenschutzerklärung – Platzhalter</h2>
-      <p class="legal-copy">Vollständige Angaben auf der <a href="datenschutz.html">Datenschutz-Seite</a>.</p>
-    </div>
-  </section>
-
-  <script src="assets/js/main.js"></script>
+      </section>
+    </main>
+    <footer class="table-footer">
+      <span>GDesign</span>
+      <nav aria-label="Rechtliches" data-label="legal"><a href="impressum.html" data-copy="imprint">Impressum</a><a href="datenschutz.html" data-copy="privacy">Datenschutz</a></nav>
+    </footer>
+  </div>
 </body>
 </html>

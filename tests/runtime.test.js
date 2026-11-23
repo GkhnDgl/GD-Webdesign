@@ -23,11 +23,11 @@ function getValue(object, pathStr) {
   return pathStr.split('.').reduce((value, key) => value?.[key], object);
 }
 
-test('Homepage template previews do not trigger outer-page fragment scrolling', () => {
-  const previewSources = [...indexHtml.matchAll(/<iframe\b[^>]*class="(?:desktop-preview-frame|phone-preview-frame)"[^>]*src="([^"]+)"/g)]
+test('Homepage template preview does not trigger outer-page fragment scrolling', () => {
+  const previewSources = [...indexHtml.matchAll(/<iframe\b[^>]*src="([^"]+)"/g)]
     .map((match) => match[1]);
 
-  assert.equal(previewSources.length, 2, 'Expected desktop and mobile preview iframes');
+  assert.equal(previewSources.length, 1, 'Expected one responsive preview iframe');
   for (const source of previewSources) {
     assert.equal(source, 'templates/one-pager-boilerplate/index.html');
     assert.equal(new URL(source, 'https://gkhndgl.github.io/GD-Webdesign/').hash, '');
@@ -138,11 +138,10 @@ function checkSelectorMatchesHtml(selector, html, docName) {
   }
 }
 
-test('All translation map selectors match elements in both index.html and boilerplate index.html', () => {
+test('All shared translation map selectors match elements in boilerplate index.html', () => {
   const translations = getTranslations();
   for (const [key, selectors] of Object.entries(translations)) {
     for (const selector of selectors) {
-      checkSelectorMatchesHtml(selector, indexHtml, 'index.html');
       checkSelectorMatchesHtml(selector, boilerplateHtml, 'templates/one-pager-boilerplate/index.html');
     }
   }
@@ -431,9 +430,14 @@ test('Multi-page architecture: all 7 agency pages exist with shared assets, rela
     const content = fs.readFileSync(filePath, 'utf8');
 
     // Shared CSS & JS assets
-    assert.match(content, /assets\/css\/tailwind\.generated\.css/, `${pageName} must link tailwind.generated.css`);
-    assert.match(content, /assets\/css\/style\.css/, `${pageName} must link style.css`);
-    assert.match(content, /assets\/js\/main\.js/, `${pageName} must link main.js`);
+    if (pageName === 'index.html') {
+      assert.match(content, /assets\/css\/tabletop\.css/);
+      assert.match(content, /assets\/js\/tabletop\.js/);
+    } else {
+      assert.match(content, /assets\/css\/tailwind\.generated\.css/, `${pageName} must link tailwind.generated.css`);
+      assert.match(content, /assets\/css\/style\.css/, `${pageName} must link style.css`);
+      assert.match(content, /assets\/js\/main\.js/, `${pageName} must link main.js`);
+    }
 
     // Strict CSP compliance: no inline styles, no inline script tags
     assert.doesNotMatch(content, /\sstyle\s*=/i, `${pageName} contains inline style attribute violating CSP`);
@@ -463,9 +467,8 @@ test('Homepage About CTA is translated when switching between German and English
   assert.equal(typeof de.about?.cta_link, 'string', 'Missing German homepage About CTA translation');
   assert.equal(typeof en.about?.cta_link, 'string', 'Missing English homepage About CTA translation');
   assert.notEqual(de.about.cta_link, en.about.cta_link, 'Homepage About CTA must differ by locale');
-  assert.ok(indexHtml.includes('class="btn btn-secondary">Mehr über GDesign erfahren</a>'));
-  assert.match(mainJs, /\.section-cta-row-left \.btn-secondary/);
-  assert.match(mainJs, /locale\.about\.cta_link/);
+  assert.match(indexHtml, /href="ueber-uns\.html"[^>]*data-copy="aboutLink"/);
+  assert.notEqual(de.tabletop.aboutLink, en.tabletop.aboutLink);
 });
 
 
