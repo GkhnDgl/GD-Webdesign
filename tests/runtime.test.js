@@ -23,17 +23,18 @@ function getValue(object, pathStr) {
   return pathStr.split('.').reduce((value, key) => value?.[key], object);
 }
 
-test('Homepage template previews do not trigger outer-page fragment scrolling', () => {
-  const previewSources = [...indexHtml.matchAll(/<iframe\b[^>]*class="(?:desktop-preview-frame|phone-preview-frame)"[^>]*src="([^"]+)"/g)]
+test('Homepage tabletop laptop preview does not trigger outer-page fragment scrolling', () => {
+  const previewSources = [...indexHtml.matchAll(/<iframe\b[^>]*class="tabletop-preview-frame"[^>]*src="([^"]+)"/g)]
     .map((match) => match[1]);
 
-  assert.equal(previewSources.length, 2, 'Expected desktop and mobile preview iframes');
+  assert.equal(previewSources.length, 1, 'Expected live laptop preview iframe on tabletop homepage');
   for (const source of previewSources) {
     assert.equal(source, 'templates/one-pager-boilerplate/index.html');
     assert.equal(new URL(source, 'https://gkhndgl.github.io/GD-Webdesign/').hash, '');
   }
 
-  assert.match(indexHtml, /<section id="hero"/, 'Agency homepage must retain its own hero section');
+  assert.match(indexHtml, /<main id="tabletop-world"/, 'Agency homepage must stage the continuous tabletop world');
+  assert.match(indexHtml, /<section id="chapter-welcome"/, 'Tabletop homepage must begin with the welcome desk sheet');
 });
 
 test('Locale URL path resolution works for GitHub Pages subpath and Netlify root', () => {
@@ -138,13 +139,19 @@ function checkSelectorMatchesHtml(selector, html, docName) {
   }
 }
 
-test('All translation map selectors match elements in both index.html and boilerplate index.html', () => {
+test('All translation map selectors match elements in boilerplate index.html and all tabletop i18n keys exist in locales', () => {
   const translations = getTranslations();
   for (const [key, selectors] of Object.entries(translations)) {
     for (const selector of selectors) {
-      checkSelectorMatchesHtml(selector, indexHtml, 'index.html');
       checkSelectorMatchesHtml(selector, boilerplateHtml, 'templates/one-pager-boilerplate/index.html');
     }
+  }
+
+  const tabletopKeys = [...indexHtml.matchAll(/data-i18n(?:-aria)?="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(tabletopKeys.length >= 25, 'Tabletop homepage must expose data-i18n hooks');
+  for (const key of tabletopKeys) {
+    assert.equal(typeof getValue(de, key), 'string', `Missing German translation for tabletop key: ${key}`);
+    assert.equal(typeof getValue(en, key), 'string', `Missing English translation for tabletop key: ${key}`);
   }
 });
 
@@ -459,13 +466,13 @@ test('Multi-page architecture: all 7 agency pages exist with shared assets, rela
 });
 
 
-test('Homepage About CTA is translated when switching between German and English', () => {
-  assert.equal(typeof de.about?.cta_link, 'string', 'Missing German homepage About CTA translation');
-  assert.equal(typeof en.about?.cta_link, 'string', 'Missing English homepage About CTA translation');
-  assert.notEqual(de.about.cta_link, en.about.cta_link, 'Homepage About CTA must differ by locale');
-  assert.ok(indexHtml.includes('class="btn btn-secondary">Mehr über GDesign erfahren</a>'));
-  assert.match(mainJs, /\.section-cta-row-left \.btn-secondary/);
-  assert.match(mainJs, /locale\.about\.cta_link/);
+test('Homepage tabletop CTAs are localized when switching between German and English', () => {
+  assert.equal(typeof de.tabletop?.invitation_cta_primary, 'string', 'Missing German tabletop primary CTA translation');
+  assert.equal(typeof en.tabletop?.invitation_cta_primary, 'string', 'Missing English tabletop primary CTA translation');
+  assert.notEqual(de.tabletop.invitation_cta_primary, en.tabletop.invitation_cta_primary, 'Homepage tabletop CTA must differ by locale');
+  assert.ok(indexHtml.includes('data-i18n="tabletop.invitation_cta_primary">Projekt anfragen</a>'));
+  assert.match(mainJs, /#tabletop-world/);
+  assert.match(mainJs, /locale\.tabletop/);
 });
 
 

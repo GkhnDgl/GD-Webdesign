@@ -92,7 +92,8 @@ test('locale URLs resolve from each page location, including GitHub Pages subpat
 
 
 test('Netlify honeypot fields are hidden without inline styles blocked by the Content Security Policy', () => {
-  for (const page of [agency, template]) {
+  const contactPage = fs.readFileSync(path.join(root, 'kontakt.html'), 'utf8');
+  for (const page of [contactPage, template]) {
     assert.match(page, /netlify-honeypot="bot-field"/);
     assert.match(page, /<p class="hidden-field hidden">[\s\S]*name="bot-field"/);
     assert.doesNotMatch(page, /<p[^>]*style\s*=/i);

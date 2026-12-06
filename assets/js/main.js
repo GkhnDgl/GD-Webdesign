@@ -331,6 +331,19 @@ document.addEventListener('DOMContentLoaded', () => {
         setEl('.showcase-btn-contact', ts.btn_contact);
       }
 
+      // Tabletop homepage i18n
+      const tabletopRoot = document.querySelector('#tabletop-world');
+      if (tabletopRoot && locale.tabletop) {
+        tabletopRoot.querySelectorAll('[data-i18n]').forEach((el) => {
+          const val = getValue(locale, el.getAttribute('data-i18n'));
+          if (typeof val === 'string') el.textContent = val;
+        });
+        tabletopRoot.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+          const val = getValue(locale, el.getAttribute('data-i18n-aria'));
+          if (typeof val === 'string') el.setAttribute('aria-label', val);
+        });
+      }
+
       // Multi-page navigation labels
       if (locale.nav_pages) {
         const pageFileMap = {
@@ -562,8 +575,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       try { localStorage.setItem('preferred_language', language); } catch (_) { /* Storage may be unavailable. */ }
-      // Keep both same-origin live previews in sync with the selected locale.
-      document.querySelectorAll('.desktop-preview-frame, .phone-preview-frame').forEach((preview) => {
+      // Keep same-origin live previews in sync with the selected locale.
+      document.querySelectorAll('.desktop-preview-frame, .phone-preview-frame, .tabletop-preview-frame').forEach((preview) => {
         if (preview.contentWindow) {
           try { preview.contentWindow.location.reload(); } catch (_) { /* Preview may not be ready yet. */ }
         }

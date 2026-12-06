@@ -50,20 +50,16 @@ test('German and English locale files have matching key hierarchies', () => {
   assert.ok(de.contact.unavailable_link && en.contact.unavailable_link);
 });
 
-test('Existing public navigation and showcase remain linked to the contact journey', () => {
+test('Existing public navigation and tabletop showcase remain linked to the contact journey', () => {
   const index = read('index.html');
   const projects = read('projekte.html');
   const contact = read('kontakt.html');
-  assert.ok(index.includes('id="template-showcase"'));
+  assert.ok(index.includes('id="tabletop-world"'));
+  assert.ok(index.includes('templates/one-pager-boilerplate/index.html'));
   assert.ok(index.includes('href="kontakt.html"'));
+  assert.ok(index.includes('href="mailto:kontakt@gd-webdesign.de"'));
+  assert.ok(projects.includes('id="template-showcase"'));
   assert.ok(projects.includes('href="kontakt.html"'));
-  const homeForm = index.slice(index.indexOf('<form'), index.indexOf('</form>') + 7);
-  const requiredControls = homeForm.split('\n').filter((line) => /<(input|textarea)/.test(line) && line.includes(' required')).length;
-  assert.equal(requiredControls, 3);
-  assert.ok(homeForm.includes('id="subject"'));
-  assert.equal(/id="subject"[^>]*required/.test(homeForm), false);
-  assert.ok(homeForm.includes('disabled'));
-  assert.ok(homeForm.includes('data-contact-unavailable'));
   assert.ok(contact.includes('id="direct-contact"'));
   assert.ok(contact.includes('href="mailto:'));
 });

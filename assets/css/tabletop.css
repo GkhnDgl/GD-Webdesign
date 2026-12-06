@@ -1,0 +1,1450 @@
+/* ==========================================================================
+   GDesign Studio Tabletop Experience
+   Continuous single-table narrative using Bespoke Heritage palette & local fonts.
+   ========================================================================== */
+
+:root {
+  --table-walnut-deep: #15100d;
+  --table-walnut-mid: #231a14;
+  --table-walnut-warm: #33261d;
+  --table-blotter: #0e1726;
+  --table-blotter-edge: #182336;
+  --table-brass: #b89f7d;
+  --table-brass-bright: #d4be9e;
+  --table-brass-shadow: #6e593d;
+  --table-ivory: #f4f1ea;
+  --table-white: #ffffff;
+  --table-slate: #1e293b;
+  --table-ink-muted: #475569;
+  --table-header-h: 5.5rem;
+}
+
+.page-tabletop {
+  background: var(--table-walnut-deep);
+  color: var(--table-ivory);
+  overflow-x: clip;
+}
+
+.skip-to-tabletop:focus {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2000;
+  width: auto;
+  height: auto;
+  padding: 0.75rem 1.25rem;
+  clip: auto;
+  clip-path: none;
+  background: var(--brand-champagne);
+  color: var(--brand-midnight);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  border-radius: 2px;
+}
+
+/* Header refinement on tabletop homepage so it integrates cleanly with the studio */
+.site-header-studio {
+  background: rgb(14 23 38 / 0.94);
+  backdrop-filter: blur(10px);
+}
+
+/* ==========================================================================
+   Continuous Tabletop Stage & Physical Materials
+   ========================================================================== */
+
+.tabletop-world {
+  position: relative;
+  width: 100%;
+  background: var(--table-walnut-deep);
+}
+
+.tabletop-track {
+  position: relative;
+  width: 100%;
+}
+
+.tabletop-viewport {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - var(--table-header-h));
+}
+
+.tabletop-camera {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.tabletop-surface {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  padding: clamp(2rem, 4vw, 3.75rem) clamp(1rem, 3vw, 2.5rem) clamp(2.5rem, 5vw, 4rem);
+  background:
+    radial-gradient(ellipse 95% 75% at 18% 12%, rgb(184 159 125 / 0.14), transparent 58%),
+    radial-gradient(ellipse 75% 65% at 85% 82%, rgb(10 14 22 / 0.55), transparent 60%),
+    linear-gradient(158deg, var(--table-walnut-warm) 0%, var(--table-walnut-mid) 46%, var(--table-walnut-deep) 100%);
+  overflow: hidden;
+}
+
+/* Subtle procedural walnut grain */
+.desk-wood-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.32;
+  background-image:
+    repeating-linear-gradient(
+      92deg,
+      transparent 0px,
+      transparent 18px,
+      rgb(12 8 6 / 0.18) 19px,
+      transparent 22px,
+      transparent 48px,
+      rgb(255 236 210 / 0.03) 49px,
+      transparent 53px
+    ),
+    repeating-linear-gradient(
+      88deg,
+      transparent 0px,
+      transparent 70px,
+      rgb(0 0 0 / 0.14) 72px,
+      transparent 76px
+    );
+}
+
+/* Top-left directional studio window light & vignette */
+.desk-studio-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 14% 8%, rgb(255 247 232 / 0.12) 0%, rgb(255 247 232 / 0.03) 34%, transparent 65%),
+    radial-gradient(ellipse at 50% 50%, transparent 56%, rgb(7 10 16 / 0.45) 100%);
+}
+
+/* Midnight Navy Leather Desk Blotter */
+.desk-blotter {
+  position: absolute;
+  inset: clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 26% 18%, rgb(35 51 77 / 0.45), transparent 62%),
+    linear-gradient(165deg, #121d2f 0%, var(--table-blotter) 58%, #0a111d 100%);
+  border: 1px solid rgb(184 159 125 / 0.28);
+  box-shadow:
+    inset 0 0 0 6px rgb(14 23 38 / 0.6),
+    inset 0 0 0 7px rgb(184 159 125 / 0.18),
+    0 24px 60px rgb(0 0 0 / 0.55);
+  pointer-events: none;
+}
+
+.blotter-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgb(184 159 125 / 0.55);
+  border-style: solid;
+}
+
+.blotter-corner-tl { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; }
+.blotter-corner-tr { top: 10px; right: 10px; border-width: 1.5px 1.5px 0 0; }
+.blotter-corner-bl { bottom: 10px; left: 10px; border-width: 0 0 1.5px 1.5px; }
+.blotter-corner-br { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; }
+
+/* Tactile Desk Accessories (non-interactive props anchored to the desk) */
+.desk-prop {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.desk-brass-ruler {
+  display: none;
+  top: 2.25rem;
+  left: 3.5rem;
+  width: 210px;
+  height: 24px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #cfb896 0%, #b89f7d 48%, #8f7756 100%);
+  box-shadow: 4px 8px 14px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  transform: rotate(-2.5deg);
+}
+
+.ruler-ticks {
+  display: block;
+  width: 100%;
+  height: 7px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgb(14 23 38 / 0.55) 0,
+    rgb(14 23 38 / 0.55) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+}
+
+.desk-slate-coaster {
+  display: none;
+  top: 2.75rem;
+  right: 3.25rem;
+  width: 82px;
+  height: 82px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #273244, #141c29);
+  border: 1px solid rgb(184 159 125 / 0.25);
+  box-shadow: 6px 10px 18px rgb(0 0 0 / 0.45);
+  align-items: center;
+  justify-content: center;
+}
+
+.desk-ceramic-cup {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f6f3ec 0%, #dcd4c6 100%);
+  box-shadow: 4px 7px 14px rgb(0 0 0 / 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cup-rim {
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1px solid rgb(184 159 125 / 0.3);
+}
+
+.cup-coffee {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #4a3122 0%, #24150d 72%, #180e08 100%);
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.65);
+}
+
+.desk-drafting-pencil {
+  display: none;
+  bottom: 3rem;
+  right: 4rem;
+  width: 175px;
+  height: 9px;
+  border-radius: 2px 6px 6px 2px;
+  background: linear-gradient(180deg, #1e293b 0%, #0e1726 55%, #070b13 100%);
+  box-shadow: 5px 8px 12px rgb(0 0 0 / 0.5);
+  transform: rotate(-16deg);
+}
+
+.pencil-ferrule {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  background: linear-gradient(180deg, #d7c3a6, #b89f7d, #7f694b);
+  border-radius: 2px 0 0 2px;
+}
+
+.pencil-tip {
+  position: absolute;
+  right: -13px;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-top: 4.5px solid transparent;
+  border-bottom: 4.5px solid transparent;
+  border-left: 13px solid #d6bf9e;
+}
+
+@media (min-width: 1024px) {
+  .desk-brass-ruler { display: block; }
+  .desk-slate-coaster { display: flex; }
+  .desk-drafting-pencil { display: block; }
+}
+
+/* ==========================================================================
+   Tabletop Stage & Shared Object Typography
+   ========================================================================== */
+
+.tabletop-stage {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 74rem;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+  padding: clamp(1rem, 2.5vw, 2rem) clamp(0.75rem, 2vw, 1.75rem);
+}
+
+.desk-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.7rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--table-brass);
+  color: var(--brand-champagne-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.desk-object h1,
+.desk-object h2,
+.desk-object h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  hyphens: none;
+}
+
+/* ==========================================================================
+   Object 1: Welcome Cotton Stationery Sheet
+   ========================================================================== */
+
+.desk-welcome-sheet {
+  position: relative;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  background:
+    linear-gradient(145deg, #f8f5ef 0%, var(--table-ivory) 55%, #ebe4d7 100%);
+  color: var(--brand-midnight);
+  border: 1px solid rgb(184 159 125 / 0.55);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.7) inset,
+    8px 18px 36px rgb(0 0 0 / 0.45),
+    2px 4px 10px rgb(0 0 0 / 0.3);
+}
+
+.sheet-brass-clip {
+  position: absolute;
+  top: -10px;
+  right: 2rem;
+  width: 18px;
+  height: 36px;
+  border: 2px solid var(--table-brass);
+  border-radius: 9px;
+  box-shadow: 1px 3px 6px rgb(0 0 0 / 0.3);
+}
+
+.desk-welcome-sheet h1 {
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  line-height: 1.07;
+  color: var(--brand-midnight);
+  margin: 0 0 1rem;
+}
+
+.desk-lead {
+  font-size: clamp(0.98rem, 1.4vw, 1.12rem);
+  line-height: 1.7;
+  color: #334155;
+  max-width: 56ch;
+  margin: 0 0 1.5rem;
+}
+
+.welcome-footer {
+  display: flex;
+  align-items: center;
+}
+
+.desk-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  color: var(--brand-midnight);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.desk-scroll-cue:hover {
+  color: var(--brand-champagne-ink);
+}
+
+.scroll-cue-line {
+  display: inline-block;
+  width: 2rem;
+  height: 1.5px;
+  background: var(--table-brass);
+  transition: width 220ms ease;
+}
+
+.desk-scroll-cue:hover .scroll-cue-line {
+  width: 2.75rem;
+}
+
+/* ==========================================================================
+   Object 2 & 3: Studio Laptop Station & Live Master Template A Preview
+   ========================================================================== */
+
+.desk-laptop-station {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .desk-laptop-station {
+    grid-template-columns: minmax(17rem, 22rem) minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+}
+
+.laptop-desk-note {
+  padding: clamp(1.35rem, 2.8vw, 2rem);
+  background: linear-gradient(155deg, #f6f3ec 0%, var(--table-ivory) 100%);
+  color: var(--brand-midnight);
+  border: 1px solid rgb(184 159 125 / 0.5);
+  border-radius: 3px;
+  box-shadow: 6px 14px 28px rgb(0 0 0 / 0.42);
+}
+
+.laptop-desk-note h2 {
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  line-height: 1.15;
+  color: var(--brand-midnight);
+  margin: 0 0 0.75rem;
+}
+
+.laptop-note-desc {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #334155;
+  margin: 0 0 1.25rem;
+}
+
+.laptop-note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.laptop-note-actions .btn {
+  width: 100%;
+}
+
+@media (min-width: 480px) {
+  .laptop-note-actions .btn {
+    width: auto;
+  }
+}
+
+.laptop-skip-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--brand-champagne-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.laptop-skip-link:hover {
+  color: var(--brand-midnight);
+}
+
+.laptop-scroll-hint {
+  margin: 0.85rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+/* 3D Perspective Studio Laptop */
+.studio-laptop {
+  position: relative;
+  width: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+  perspective: 1800px;
+  transform-style: preserve-3d;
+}
+
+.laptop-contact-shadow {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -14px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgb(0 0 0 / 0.68) 0%, rgb(0 0 0 / 0.25) 55%, transparent 75%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.laptop-hinge-assembly {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+/* Lid Container */
+.laptop-lid {
+  position: relative;
+  width: 100%;
+  transform-origin: bottom center;
+  transform-style: preserve-3d;
+  border-radius: 14px 14px 4px 4px;
+  background: linear-gradient(155deg, #273245 0%, #141d2c 55%, #0c1320 100%);
+  border: 1.5px solid rgb(184 159 125 / 0.42);
+  box-shadow:
+    0 22px 48px rgb(0 0 0 / 0.58),
+    inset 0 1px 0 rgb(255 255 255 / 0.14);
+}
+
+/* Outer Anodized Aluminum Cover (visible when closed) */
+.laptop-lid-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px 14px 4px 4px;
+  background:
+    radial-gradient(ellipse at 25% 20%, rgb(255 255 255 / 0.08), transparent 55%),
+    linear-gradient(145deg, #243043 0%, #131c2b 58%, #0a101b 100%);
+  border: 1px solid rgb(184 159 125 / 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotateX(180deg);
+  backface-visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.lid-metal-sheen {
+  position: absolute;
+  inset: 1px;
+  border-radius: 12px 12px 3px 3px;
+  background: linear-gradient(118deg, transparent 30%, rgb(255 255 255 / 0.06) 46%, transparent 62%);
+  pointer-events: none;
+}
+
+.lid-emblem {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid rgb(184 159 125 / 0.45);
+  background: rgb(14 23 38 / 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.45);
+}
+
+.lid-emblem img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.lid-chamfer {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgb(184 159 125 / 0.18);
+  border-radius: 10px 10px 3px 3px;
+  pointer-events: none;
+}
+
+/* Inner Screen Bezel */
+.laptop-lid-inner {
+  position: relative;
+  padding: 0.6rem 0.6rem 0.7rem;
+  backface-visibility: hidden;
+  border-radius: 13px 13px 4px 4px;
+  background: #0a101b;
+}
+
+.laptop-bezel-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.6rem 0.55rem;
+}
+
+.laptop-camera-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #475569, #0f172a);
+  border: 1px solid rgb(184 159 125 / 0.35);
+  flex: 0 0 auto;
+}
+
+.laptop-address-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  background: rgb(30 41 59 / 0.85);
+  border: 1px solid rgb(184 159 125 / 0.25);
+  color: #e2e8f0;
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+.address-lock {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  flex: 0 0 auto;
+}
+
+.laptop-url-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.laptop-exit-btn {
+  display: none;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--table-brass);
+  border-radius: 2px;
+  background: var(--table-brass);
+  color: var(--brand-midnight);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.studio-laptop.is-preview-active .laptop-exit-btn {
+  display: inline-flex;
+}
+
+/* Live Template Viewport inside Laptop */
+.laptop-screen-viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(290px, 50vh, 460px);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--brand-white);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  overscroll-behavior: contain;
+}
+
+.tabletop-preview-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--brand-white);
+  pointer-events: none;
+}
+
+.studio-laptop.is-preview-active .tabletop-preview-frame {
+  pointer-events: auto;
+}
+
+/* Protective scroll shield until user intentionally clicks/activates the live website */
+.laptop-interaction-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1rem;
+  border: 0;
+  background: linear-gradient(180deg, transparent 58%, rgb(14 23 38 / 0.48) 100%);
+  cursor: pointer;
+  transition: opacity 200ms ease;
+}
+
+.laptop-interaction-shield:hover,
+.laptop-interaction-shield:focus-visible {
+  background: linear-gradient(180deg, rgb(14 23 38 / 0.06) 0%, rgb(14 23 38 / 0.62) 100%);
+}
+
+.shield-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 2px;
+  background: var(--brand-midnight);
+  color: var(--brand-ivory);
+  border: 1px solid var(--brand-champagne);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+}
+
+.studio-laptop.is-preview-active .laptop-interaction-shield {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.studio-laptop.is-preview-active .laptop-screen-viewport {
+  box-shadow: 0 0 0 2px var(--brand-champagne);
+}
+
+/* Lower Keyboard & Trackpad Deck */
+.laptop-base {
+  position: relative;
+  width: 104%;
+  margin-left: -2%;
+  padding: 0.65rem 1.25rem 0.85rem;
+  border-radius: 2px 2px 14px 14px;
+  background: linear-gradient(180deg, #323f54 0%, #1c2637 32%, #111926 100%);
+  border: 1px solid rgb(184 159 125 / 0.32);
+  border-top: 0;
+  box-shadow:
+    0 18px 34px rgb(0 0 0 / 0.58),
+    inset 0 1px 0 rgb(255 255 255 / 0.16);
+  transform-origin: top center;
+  transform: rotateX(48deg);
+}
+
+.laptop-hinge-bar {
+  width: 58%;
+  height: 5px;
+  margin: -0.65rem auto 0.55rem;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(180deg, #0b1019, #243043);
+}
+
+.laptop-keyboard-recess {
+  width: 78%;
+  margin-inline: auto;
+  padding: 0.35rem;
+  border-radius: 4px;
+  background: #0a101a;
+  display: grid;
+  gap: 3px;
+}
+
+.laptop-key-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.laptop-key-row span {
+  height: 7px;
+  border-radius: 1px;
+  background: #202c3f;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.laptop-key-row-space {
+  grid-template-columns: 1fr 1fr 4fr 1fr 1fr;
+}
+
+.laptop-trackpad {
+  width: 28%;
+  height: 22px;
+  margin: 0.45rem auto 0;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(184 159 125 / 0.22);
+}
+
+.laptop-front-notch {
+  width: 14%;
+  height: 4px;
+  margin: 0.35rem auto 0;
+  border-radius: 999px;
+  background: rgb(184 159 125 / 0.35);
+}
+
+/* ==========================================================================
+   Object 4A, 4B, 4C: Studio Conversation Objects
+   ========================================================================== */
+
+.desk-dossier {
+  position: relative;
+  max-width: 34rem;
+  padding: 0.45rem;
+  border-radius: 4px;
+  background: linear-gradient(150deg, #1b283d 0%, #0e1726 100%);
+  border: 1px solid rgb(184 159 125 / 0.45);
+  box-shadow: 8px 18px 34px rgb(0 0 0 / 0.48);
+}
+
+.dossier-tab {
+  display: inline-block;
+  padding: 0.28rem 0.9rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-champagne);
+}
+
+.dossier-inner {
+  padding: clamp(1.35rem, 3vw, 2rem);
+  background: linear-gradient(155deg, #f8f5ef 0%, var(--table-ivory) 100%);
+  color: var(--brand-midnight);
+  border-radius: 2px;
+}
+
+.dossier-inner h2 {
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+  line-height: 1.15;
+  margin: 0 0 0.8rem;
+}
+
+.dossier-body {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: #334155;
+  margin: 0 0 1rem;
+}
+
+.dossier-margin-note {
+  margin: 0;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgb(184 159 125 / 0.65);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--brand-champagne-ink);
+}
+
+/* Material & Principle Swatch Stack */
+.desk-swatches {
+  position: relative;
+}
+
+.swatches-header-card {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 1.15rem 1.5rem 1.15rem 2.25rem;
+  background: var(--table-ivory);
+  color: var(--brand-midnight);
+  border: 1px solid rgb(184 159 125 / 0.55);
+  border-radius: 3px;
+  box-shadow: 5px 12px 24px rgb(0 0 0 / 0.38);
+}
+
+.swatch-brass-fastener {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle at 35% 35%, #e5d2b3, #b89f7d 60%, #6f5a3e 100%);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.5);
+}
+
+.swatches-header-card h2 {
+  font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.swatch-fan {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+}
+
+@media (min-width: 640px) {
+  .swatch-fan {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .swatch-fan {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.swatch-card {
+  padding: 1.15rem 1.25rem;
+  border-radius: 3px;
+  border: 1px solid rgb(184 159 125 / 0.42);
+  box-shadow: 4px 10px 22px rgb(0 0 0 / 0.36);
+}
+
+.swatch-card h3 {
+  font-size: 1.2rem;
+  line-height: 1.2;
+  margin: 0 0 0.4rem;
+}
+
+.swatch-card p {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.swatch-ivory {
+  background: #f4f1ea;
+  color: #0e1726;
+}
+
+.swatch-paper {
+  background: #ebe4d6;
+  color: #0e1726;
+}
+
+.swatch-champagne {
+  background: #c7b190;
+  color: #0e1726;
+}
+
+.swatch-slate {
+  background: #1e293b;
+  color: #f4f1ea;
+}
+
+.swatch-navy {
+  background: #101b2d;
+  color: #f4f1ea;
+}
+
+/* Drafting Process Sheet */
+.desk-process-sheet {
+  position: relative;
+  padding: clamp(1.5rem, 3.2vw, 2.5rem);
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0,
+      transparent 31px,
+      rgb(184 159 125 / 0.16) 31px,
+      rgb(184 159 125 / 0.16) 32px
+    ),
+    linear-gradient(160deg, #faf7f2 0%, #f1ece1 100%);
+  color: var(--brand-midnight);
+  border: 1px solid rgb(184 159 125 / 0.55);
+  border-radius: 3px;
+  box-shadow: 8px 18px 34px rgb(0 0 0 / 0.45);
+}
+
+.desk-process-sheet h2 {
+  font-size: clamp(1.65rem, 2.7vw, 2.25rem);
+  line-height: 1.15;
+  margin: 0 0 1.25rem;
+}
+
+.process-folio-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .process-folio-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem 1.5rem;
+  }
+}
+
+.process-folio-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgb(184 159 125 / 0.45);
+}
+
+.folio-step-num {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--brand-champagne-ink);
+  font-weight: 600;
+}
+
+.process-folio-step h3 {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  margin: 0 0 0.3rem;
+  color: var(--brand-midnight);
+}
+
+.process-folio-step p {
+  font-size: 0.89rem;
+  line-height: 1.58;
+  color: #334155;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Object 5: Studio Invitation Card & On-Table Desk Index
+   ========================================================================== */
+
+.desk-invitation {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.invitation-card {
+  position: relative;
+  max-width: 44rem;
+  width: 100%;
+  margin-inline: auto;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  background: linear-gradient(155deg, #fbf9f4 0%, #f2ede2 100%);
+  color: var(--brand-midnight);
+  border: 1px solid var(--table-brass);
+  border-radius: 3px;
+  box-shadow: 10px 22px 42px rgb(0 0 0 / 0.5);
+  text-align: center;
+}
+
+.invitation-foil-border {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgb(184 159 125 / 0.45);
+  pointer-events: none;
+}
+
+.invitation-head {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.invitation-seal {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 50%;
+  padding: 5px;
+  background: var(--brand-midnight);
+}
+
+.invitation-card h2 {
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  line-height: 1.12;
+  margin: 0 0 0.85rem;
+}
+
+.invitation-desc {
+  max-width: 50ch;
+  margin: 0 auto 1.5rem;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #334155;
+}
+
+.invitation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.invitation-direct {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #334155;
+}
+
+.invitation-email {
+  font-weight: 700;
+  color: var(--brand-midnight);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Integrated On-Table Desk Index Strip (replaces separate off-table footer) */
+.desk-index {
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  border-radius: 4px;
+  background: rgb(10 17 29 / 0.82);
+  border: 1px solid rgb(184 159 125 / 0.28);
+  color: var(--brand-ivory);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .desk-index {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.desk-index-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+}
+
+.desk-index-heading {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-champagne);
+}
+
+.desk-index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.15rem;
+}
+
+.desk-index-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  color: var(--brand-ivory);
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+
+.desk-index-list a:hover,
+.desk-index-list a:focus-visible {
+  color: var(--brand-champagne);
+  text-decoration: underline;
+}
+
+.desk-index-meta {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.desk-index-meta p {
+  margin: 0;
+}
+
+.desk-legal-notice {
+  color: #94a3b8;
+  margin-top: 0.2rem;
+}
+
+/* Chapter Progress Rail (hidden unless choreographed desktop mode is active) */
+.desk-chapter-rail {
+  display: none;
+}
+
+/* ==========================================================================
+   Desktop Choreographed Scroll-Story Mode
+   Activated only by tabletop.js when >= 1024px and reduced-motion is off.
+   ========================================================================== */
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .tabletop-world.is-choreographed .tabletop-track {
+    height: 520vh;
+  }
+
+  .tabletop-world.is-choreographed .tabletop-viewport {
+    position: sticky;
+    top: var(--table-header-h);
+    height: calc(100vh - var(--table-header-h));
+    height: calc(100dvh - var(--table-header-h));
+    overflow: hidden;
+  }
+
+  .tabletop-world.is-choreographed .tabletop-camera {
+    transform: translate3d(var(--cam-x, 0px), var(--cam-y, 0px), 0) scale(var(--cam-scale, 1));
+  }
+
+  .tabletop-world.is-choreographed .tabletop-surface {
+    height: 100%;
+    padding: 0;
+  }
+
+  .tabletop-world.is-choreographed .tabletop-stage {
+    position: relative;
+    height: 100%;
+    max-width: 82rem;
+    padding: 0;
+    display: block;
+  }
+
+  /* Position all narrative objects onto the continuous desktop blotter */
+  .tabletop-world.is-choreographed .desk-object {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin: 0;
+    will-change: transform, opacity;
+  }
+
+  /* Chapter 1: Welcome Sheet */
+  .tabletop-world.is-choreographed .desk-welcome-sheet {
+    width: min(34vw, 31rem);
+    z-index: 12;
+    opacity: var(--welcome-op, 1);
+    pointer-events: var(--welcome-pe, auto);
+    transform: translate3d(calc(-50% + var(--welcome-x, 19vw)), calc(-50% + var(--welcome-y, -2vh)), 0)
+      rotate(var(--welcome-rot, -1.2deg))
+      scale(var(--welcome-scale, 1));
+  }
+
+  /* Chapters 2 & 3: Laptop Station */
+  .tabletop-world.is-choreographed .desk-laptop-station {
+    width: min(78vw, 66rem);
+    z-index: var(--laptop-z, 10);
+    grid-template-columns: minmax(15rem, 19.5rem) minmax(0, 1fr);
+    gap: 1.75rem;
+    opacity: var(--laptop-op, 1);
+    pointer-events: var(--laptop-pe, auto);
+    transform: translate3d(calc(-50% + var(--laptop-x, -17vw)), calc(-50% + var(--laptop-y, 2vh)), 0)
+      scale(var(--laptop-scale, 0.72));
+  }
+
+  .tabletop-world.is-choreographed .laptop-desk-note {
+    opacity: var(--note-op, 0);
+    pointer-events: var(--note-pe, none);
+    transform: translate3d(var(--note-x, -18px), 0, 0);
+  }
+
+  .tabletop-world.is-choreographed .studio-laptop {
+    transform: perspective(1800px) rotateX(var(--laptop-tilt, 10deg));
+  }
+
+  .tabletop-world.is-choreographed .laptop-lid {
+    transform: rotateX(var(--lid-deg, -125deg));
+  }
+
+  .tabletop-world.is-choreographed .laptop-lid-outer {
+    opacity: var(--lid-outer-op, 1);
+  }
+
+  .tabletop-world.is-choreographed .laptop-lid-inner {
+    opacity: var(--lid-inner-op, 0);
+  }
+
+  .tabletop-world.is-choreographed .laptop-screen-viewport {
+    height: clamp(320px, 50vh, 450px);
+  }
+
+  .tabletop-world.is-choreographed .laptop-base {
+    transform: rotateX(var(--base-tilt, 64deg));
+  }
+
+  /* Chapter 4A: Studio Dossier */
+  .tabletop-world.is-choreographed .desk-dossier {
+    width: min(32vw, 28rem);
+    z-index: 14;
+    opacity: var(--dossier-op, 0);
+    pointer-events: var(--dossier-pe, none);
+    transform: translate3d(calc(-50% + var(--dossier-x, 8vw)), calc(-50% + var(--dossier-y, 12vh)), 0)
+      rotate(var(--dossier-rot, -1.6deg))
+      scale(var(--dossier-scale, 0.96));
+  }
+
+  /* Chapter 4B: Swatch Fan */
+  .tabletop-world.is-choreographed .desk-swatches {
+    width: min(44vw, 39rem);
+    z-index: 15;
+    opacity: var(--swatches-op, 0);
+    pointer-events: var(--swatches-pe, none);
+    transform: translate3d(calc(-50% + var(--swatches-x, 18vw)), calc(-50% + var(--swatches-y, 12vh)), 0)
+      rotate(var(--swatches-rot, 1.2deg))
+      scale(var(--swatches-scale, 0.96));
+  }
+
+  .tabletop-world.is-choreographed .desk-swatches .swatch-fan {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .tabletop-world.is-choreographed .desk-swatches .swatch-card {
+    padding: 0.85rem 1rem;
+  }
+
+  .tabletop-world.is-choreographed .desk-swatches .swatch-navy {
+    grid-column: span 2;
+  }
+
+  /* Chapter 4C: Drafting Process Sheet */
+  .tabletop-world.is-choreographed .desk-process-sheet {
+    width: min(50vw, 44rem);
+    z-index: 16;
+    opacity: var(--process-op, 0);
+    pointer-events: var(--process-pe, none);
+    transform: translate3d(calc(-50% + var(--process-x, 11vw)), calc(-50% + var(--process-y, 10vh)), 0)
+      rotate(var(--process-rot, -0.8deg))
+      scale(var(--process-scale, 0.96));
+  }
+
+  /* Chapter 5: Invitation Card & Desk Index */
+  .tabletop-world.is-choreographed .desk-invitation {
+    width: min(68vw, 56rem);
+    z-index: 18;
+    gap: 1rem;
+    opacity: var(--invite-op, 0);
+    pointer-events: var(--invite-pe, none);
+    transform: translate3d(calc(-50% + var(--invite-x, 8vw)), calc(-50% + var(--invite-y, 8vh)), 0)
+      scale(var(--invite-scale, 0.96));
+  }
+
+  .tabletop-world.is-choreographed .invitation-card {
+    padding: clamp(1.5rem, 2.6vw, 2.25rem);
+  }
+
+  /* Desk Chapter Rail */
+  .tabletop-world.is-choreographed .desk-chapter-rail {
+    position: fixed;
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.55rem 0.5rem;
+    border-radius: 999px;
+    background: rgb(14 23 38 / 0.85);
+    border: 1px solid rgb(184 159 125 / 0.35);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 26px rgb(0 0 0 / 0.45);
+  }
+
+  .chapter-pip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.65rem;
+    min-height: 2.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #cbd5e1;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .pip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgb(184 159 125 / 0.45);
+    flex: 0 0 auto;
+    transition: transform 180ms ease, background-color 180ms ease;
+  }
+
+  .chapter-pip.is-active {
+    background: rgb(184 159 125 / 0.16);
+    color: var(--brand-ivory);
+  }
+
+  .chapter-pip.is-active .pip-dot {
+    background: var(--brand-champagne);
+    transform: scale(1.25);
+  }
+
+  .chapter-pip:hover {
+    color: var(--brand-champagne);
+  }
+}
+
+/* ==========================================================================
+   Dedicated Tablet & Mobile Tabletop Framing
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  .desk-blotter {
+    inset: 0.65rem;
+    border-radius: 8px;
+  }
+
+  .tabletop-stage {
+    gap: 1.5rem;
+    padding: 1rem 0.5rem;
+  }
+
+  .laptop-screen-viewport {
+    height: clamp(320px, 56vh, 440px);
+  }
+
+  .laptop-base {
+    transform: rotateX(34deg);
+  }
+}
+
+@media (max-width: 639px) {
+  .tabletop-surface {
+    padding: 1.25rem 0.65rem 2rem;
+  }
+
+  .desk-blotter {
+    inset: 0.45rem;
+  }
+
+  .desk-welcome-sheet,
+  .laptop-desk-note,
+  .dossier-inner,
+  .desk-process-sheet,
+  .invitation-card {
+    padding: 1.25rem;
+  }
+
+  .laptop-bezel-top {
+    padding: 0.25rem 0.35rem 0.45rem;
+  }
+
+  .laptop-address-pill {
+    max-width: 100%;
+    font-size: 0.68rem;
+  }
+
+  .laptop-screen-viewport {
+    height: 360px;
+  }
+
+  .laptop-base {
+    width: 102%;
+    margin-left: -1%;
+    padding: 0.45rem 0.75rem 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabletop-camera,
+  .desk-object,
+  .scroll-cue-line,
+  .laptop-interaction-shield,
+  .pip-dot {
+    transition: none;
+  }
+}

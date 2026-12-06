@@ -67,13 +67,13 @@ test('Desktop live page is constrained to the browser mockup viewport', () => {
 const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const templateHomepage = fs.readFileSync(path.join(root, 'templates/one-pager-boilerplate/index.html'), 'utf8');
 
-test('Homepage showcase removes the architecture tab and embeds the real template homepage in mobile view', () => {
-  assert.doesNotMatch(homepage, /tab-architecture|view-architecture|Architektur\\s*&amp;\\s*JSON-Config|Architecture\\s*&amp;\\s*JSON Config/i);
-  assert.match(homepage, /id="tab-desktop"/);
-  assert.match(homepage, /id="tab-mobile"/);
-  assert.ok(homepage.includes('class="phone-preview-frame"'));
-  assert.ok(homepage.includes('src="templates/one-pager-boilerplate/index.html"'));
-  assert.ok(!homepage.includes('templates/one-pager-boilerplate/index.html#hero'));
+test('Projects page showcase removes the architecture tab and embeds the real template homepage in mobile view', () => {
+  assert.doesNotMatch(projects, /tab-architecture|view-architecture|Architektur\s*&amp;\s*JSON-Config|Architecture\s*&amp;\s*JSON Config/i);
+  assert.match(projects, /id="tab-desktop"/);
+  assert.match(projects, /id="tab-mobile"/);
+  assert.ok(projects.includes('class="phone-preview-frame"'));
+  assert.ok(projects.includes('src="templates/one-pager-boilerplate/index.html"'));
+  assert.ok(!projects.includes('templates/one-pager-boilerplate/index.html#hero'));
   assert.ok(templateHomepage.includes('Beispielbetrieb · Gartenbau & Handwerk'));
   assert.ok(templateHomepage.includes('Ihr Fachbetrieb für Gartenbau, Handwerk & Objektpflege'));
   assert.ok(templateHomepage.includes('Kostenloses Angebot anfragen'));
@@ -91,15 +91,22 @@ test('Template preview permits same-origin framing without weakening global fram
 
 const homepageSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
-test('Desktop showcase is a live interactive template preview with a fictional address', () => {
-  assert.ok(homepageSource.includes('class="desktop-preview-frame"'));
+test('Tabletop laptop showcase is a live interactive template preview with isolated scroll controls', () => {
+  const tabletopCss = fs.readFileSync(path.join(root, 'assets/css/tabletop.css'), 'utf8');
+  const tabletopJs = fs.readFileSync(path.join(root, 'assets/js/tabletop.js'), 'utf8');
+  assert.ok(homepageSource.includes('class="tabletop-preview-frame"'));
   assert.ok(homepageSource.includes('src="templates/one-pager-boilerplate/index.html"'));
   assert.ok(!homepageSource.includes('templates/one-pager-boilerplate/index.html#hero'));
   assert.ok(homepageSource.includes('www.meisterbetrieb-gartenbau.example'));
   assert.ok(!homepageSource.includes('gd-webdesign.de/templates/one-pager-boilerplate/'));
-  assert.ok(css.includes('.desktop-preview-frame'));
+  assert.ok(homepageSource.includes('id="laptop-interaction-shield"'));
+  assert.ok(homepageSource.includes('id="laptop-exit-btn"'));
+  assert.match(tabletopCss, /\.laptop-screen-viewport\s*\{[^}]*overscroll-behavior:\s*contain/s);
+  assert.match(tabletopCss, /prefers-reduced-motion:\s*reduce/);
+  assert.match(tabletopJs, /requestAnimationFrame/);
+  assert.match(tabletopJs, /prefers-reduced-motion:\s*reduce/);
   const mainScript = fs.readFileSync(path.join(root, 'assets/js/main.js'), 'utf8');
-  assert.match(mainScript, /desktop-preview-frame, \.phone-preview-frame/);
+  assert.match(mainScript, /desktop-preview-frame, \.phone-preview-frame, \.tabletop-preview-frame/);
 });
 
 test('Embedded preview scrolling stays contained and cannot chain to the agency homepage', () => {
