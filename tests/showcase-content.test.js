@@ -68,7 +68,8 @@ const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const templateHomepage = fs.readFileSync(path.join(root, 'templates/one-pager-boilerplate/index.html'), 'utf8');
 
 test('Homepage showcase removes developer-facing architecture views and embeds the real template in the tabletop preview', () => {
-  assert.doesNotMatch(homepage, /tab-architecture|view-architecture|Architektur\\s*&amp;\\s*JSON-Config|Architecture\\s*&amp;\\s*JSON Config/i);
+  assert.equal(homepage.includes('tab-architecture'), false);
+  assert.equal(homepage.includes('view-architecture'), false);
   assert.ok(homepage.includes('class="tabletop-preview-frame"'));
   assert.ok(homepage.includes('src="templates/one-pager-boilerplate/index.html"'));
   assert.ok(!homepage.includes('templates/one-pager-boilerplate/index.html#hero'));
@@ -76,7 +77,7 @@ test('Homepage showcase removes developer-facing architecture views and embeds t
   assert.ok(templateHomepage.includes('Ihr Fachbetrieb für Gartenbau, Handwerk & Objektpflege'));
   assert.ok(templateHomepage.includes('Kostenloses Angebot anfragen'));
   const tabletopCss = fs.readFileSync(path.join(root, 'assets/css/tabletop.css'), 'utf8');
-  assert.match(tabletopCss, /\\.tabletop-preview-frame/);
+  assert.ok(tabletopCss.includes('.tabletop-preview-frame'));
 });
 
 const netlifyConfig = fs.readFileSync(path.join(root, 'netlify.toml'), 'utf8');
