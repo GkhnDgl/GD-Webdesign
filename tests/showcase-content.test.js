@@ -77,6 +77,7 @@ test('Homepage showcase removes developer-facing architecture views and embeds t
   assert.ok(templateHomepage.includes('Ihr Fachbetrieb für Gartenbau, Handwerk & Objektpflege'));
   assert.ok(templateHomepage.includes('Kostenloses Angebot anfragen'));
   const tabletopCss = fs.readFileSync(path.join(root, 'assets/css/tabletop.css'), 'utf8');
+  // Use a literal substring check: an over-escaped dot in a regex previously caused a false negative.
   assert.ok(tabletopCss.includes('.tabletop-preview-frame'));
 });
 
