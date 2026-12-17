@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'nav.about': ['.nav-list a[href="#about"]', '.footer-nav-group a[href="#about"]'],
     'nav.contact': ['.nav-list a[href="#contact"]', '.footer-nav-group a[href="#contact"]'],
     'nav.cta': ['.nav-cta'],
-    'hero.badge': ['.hero-copy > .badge'],
+    'hero.badge': ['.hero-content > .badge'],
     'hero.title': ['#hero-title'],
     'hero.subtitle': ['.hero-description'],
     'hero.primary': ['.hero-actions .btn-primary'],
@@ -292,6 +292,55 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
+      // Redesigned homepage hero & contact CTA localization
+      const redesignHero = document.querySelector('.hero-redesign');
+      if (redesignHero && locale.hero) {
+        const heroBadge = redesignHero.querySelector('.hero-copy > .badge');
+        if (heroBadge && typeof locale.hero.badge === 'string') heroBadge.textContent = locale.hero.badge;
+        const proofItems = redesignHero.querySelectorAll('.hero-proof span');
+        [locale.hero.proof_one, locale.hero.proof_two, locale.hero.proof_three].forEach((val, idx) => {
+          const item = proofItems[idx];
+          if (!item || typeof val !== 'string') return;
+          const icon = item.querySelector('i');
+          item.textContent = '';
+          if (icon) item.append(icon, ' ');
+          item.append(document.createTextNode(val));
+        });
+        const noteText = redesignHero.querySelector('.hero-art-note-text');
+        if (noteText && typeof locale.hero.art_note === 'string') noteText.textContent = locale.hero.art_note;
+        const browserAddr = redesignHero.querySelector('.hero-browser-address');
+        if (browserAddr && typeof locale.hero.browser_address === 'string') browserAddr.textContent = locale.hero.browser_address;
+        const browserStatus = redesignHero.querySelector('.hero-browser-status');
+        if (browserStatus && typeof locale.hero.browser_status === 'string') browserStatus.textContent = locale.hero.browser_status;
+        const capStrong = redesignHero.querySelector('.hero-art-caption strong');
+        if (capStrong && typeof locale.hero.caption_title === 'string') capStrong.textContent = locale.hero.caption_title;
+        const capSpan = redesignHero.querySelector('.hero-art-caption span');
+        if (capSpan && typeof locale.hero.caption_subtitle === 'string') capSpan.textContent = locale.hero.caption_subtitle;
+      }
+
+      const marqueeTrack = document.querySelector('.studio-marquee-track');
+      if (marqueeTrack && locale.hero) {
+        const marqueeLabels = [
+          locale.hero.marquee_one,
+          locale.hero.marquee_two,
+          locale.hero.marquee_three,
+          locale.hero.marquee_four
+        ];
+        marqueeTrack.querySelectorAll('span').forEach((span, idx) => {
+          const label = marqueeLabels[idx % marqueeLabels.length];
+          if (typeof label === 'string') span.textContent = label;
+        });
+      }
+
+      const homeContactCtaPrimary = document.querySelector('#contact .section-cta-row .btn-primary');
+      if (homeContactCtaPrimary && locale.contact && typeof locale.contact.cta_primary === 'string') {
+        homeContactCtaPrimary.textContent = locale.contact.cta_primary;
+      }
+      const homeContactCtaSecondary = document.querySelector('#contact .section-cta-row .btn-secondary');
+      if (homeContactCtaSecondary && locale.contact && typeof locale.contact.cta_secondary === 'string') {
+        homeContactCtaSecondary.textContent = locale.contact.cta_secondary;
+      }
+
       const showcase = document.querySelector('#template-showcase');
       if (showcase && locale.template_showcase) {
         const ts = locale.template_showcase;
@@ -303,7 +352,9 @@ document.addEventListener('DOMContentLoaded', () => {
         setEl('#showcase-title', ts.title);
         setEl('.showcase-lead', ts.lead);
         setEl('#tab-desktop .tab-label', ts.tab_desktop);
+        setEl('#tab-tablet .tab-label', ts.tab_tablet);
         setEl('#tab-mobile .tab-label', ts.tab_mobile);
+        setEl('.browser-url', ts.browser_url);
         setEl('.browser-badge', ts.badge_performance);
         setEl('.mockup-hero-badge', ts.mockup_badge);
         setEl('.mockup-hero-title', ts.mockup_title);
@@ -327,7 +378,12 @@ document.addEventListener('DOMContentLoaded', () => {
         setEl('.showcase-feature-card:nth-child(2) .showcase-feature-desc', ts.feature2_desc);
         setEl('.showcase-feature-card:nth-child(3) .showcase-feature-title', ts.feature3_title);
         setEl('.showcase-feature-card:nth-child(3) .showcase-feature-desc', ts.feature3_desc);
-        setEl('.showcase-btn-demo span', ts.btn_demo);
+        const demoBtn = showcase.querySelector('.showcase-btn-demo');
+        if (demoBtn && typeof ts.btn_demo === 'string') {
+          const demoSpan = demoBtn.querySelector('span');
+          if (demoSpan) demoSpan.textContent = ts.btn_demo;
+          else demoBtn.textContent = ts.btn_demo;
+        }
         setEl('.showcase-btn-contact', ts.btn_contact);
       }
 
@@ -376,6 +432,8 @@ document.addEventListener('DOMContentLoaded', () => {
           const setC = (sel, val) => { const el = card.querySelector(sel); if (el && typeof val === 'string') el.textContent = val; };
           setC('.package-badge', locale.leistungen[k + '_badge']);
           setC('.package-title', locale.leistungen[k + '_title']);
+          setC('.package-price span', locale.leistungen.price_once);
+          setC('.package-monthly', locale.leistungen[k + '_monthly']);
           setC('.package-desc', locale.leistungen[k + '_desc']);
           setC('.package-cta', locale.leistungen[k + '_cta']);
           card.querySelectorAll('.package-feature').forEach((el, j) => { const fKey = k + '_feature' + (j + 1); if (locale.leistungen[fKey]) el.textContent = locale.leistungen[fKey]; });
@@ -562,8 +620,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       try { localStorage.setItem('preferred_language', language); } catch (_) { /* Storage may be unavailable. */ }
-      // Keep both same-origin live previews in sync with the selected locale.
-      document.querySelectorAll('.desktop-preview-frame, .phone-preview-frame').forEach((preview) => {
+      // Keep all same-origin live previews in sync with the selected locale.
+      document.querySelectorAll('.hero-browser-screen iframe, .hero-phone iframe, .desktop-preview-frame, #view-tablet iframe, .phone-preview-frame').forEach((preview) => {
         if (preview.contentWindow) {
           try { preview.contentWindow.location.reload(); } catch (_) { /* Preview may not be ready yet. */ }
         }
@@ -696,26 +754,35 @@ document.addEventListener('DOMContentLoaded', () => {
     if (stored === 'de' || stored === 'en') preferredLanguage = stored;
   } catch (_) { /* Storage may be unavailable. */ }
   setLanguage(preferredLanguage);
-});
 
+  // Editorial scroll reveals are progressive and never hide content when JavaScript or motion is unavailable.
+  if (!isTemplatePage && typeof window.matchMedia === 'function' && 'IntersectionObserver' in window) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion) {
+      const targets = document.querySelectorAll(
+        'main > section:not(.hero-section), .section-header, .bento-card, .process-step, .package-card, .case-study-card, .tech-item, .feature-item, .contact-form'
+      );
+      if (targets.length) {
+        const viewportH = window.innerHeight || 900;
+        const observer = new IntersectionObserver((entries, currentObserver) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            currentObserver.unobserve(entry.target);
+          });
+        }, { threshold: 0.04, rootMargin: '0px 0px -24px 0px' });
 
-// Editorial scroll reveals are progressive and never hide content when JavaScript is unavailable.
-document.addEventListener('DOMContentLoaded', () => {
-  if (document.body.classList.contains('template-master-a')) return;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion || !('IntersectionObserver' in window)) return;
-  const targets = document.querySelectorAll(
-    'main > section:not(.hero-section), .section-header, .bento-card, .process-step, .package-card, .case-study-card, .tech-item, .feature-item, .contact-form'
-  );
-  if (!targets.length) return;
-  targets.forEach((element) => element.setAttribute('data-reveal', ''));
-  document.documentElement.classList.add('motion-ready');
-  const observer = new IntersectionObserver((entries, currentObserver) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      currentObserver.unobserve(entry.target);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
-  targets.forEach((element) => observer.observe(element));
+        targets.forEach((element) => {
+          element.setAttribute('data-reveal', '');
+          const rect = typeof element.getBoundingClientRect === 'function' ? element.getBoundingClientRect() : null;
+          if (!rect || rect.top < viewportH * 0.94) {
+            element.classList.add('is-visible');
+          } else {
+            observer.observe(element);
+          }
+        });
+        document.documentElement.classList.add('motion-ready');
+      }
+    }
+  }
 });
