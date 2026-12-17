@@ -10,6 +10,7 @@ const boilerplateDe = JSON.parse(fs.readFileSync(path.join(root, 'templates/one-
 const boilerplateEn = JSON.parse(fs.readFileSync(path.join(root, 'templates/one-pager-boilerplate/locales/en.json'), 'utf8'));
 const template = fs.readFileSync(path.join(root, 'templates/one-pager-boilerplate/index.html'), 'utf8');
 const agency = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const contactPageHtml = fs.readFileSync(path.join(root, 'kontakt.html'), 'utf8');
 const script = fs.readFileSync(path.join(root, 'assets/js/main.js'), 'utf8');
 const styles = fs.readFileSync(path.join(root, 'assets/css/style.css'), 'utf8');
 const templateStyles = fs.readFileSync(path.join(root, 'templates/one-pager-boilerplate/style.css'), 'utf8');
@@ -110,7 +111,7 @@ test('privacy link styling is decoupled from shared localization JavaScript', ()
   assert.match(script, /privacyLink\.className = 'form-privacy-link';/);
   assert.match(styles, /\.form-privacy-link\s*\{[^}]*color:\s*var\(--brand-midnight\)/);
   assert.match(templateStyles, /\.form-privacy-link\s*\{[^}]*color:\s*var\(--color-primary\)/);
-  assert.match(agency, /class="form-privacy-link"/);
+  assert.match(contactPageHtml, /class="form-privacy-link"/);
   assert.match(template, /class="form-privacy-link"/);
 });
 
