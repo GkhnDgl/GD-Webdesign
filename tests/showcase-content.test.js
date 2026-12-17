@@ -67,17 +67,16 @@ test('Desktop live page is constrained to the browser mockup viewport', () => {
 const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const templateHomepage = fs.readFileSync(path.join(root, 'templates/one-pager-boilerplate/index.html'), 'utf8');
 
-test('Projects page showcase removes the architecture tab and embeds the real template homepage in mobile view', () => {
-  assert.doesNotMatch(projects, /tab-architecture|view-architecture|Architektur\s*&amp;\s*JSON-Config|Architecture\s*&amp;\s*JSON Config/i);
-  assert.match(projects, /id="tab-desktop"/);
-  assert.match(projects, /id="tab-mobile"/);
-  assert.ok(projects.includes('class="phone-preview-frame"'));
-  assert.ok(projects.includes('src="templates/one-pager-boilerplate/index.html"'));
-  assert.ok(!projects.includes('templates/one-pager-boilerplate/index.html#hero'));
+test('Homepage showcase removes developer-facing architecture views and embeds the real template in the tabletop preview', () => {
+  assert.doesNotMatch(homepage, /tab-architecture|view-architecture|Architektur\\s*&amp;\\s*JSON-Config|Architecture\\s*&amp;\\s*JSON Config/i);
+  assert.ok(homepage.includes('class="tabletop-preview-frame"'));
+  assert.ok(homepage.includes('src="templates/one-pager-boilerplate/index.html"'));
+  assert.ok(!homepage.includes('templates/one-pager-boilerplate/index.html#hero'));
   assert.ok(templateHomepage.includes('Beispielbetrieb · Gartenbau & Handwerk'));
   assert.ok(templateHomepage.includes('Ihr Fachbetrieb für Gartenbau, Handwerk & Objektpflege'));
   assert.ok(templateHomepage.includes('Kostenloses Angebot anfragen'));
-  assert.ok(css.includes('.phone-preview-frame'));
+  const tabletopCss = fs.readFileSync(path.join(root, 'assets/css/tabletop.css'), 'utf8');
+  assert.match(tabletopCss, /\\.tabletop-preview-frame/);
 });
 
 const netlifyConfig = fs.readFileSync(path.join(root, 'netlify.toml'), 'utf8');
