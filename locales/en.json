@@ -177,7 +177,12 @@
     "open_menu": "Open menu",
     "close_menu": "Close menu",
     "switch_to_english": "Switch language to English",
-    "switch_to_german": "Switch language to German"
+    "switch_to_german": "Switch language to German",
+    "hero_proof": "How GDesign works",
+    "hero_art": "A look at a responsive website concept",
+    "hero_phone": "The same website in its smartphone view",
+    "hero_desktop_preview": "GDesign website example in desktop view",
+    "hero_mobile_preview": "GDesign website example in smartphone view"
   },
   "leistungen": {
     "meta_title": "Services & Packages – GDesign",
