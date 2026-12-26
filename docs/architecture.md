@@ -147,7 +147,7 @@ This is the agreed offer structure. It does not imply that Templates B and C hav
 | Business | €549 | €39 | 30 minutes |
 | Profi / Growth | €899 | €59 | 30 minutes |
 
-These are the currently agreed commercial working prices. Tax treatment, contract wording, payment terms, and any future price changes must be confirmed separately before customer-facing contractual publication.
+These are the currently agreed commercial working prices. The current startup plan is to apply the German small-business VAT scheme (Kleinunternehmerregelung) under § 19 UStG, provided the statutory conditions are met. Confirm eligibility and the formal tax setup before public launch or invoicing. If the business later moves to standard VAT treatment, update customer-facing prices and tax wording. Contract wording, payment terms, and future price changes must also be confirmed before contractual publication.
 
 ### Starter
 
