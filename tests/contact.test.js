@@ -57,13 +57,19 @@ test('Existing public navigation and showcase remain linked to the contact journ
   assert.ok(index.includes('id="template-showcase"'));
   assert.ok(index.includes('href="kontakt.html"'));
   assert.ok(projects.includes('href="kontakt.html"'));
-  const homeForm = index.slice(index.indexOf('<form'), index.indexOf('</form>') + 7);
-  const requiredControls = homeForm.split('\n').filter((line) => /<(input|textarea)/.test(line) && line.includes(' required')).length;
+  const homeContactSection = index.slice(index.indexOf('id="contact"'), index.indexOf('</section>', index.indexOf('id="contact"')));
+  assert.ok(homeContactSection.includes('href="kontakt.html"'), 'homepage contact section must link to kontakt.html');
+  const homeFormMatch = index.match(/<form\b[^>]*>[\s\S]*?<\/form>/);
+  if (homeFormMatch) {
+    assert.match(homeFormMatch[0], /^<form\b[^>]*\bhidden\b[^>]*\baria-hidden="true"/, 'homepage must not expose a duplicate active contact form');
+  }
+  const contactForm = contact.slice(contact.indexOf('<form'), contact.indexOf('</form>') + 7);
+  const requiredControls = contactForm.split('\n').filter((line) => /<(input|textarea)/.test(line) && line.includes(' required')).length;
   assert.equal(requiredControls, 3);
-  assert.ok(homeForm.includes('id="subject"'));
-  assert.equal(/id="subject"[^>]*required/.test(homeForm), false);
-  assert.ok(homeForm.includes('disabled'));
-  assert.ok(homeForm.includes('data-contact-unavailable'));
+  assert.ok(contactForm.includes('id="subject"'));
+  assert.equal(/id="subject"[^>]*required/.test(contactForm), false);
+  assert.ok(contactForm.includes('disabled'));
+  assert.ok(contactForm.includes('data-contact-unavailable'));
   assert.ok(contact.includes('id="direct-contact"'));
   assert.ok(contact.includes('href="mailto:'));
 });

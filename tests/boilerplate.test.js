@@ -91,12 +91,16 @@ test('locale URLs resolve from each page location, including GitHub Pages subpat
 });
 
 
+const contactPage = fs.readFileSync(path.join(root, 'kontakt.html'), 'utf8');
+
 test('Netlify honeypot fields are hidden without inline styles blocked by the Content Security Policy', () => {
-  for (const page of [agency, template]) {
+  for (const page of [contactPage, template]) {
     assert.match(page, /netlify-honeypot="bot-field"/);
     assert.match(page, /<p class="hidden-field hidden">[\s\S]*name="bot-field"/);
     assert.doesNotMatch(page, /<p[^>]*style\s*=/i);
   }
+  assert.doesNotMatch(agency, /netlify-honeypot="bot-field"/, 'homepage should not duplicate the active contact form from kontakt.html');
+  assert.doesNotMatch(agency, /<p[^>]*style\s*=/i);
 });
 
 test('responsive styles include the desktop breakpoint and reduced-motion support', () => {
@@ -104,13 +108,134 @@ test('responsive styles include the desktop breakpoint and reduced-motion suppor
   assert.match(styles, /prefers-reduced-motion: reduce/);
 });
 
-test('privacy link styling is decoupled from shared localization JavaScript', () => {
+test('privacy link styling is decoupled from shared localization JavaScript and generated dynamically in DE and EN', async () => {
+  const vm = require('node:vm');
   assert.doesNotMatch(script, /emerald/i, 'shared JavaScript should not contain hardcoded emerald brand colors');
   assert.match(script, /privacyLink\.className = 'form-privacy-link';/);
   assert.match(styles, /\.form-privacy-link\s*\{[^}]*color:\s*var\(--brand-midnight\)/);
   assert.match(templateStyles, /\.form-privacy-link\s*\{[^}]*color:\s*var\(--color-primary\)/);
-  assert.match(agency, /class="form-privacy-link"/);
+  assert.match(contactPage, /class="form-privacy-link"/);
   assert.match(template, /class="form-privacy-link"/);
+
+  const boilerplateConfig = JSON.parse(fs.readFileSync(path.join(root, 'templates/one-pager-boilerplate/config.json'), 'utf8'));
+  const scenarios = [
+    {
+      name: 'agency kontakt.html',
+      bodyClasses: [],
+      baseURI: 'https://example.test/GD-Webdesign/kontakt.html',
+      expectedHref: 'datenschutz.html',
+      locales: { de, en }
+    },
+    {
+      name: 'Master Template A',
+      bodyClasses: ['template-master-a'],
+      baseURI: 'https://example.test/GD-Webdesign/templates/one-pager-boilerplate/index.html',
+      expectedHref: '#datenschutz',
+      locales: { de: boilerplateDe, en: boilerplateEn }
+    }
+  ];
+
+  for (const scenario of scenarios) {
+    const createNode = (tag) => {
+      const node = {
+        tagName: tag.toUpperCase(),
+        className: '',
+        href: '',
+        textContent: '',
+        children: [],
+        attributes: {},
+        append(...items) {
+          for (const item of items) {
+            if (typeof item === 'string') {
+              this.textContent += item;
+              this.children.push({ nodeType: 3, textContent: item });
+            } else {
+              this.children.push(item);
+            }
+          }
+        },
+        replaceChildren(...items) {
+          this.children = [];
+          this.textContent = '';
+          this.append(...items);
+        },
+        setAttribute(k, v) { this.attributes[k] = String(v); },
+        getAttribute(k) { return this.attributes[k] || null; },
+        addEventListener(evt, fn) { this['on_' + evt] = fn; },
+        querySelector() { return null; },
+        querySelectorAll() { return []; },
+        classList: {
+          add(c) { node.className = [...new Set([...node.className.split(/\s+/).filter(Boolean), c])].join(' '); },
+          remove(c) { node.className = node.className.split(/\s+/).filter((x) => x && x !== c).join(' '); },
+          contains(c) { return node.className.split(/\s+/).includes(c); },
+          toggle() {}
+        }
+      };
+      return node;
+    };
+
+    const docElement = { lang: 'de', style: { setProperty() {} }, classList: { add() {} } };
+    const body = createNode('body');
+    scenario.bodyClasses.forEach((c) => body.classList.add(c));
+    const privacyNote = createNode('p');
+    privacyNote.className = 'form-privacy-note';
+    const langBtn = createNode('button');
+    langBtn.id = 'language-toggle';
+    const listeners = {};
+    const context = {
+      document: {
+        baseURI: scenario.baseURI,
+        documentElement: docElement,
+        body,
+        title: '',
+        addEventListener: (evt, fn) => { listeners[evt] = fn; },
+        querySelector: (sel) => {
+          if (sel === '.form-privacy-note') return privacyNote;
+          if (sel === '#language-toggle') return langBtn;
+          return null;
+        },
+        querySelectorAll: () => [],
+        createTextNode: (value) => value,
+        createElement: createNode
+      },
+      window: { addEventListener() {}, innerWidth: 1280 },
+      fetch: async (url) => {
+        if (url.endsWith('/config.json')) return { ok: true, json: async () => boilerplateConfig };
+        if (url.endsWith('/locales/de.json')) return { ok: true, json: async () => scenario.locales.de };
+        if (url.endsWith('/locales/en.json')) return { ok: true, json: async () => scenario.locales.en };
+        throw new Error('Unexpected fetch: ' + url);
+      },
+      localStorage: { getItem: () => 'de', setItem() {} },
+      console: { warn() {}, error() {} },
+      URL,
+      Promise,
+      Set
+    };
+
+    vm.runInNewContext(script, context);
+    await listeners.DOMContentLoaded();
+    for (let i = 0; i < 20 && !privacyNote.children.some((c) => c.tagName === 'A'); i++) {
+      await new Promise((r) => setTimeout(r, 5));
+    }
+
+    const deLink = privacyNote.children.find((c) => c.tagName === 'A');
+    assert.ok(deLink, `${scenario.name}: privacy link must be created in DE`);
+    assert.equal(deLink.className, 'form-privacy-link', scenario.name);
+    assert.equal(deLink.href, scenario.expectedHref, scenario.name);
+    assert.equal(deLink.textContent, scenario.locales.de.contact.privacy_link, scenario.name);
+
+    langBtn.on_click();
+    for (let i = 0; i < 20 && docElement.lang !== 'en'; i++) {
+      await new Promise((r) => setTimeout(r, 5));
+    }
+
+    const enLink = privacyNote.children.find((c) => c.tagName === 'A');
+    assert.ok(enLink, `${scenario.name}: privacy link must be created in EN`);
+    assert.equal(enLink.className, 'form-privacy-link', scenario.name);
+    assert.equal(enLink.href, scenario.expectedHref, scenario.name);
+    assert.equal(enLink.textContent, scenario.locales.en.contact.privacy_link, scenario.name);
+    assert.notEqual(enLink.textContent, scenario.locales.de.contact.privacy_link, `${scenario.name}: privacy link label should localize`);
+  }
 });
 
 test('boilerplate desktop navigation links enforce single-line wrapping and header CTA is visually proportionate', () => {

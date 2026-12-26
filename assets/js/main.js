@@ -261,10 +261,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  let languageRequestId = 0;
+  let requestedLanguage = 'de';
+
   async function setLanguage(language) {
     if (!['de', 'en'].includes(language)) return;
+    const requestId = ++languageRequestId;
+    requestedLanguage = language;
     try {
       const locale = await loadLocale(language);
+      if (requestId !== languageRequestId) return;
+      const a11y = locale.accessibility || {};
+      const setAriaLabel = (root, selector, value) => {
+        const el = root ? root.querySelector(selector) : null;
+        if (el && typeof value === 'string') el.setAttribute('aria-label', value);
+      };
+      const setTitle = (root, selector, value) => {
+        const el = root ? root.querySelector(selector) : null;
+        if (el && typeof value === 'string') el.title = value;
+      };
       Object.entries(translations).forEach(([key, selectors]) => {
         const value = getValue(locale, key);
         if (typeof value === 'string') selectors.forEach((selector) => setText(selector, value));
@@ -292,6 +307,70 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
+      // Redesigned homepage hero & contact CTA localization
+      const redesignHero = document.querySelector('.hero-redesign');
+      if (redesignHero && locale.hero) {
+        setAriaLabel(redesignHero, '.hero-proof', a11y.hero_proof);
+        setAriaLabel(redesignHero, '.hero-art', a11y.hero_art);
+        setAriaLabel(redesignHero, '.hero-phone', a11y.hero_phone);
+        setTitle(redesignHero, '.hero-browser-screen iframe', a11y.hero_desktop_preview);
+        setTitle(redesignHero, '.hero-phone iframe', a11y.hero_mobile_preview);
+        const heroBadge = redesignHero.querySelector('.hero-copy > .badge');
+        if (heroBadge && typeof locale.hero.badge === 'string') heroBadge.textContent = locale.hero.badge;
+        const proofItems = redesignHero.querySelectorAll('.hero-proof span');
+        [locale.hero.proof_one, locale.hero.proof_two, locale.hero.proof_three].forEach((val, idx) => {
+          const item = proofItems[idx];
+          if (!item || typeof val !== 'string') return;
+          const icon = item.querySelector('i');
+          item.textContent = '';
+          if (icon) item.append(icon, ' ');
+          item.append(document.createTextNode(val));
+        });
+        const noteText = redesignHero.querySelector('.hero-art-note-text');
+        if (noteText && typeof locale.hero.art_note === 'string') noteText.textContent = locale.hero.art_note;
+        const browserAddr = redesignHero.querySelector('.hero-browser-address');
+        if (browserAddr && typeof locale.hero.browser_address === 'string') browserAddr.textContent = locale.hero.browser_address;
+        const browserStatus = redesignHero.querySelector('.hero-browser-status');
+        if (browserStatus && typeof locale.hero.browser_status === 'string') browserStatus.textContent = locale.hero.browser_status;
+        const capStrong = redesignHero.querySelector('.hero-art-caption strong');
+        if (capStrong && typeof locale.hero.caption_title === 'string') capStrong.textContent = locale.hero.caption_title;
+        const capSpan = redesignHero.querySelector('.hero-art-caption span');
+        if (capSpan && typeof locale.hero.caption_subtitle === 'string') capSpan.textContent = locale.hero.caption_subtitle;
+      }
+
+      const studioMarquee = document.querySelector('.studio-marquee');
+      if (studioMarquee && typeof a11y.studio_marquee === 'string') {
+        studioMarquee.setAttribute('aria-label', a11y.studio_marquee);
+      }
+
+      const marqueeTrack = document.querySelector('.studio-marquee-track');
+      if (marqueeTrack && locale.hero) {
+        const marqueeLabels = [
+          locale.hero.marquee_one,
+          locale.hero.marquee_two,
+          locale.hero.marquee_three,
+          locale.hero.marquee_four
+        ];
+        marqueeTrack.querySelectorAll('span').forEach((span, idx) => {
+          const label = marqueeLabels[idx % marqueeLabels.length];
+          if (typeof label === 'string') span.textContent = label;
+        });
+      }
+
+      const homeServicesCta = document.querySelector('#services .section-cta-row .btn-secondary');
+      if (homeServicesCta && locale.services && typeof locale.services.cta_link === 'string') {
+        homeServicesCta.textContent = locale.services.cta_link;
+      }
+
+      const homeContactCtaPrimary = document.querySelector('#contact .section-cta-row .btn-primary');
+      if (homeContactCtaPrimary && locale.contact && typeof locale.contact.cta_primary === 'string') {
+        homeContactCtaPrimary.textContent = locale.contact.cta_primary;
+      }
+      const homeContactCtaSecondary = document.querySelector('#contact .section-cta-row .btn-secondary');
+      if (homeContactCtaSecondary && locale.contact && typeof locale.contact.cta_secondary === 'string') {
+        homeContactCtaSecondary.textContent = locale.contact.cta_secondary;
+      }
+
       const showcase = document.querySelector('#template-showcase');
       if (showcase && locale.template_showcase) {
         const ts = locale.template_showcase;
@@ -303,7 +382,14 @@ document.addEventListener('DOMContentLoaded', () => {
         setEl('#showcase-title', ts.title);
         setEl('.showcase-lead', ts.lead);
         setEl('#tab-desktop .tab-label', ts.tab_desktop);
+        setEl('#tab-tablet .tab-label', ts.tab_tablet);
         setEl('#tab-mobile .tab-label', ts.tab_mobile);
+        setAriaLabel(showcase, '.showcase-controls', a11y.showcase_controls);
+        setAriaLabel(showcase, '.tablet-frame', a11y.showcase_tablet_frame);
+        setTitle(showcase, '.desktop-preview-frame', a11y.showcase_desktop_preview);
+        setTitle(showcase, '#view-tablet iframe', a11y.showcase_tablet_preview);
+        setTitle(showcase, '.phone-preview-frame', a11y.showcase_mobile_preview);
+        setEl('.browser-url', ts.browser_url);
         setEl('.browser-badge', ts.badge_performance);
         setEl('.mockup-hero-badge', ts.mockup_badge);
         setEl('.mockup-hero-title', ts.mockup_title);
@@ -327,7 +413,12 @@ document.addEventListener('DOMContentLoaded', () => {
         setEl('.showcase-feature-card:nth-child(2) .showcase-feature-desc', ts.feature2_desc);
         setEl('.showcase-feature-card:nth-child(3) .showcase-feature-title', ts.feature3_title);
         setEl('.showcase-feature-card:nth-child(3) .showcase-feature-desc', ts.feature3_desc);
-        setEl('.showcase-btn-demo span', ts.btn_demo);
+        const demoBtn = showcase.querySelector('.showcase-btn-demo');
+        if (demoBtn && typeof ts.btn_demo === 'string') {
+          const demoSpan = demoBtn.querySelector('span');
+          if (demoSpan) demoSpan.textContent = ts.btn_demo;
+          else demoBtn.textContent = ts.btn_demo;
+        }
         setEl('.showcase-btn-contact', ts.btn_contact);
       }
 
@@ -376,6 +467,8 @@ document.addEventListener('DOMContentLoaded', () => {
           const setC = (sel, val) => { const el = card.querySelector(sel); if (el && typeof val === 'string') el.textContent = val; };
           setC('.package-badge', locale.leistungen[k + '_badge']);
           setC('.package-title', locale.leistungen[k + '_title']);
+          setC('.package-price span', locale.leistungen.price_once);
+          setC('.package-monthly', locale.leistungen[k + '_monthly']);
           setC('.package-desc', locale.leistungen[k + '_desc']);
           setC('.package-cta', locale.leistungen[k + '_cta']);
           card.querySelectorAll('.package-feature').forEach((el, j) => { const fKey = k + '_feature' + (j + 1); if (locale.leistungen[fKey]) el.textContent = locale.leistungen[fKey]; });
@@ -548,6 +641,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (isTemplatePage) {
         const config = await loadConfig();
+        if (requestId !== languageRequestId) return;
         if (config) {
           document.body.classList.remove('config-invalid');
           if (configError) configError.classList.add('hidden');
@@ -561,14 +655,17 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
+      if (requestId !== languageRequestId) return;
       try { localStorage.setItem('preferred_language', language); } catch (_) { /* Storage may be unavailable. */ }
-      // Keep both same-origin live previews in sync with the selected locale.
-      document.querySelectorAll('.desktop-preview-frame, .phone-preview-frame').forEach((preview) => {
+      // Keep all same-origin live previews in sync with the selected locale.
+      document.querySelectorAll('.hero-browser-screen iframe, .hero-phone iframe, .desktop-preview-frame, #view-tablet iframe, .phone-preview-frame').forEach((preview) => {
         if (preview.contentWindow) {
           try { preview.contentWindow.location.reload(); } catch (_) { /* Preview may not be ready yet. */ }
         }
       });
     } catch (error) {
+      if (requestId !== languageRequestId) return;
+      requestedLanguage = document.documentElement.lang === 'en' ? 'en' : 'de';
       console.error('Unable to apply the selected language:', error);
     }
   }
@@ -630,7 +727,11 @@ document.addEventListener('DOMContentLoaded', () => {
     navigation.classList.remove('is-open');
     document.body.classList.remove('menu-open');
     const language = document.documentElement.lang === 'en' ? 'en' : 'de';
-    loadLocale(language).then((locale) => menuButton.setAttribute('aria-label', locale.accessibility.open_menu)).catch(() => {});
+    loadLocale(language).then((locale) => {
+      if ((document.documentElement.lang === 'en' ? 'en' : 'de') === language) {
+        menuButton.setAttribute('aria-label', locale.accessibility.open_menu);
+      }
+    }).catch(() => {});
   }
 
   if (menuButton && navigation) {
@@ -639,8 +740,12 @@ document.addEventListener('DOMContentLoaded', () => {
       menuButton.setAttribute('aria-expanded', String(open));
       navigation.classList.toggle('is-open', open);
       document.body.classList.toggle('menu-open', open);
-      loadLocale(document.documentElement.lang === 'en' ? 'en' : 'de').then((locale) => {
-        menuButton.setAttribute('aria-label', open ? locale.accessibility.close_menu : locale.accessibility.open_menu);
+      const language = document.documentElement.lang === 'en' ? 'en' : 'de';
+      loadLocale(language).then((locale) => {
+        if ((document.documentElement.lang === 'en' ? 'en' : 'de') === language &&
+            menuButton.getAttribute('aria-expanded') === String(open)) {
+          menuButton.setAttribute('aria-label', open ? locale.accessibility.close_menu : locale.accessibility.open_menu);
+        }
       }).catch(() => {});
     });
     navigation.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
@@ -685,7 +790,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (languageButton) {
     languageButton.addEventListener('click', () => {
-      setLanguage(document.documentElement.lang === 'de' ? 'en' : 'de');
+      setLanguage(requestedLanguage === 'de' ? 'en' : 'de');
     });
   }
 
@@ -696,4 +801,35 @@ document.addEventListener('DOMContentLoaded', () => {
     if (stored === 'de' || stored === 'en') preferredLanguage = stored;
   } catch (_) { /* Storage may be unavailable. */ }
   setLanguage(preferredLanguage);
+
+  // Editorial scroll reveals are progressive and never hide content when JavaScript or motion is unavailable.
+  if (!isTemplatePage && typeof window.matchMedia === 'function' && 'IntersectionObserver' in window) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion) {
+      const targets = document.querySelectorAll(
+        'main > section:not(.hero-section), .section-header, .bento-card, .process-step, .package-card, .case-study-card, .tech-item, .feature-item, .contact-form'
+      );
+      if (targets.length) {
+        const viewportH = window.innerHeight || 900;
+        const observer = new IntersectionObserver((entries, currentObserver) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            currentObserver.unobserve(entry.target);
+          });
+        }, { threshold: 0.04, rootMargin: '0px 0px -24px 0px' });
+
+        targets.forEach((element) => {
+          element.setAttribute('data-reveal', '');
+          const rect = typeof element.getBoundingClientRect === 'function' ? element.getBoundingClientRect() : null;
+          if (!rect || rect.top < viewportH * 0.94) {
+            element.classList.add('is-visible');
+          } else {
+            observer.observe(element);
+          }
+        });
+        document.documentElement.classList.add('motion-ready');
+      }
+    }
+  }
 });
