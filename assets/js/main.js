@@ -295,6 +295,16 @@ document.addEventListener('DOMContentLoaded', () => {
       // Redesigned homepage hero & contact CTA localization
       const redesignHero = document.querySelector('.hero-redesign');
       if (redesignHero && locale.hero) {
+        const heroProof = redesignHero.querySelector('.hero-proof');
+        const heroArt = redesignHero.querySelector('.hero-art');
+        const heroPhone = redesignHero.querySelector('.hero-phone');
+        const desktopPreview = redesignHero.querySelector('.hero-browser-screen iframe');
+        const mobilePreview = redesignHero.querySelector('.hero-phone iframe');
+        if (heroProof && typeof locale.accessibility.hero_proof === 'string') heroProof.setAttribute('aria-label', locale.accessibility.hero_proof);
+        if (heroArt && typeof locale.accessibility.hero_art === 'string') heroArt.setAttribute('aria-label', locale.accessibility.hero_art);
+        if (heroPhone && typeof locale.accessibility.hero_phone === 'string') heroPhone.setAttribute('aria-label', locale.accessibility.hero_phone);
+        if (desktopPreview && typeof locale.accessibility.hero_desktop_preview === 'string') desktopPreview.title = locale.accessibility.hero_desktop_preview;
+        if (mobilePreview && typeof locale.accessibility.hero_mobile_preview === 'string') mobilePreview.title = locale.accessibility.hero_mobile_preview;
         const heroBadge = redesignHero.querySelector('.hero-copy > .badge');
         if (heroBadge && typeof locale.hero.badge === 'string') heroBadge.textContent = locale.hero.badge;
         const proofItems = redesignHero.querySelectorAll('.hero-proof span');
