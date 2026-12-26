@@ -58,7 +58,7 @@
     "list_two": "Accessibility aligned with established standards",
     "list_three": "Clean, future-proof code",
     "second_title": "Fast on every device",
-    "second_description": "Optimized load times and technical search engine optimization improve visibility, user experience, and technical quality.",
+    "second_description": "Optimised load times and technical search engine optimisation improve visibility, user experience, and technical quality.",
     "third_title": "Clear and easy to use",
     "third_description": "Unique digital brand presence and thoughtful user journeys that inspire your target audience and build trust.",
     "fourth_title": "Thoughtfully built and ready to launch",
@@ -85,7 +85,7 @@
     "title": "Your new website in three simple steps",
     "lead": "Clearly structured, collaborative, and without unnecessary complexity.",
     "one_title": "Concept & Strategy",
-    "one_description": "In an initial consultation, we analyze your goals, target audience, and requirements. We create a custom concept and a clear design framework.",
+    "one_description": "In an initial consultation, we analyse your goals, target audience, and requirements. We create a custom concept and a clear design framework.",
     "two_title": "Implementation & Design",
     "two_description": "We build your project with modern HTML, CSS, and JavaScript. Usability, performance, and responsive layouts across devices are considered throughout the process.",
     "three_title": "Go-Live & Support",
@@ -169,7 +169,7 @@
     "feature2_title": "Privacy & accessibility",
     "feature2_desc": "Privacy and accessible interaction patterns are considered during planning and reviewed in the context of each project.",
     "feature3_title": "Tailored to your business",
-    "feature3_desc": "Colors, content, and contact details are adapted to match your brand and business.",
+    "feature3_desc": "Colours, content, and contact details are adapted to match your brand and business.",
     "btn_demo": "Open sample website in fullscreen",
     "btn_contact": "Discuss a similar project"
   },
@@ -224,14 +224,14 @@
     "package3_title": "Pro / Growth",
     "package3_monthly": "+ €59 / month",
     "package3_desc": "For businesses looking to expand their digital presence and grow their visibility.",
-    "package3_feature1": "One-time review and optimization of your Google Business Profile",
+    "package3_feature1": "One-time review and optimisation of your Google Business Profile",
     "package3_feature2": "Google Maps integration on your website",
     "package3_feature3": "Direct Google review link or a suitable review tool",
     "package3_feature4": "30 minutes of content care per month",
     "package3_feature5": "Personal support within the agreed scope",
     "package3_cta": "Request Pro",
     "package_care_note": "Monthly content care covers small changes to existing content. The allowance applies per calendar month and unused minutes expire. New pages, extensive revisions and additional functionality are quoted separately and only started after approval. Defects caused by our own implementation do not count towards the content-care allowance.",
-    "package_tax_note": "If the German small-business VAT scheme under Section 19 UStG applies, no VAT is charged."
+    "package_tax_note": "Where the small business scheme under Section 19 of the Value Added Tax Act (UStG) applies, no VAT is charged."
   },
   "projekte": {
     "meta_title": "Projects & Template Showcase – GDesign",
