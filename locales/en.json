@@ -231,7 +231,7 @@
     "package3_feature5": "Personal support within the agreed scope",
     "package3_cta": "Request Pro",
     "package_care_note": "Monthly content care covers small changes to existing content. The allowance applies per calendar month and unused minutes expire. New pages, extensive revisions and additional functionality are quoted separately and only started after approval. Defects caused by our own implementation do not count towards the content-care allowance.",
-    "package_tax_note": "No VAT is charged pursuant to Section 19 of the German VAT Act (UStG)."
+    "package_tax_note": "If the German small-business VAT scheme under Section 19 UStG applies, no VAT is charged."
   },
   "projekte": {
     "meta_title": "Projects & Template Showcase – GDesign",
