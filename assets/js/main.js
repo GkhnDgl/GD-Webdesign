@@ -462,6 +462,8 @@ document.addEventListener('DOMContentLoaded', () => {
         setPageEl('#packages .section-tag', locale.leistungen.packages_tag);
         setPageEl('#packages-title', locale.leistungen.packages_title);
         setPageEl('.packages-lead', locale.leistungen.packages_lead);
+        setPageEl('#package-care-note', locale.leistungen.package_care_note);
+        setPageEl('#package-tax-note', locale.leistungen.package_tax_note);
         document.querySelectorAll('.package-card').forEach((card, i) => {
           const k = ['package1', 'package2', 'package3'][i]; if (!k || !locale.leistungen[k + '_title']) return;
           const setC = (sel, val) => { const el = card.querySelector(sel); if (el && typeof val === 'string') el.textContent = val; };

@@ -1304,3 +1304,17 @@ button:focus-visible {
   }
   .project-preview-stage .showcase-panel { animation: none; }
 }
+
+
+/* Package pricing and service-scope notes */
+.package-notes {
+  max-width: 76rem;
+  margin: 2rem auto 0;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid rgb(184 159 125 / .45);
+  color: #536071;
+  font-size: .9rem;
+  line-height: 1.7;
+}
+.package-notes p + p { margin-top: .65rem; }
+.package-notes #package-tax-note { color: var(--brand-midnight); font-weight: 600; }

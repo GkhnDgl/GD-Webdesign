@@ -118,3 +118,16 @@ gantt
 - The original source plan uses relative labels such as “Tag 1–10” and “Woche 5–6” without explicit calendar dates. The calendar dates above are estimates anchored to the project start and updated to include the new scope.
 - Statuses reflect repository evidence available on `main` as of **2026-11-17**. M1.2 is not marked fully complete because the timed setup walkthrough remains outstanding. M1.3 covers the agency showcase and low-friction public enquiry only; post-contract onboarding belongs to M3.2. The latest successful production workflow observed is GitHub Pages on 2026-11-15; PR #44 has a successful Netlify deploy-preview check, not a verified production migration.
 - Financial assumptions and the 12-month revenue scenario remain in the source business calculation. Additional dashboard/backend subscription costs are not yet priced; update the financial model after selecting actual providers and plans.
+
+## Commercial package baseline and configurator dependency
+
+The agreed commercial model is documented in [Architecture & Hosting Decisions](architecture.md#9-commercial-packages-and-industry-template-relationship). Starter, Business, and Profi / Growth are offered across all three industry categories (Craft & outdoor services, Local services & studios, and Gastronomy & food). Package selection and industry-template selection are independent; the model is nine offer combinations built from three package definitions and three industry categories, not nine separate templates.
+
+The current working prices and monthly content-care allowances are:
+- Starter: €349 setup, €29/month, 15 minutes of monthly content care.
+- Business: €549 setup, €39/month, 30 minutes of monthly content care.
+- Profi / Growth: €899 setup, €59/month, 30 minutes of monthly content care.
+
+The future private dashboard configurator must use this separation and reflect the agreed capability inheritance and service boundaries. The configurator scope and implementation are not completed by documenting this commercial baseline. The timed Master Template A benchmark should be performed through the configured customer workflow once that workflow is available, avoiding a redundant manual benchmark beforehand.
+
+The package matrix is a commercial working baseline, not finalized contract wording. The current startup plan is to apply the Kleinunternehmerregelung under § 19 UStG, subject to eligibility and formal tax setup before launch. Payment terms, precise third-party review-tool implementation, and legal terms remain to be confirmed before contractual publication.
