@@ -261,10 +261,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  let languageRequestId = 0;
+  let requestedLanguage = 'de';
+
   async function setLanguage(language) {
     if (!['de', 'en'].includes(language)) return;
+    const requestId = ++languageRequestId;
+    requestedLanguage = language;
     try {
       const locale = await loadLocale(language);
+      if (requestId !== languageRequestId) return;
+      const a11y = locale.accessibility || {};
+      const setAriaLabel = (root, selector, value) => {
+        const el = root ? root.querySelector(selector) : null;
+        if (el && typeof value === 'string') el.setAttribute('aria-label', value);
+      };
+      const setTitle = (root, selector, value) => {
+        const el = root ? root.querySelector(selector) : null;
+        if (el && typeof value === 'string') el.title = value;
+      };
       Object.entries(translations).forEach(([key, selectors]) => {
         const value = getValue(locale, key);
         if (typeof value === 'string') selectors.forEach((selector) => setText(selector, value));
@@ -295,16 +310,11 @@ document.addEventListener('DOMContentLoaded', () => {
       // Redesigned homepage hero & contact CTA localization
       const redesignHero = document.querySelector('.hero-redesign');
       if (redesignHero && locale.hero) {
-        const heroProof = redesignHero.querySelector('.hero-proof');
-        const heroArt = redesignHero.querySelector('.hero-art');
-        const heroPhone = redesignHero.querySelector('.hero-phone');
-        const desktopPreview = redesignHero.querySelector('.hero-browser-screen iframe');
-        const mobilePreview = redesignHero.querySelector('.hero-phone iframe');
-        if (heroProof && typeof locale.accessibility.hero_proof === 'string') heroProof.setAttribute('aria-label', locale.accessibility.hero_proof);
-        if (heroArt && typeof locale.accessibility.hero_art === 'string') heroArt.setAttribute('aria-label', locale.accessibility.hero_art);
-        if (heroPhone && typeof locale.accessibility.hero_phone === 'string') heroPhone.setAttribute('aria-label', locale.accessibility.hero_phone);
-        if (desktopPreview && typeof locale.accessibility.hero_desktop_preview === 'string') desktopPreview.title = locale.accessibility.hero_desktop_preview;
-        if (mobilePreview && typeof locale.accessibility.hero_mobile_preview === 'string') mobilePreview.title = locale.accessibility.hero_mobile_preview;
+        setAriaLabel(redesignHero, '.hero-proof', a11y.hero_proof);
+        setAriaLabel(redesignHero, '.hero-art', a11y.hero_art);
+        setAriaLabel(redesignHero, '.hero-phone', a11y.hero_phone);
+        setTitle(redesignHero, '.hero-browser-screen iframe', a11y.hero_desktop_preview);
+        setTitle(redesignHero, '.hero-phone iframe', a11y.hero_mobile_preview);
         const heroBadge = redesignHero.querySelector('.hero-copy > .badge');
         if (heroBadge && typeof locale.hero.badge === 'string') heroBadge.textContent = locale.hero.badge;
         const proofItems = redesignHero.querySelectorAll('.hero-proof span');
@@ -326,6 +336,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (capStrong && typeof locale.hero.caption_title === 'string') capStrong.textContent = locale.hero.caption_title;
         const capSpan = redesignHero.querySelector('.hero-art-caption span');
         if (capSpan && typeof locale.hero.caption_subtitle === 'string') capSpan.textContent = locale.hero.caption_subtitle;
+      }
+
+      const studioMarquee = document.querySelector('.studio-marquee');
+      if (studioMarquee && typeof a11y.studio_marquee === 'string') {
+        studioMarquee.setAttribute('aria-label', a11y.studio_marquee);
       }
 
       const marqueeTrack = document.querySelector('.studio-marquee-track');
@@ -369,6 +384,11 @@ document.addEventListener('DOMContentLoaded', () => {
         setEl('#tab-desktop .tab-label', ts.tab_desktop);
         setEl('#tab-tablet .tab-label', ts.tab_tablet);
         setEl('#tab-mobile .tab-label', ts.tab_mobile);
+        setAriaLabel(showcase, '.showcase-controls', a11y.showcase_controls);
+        setAriaLabel(showcase, '.tablet-frame', a11y.showcase_tablet_frame);
+        setTitle(showcase, '.desktop-preview-frame', a11y.showcase_desktop_preview);
+        setTitle(showcase, '#view-tablet iframe', a11y.showcase_tablet_preview);
+        setTitle(showcase, '.phone-preview-frame', a11y.showcase_mobile_preview);
         setEl('.browser-url', ts.browser_url);
         setEl('.browser-badge', ts.badge_performance);
         setEl('.mockup-hero-badge', ts.mockup_badge);
@@ -621,6 +641,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (isTemplatePage) {
         const config = await loadConfig();
+        if (requestId !== languageRequestId) return;
         if (config) {
           document.body.classList.remove('config-invalid');
           if (configError) configError.classList.add('hidden');
@@ -634,6 +655,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
+      if (requestId !== languageRequestId) return;
       try { localStorage.setItem('preferred_language', language); } catch (_) { /* Storage may be unavailable. */ }
       // Keep all same-origin live previews in sync with the selected locale.
       document.querySelectorAll('.hero-browser-screen iframe, .hero-phone iframe, .desktop-preview-frame, #view-tablet iframe, .phone-preview-frame').forEach((preview) => {
@@ -642,6 +664,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     } catch (error) {
+      if (requestId !== languageRequestId) return;
+      requestedLanguage = document.documentElement.lang === 'en' ? 'en' : 'de';
       console.error('Unable to apply the selected language:', error);
     }
   }
@@ -703,7 +727,11 @@ document.addEventListener('DOMContentLoaded', () => {
     navigation.classList.remove('is-open');
     document.body.classList.remove('menu-open');
     const language = document.documentElement.lang === 'en' ? 'en' : 'de';
-    loadLocale(language).then((locale) => menuButton.setAttribute('aria-label', locale.accessibility.open_menu)).catch(() => {});
+    loadLocale(language).then((locale) => {
+      if ((document.documentElement.lang === 'en' ? 'en' : 'de') === language) {
+        menuButton.setAttribute('aria-label', locale.accessibility.open_menu);
+      }
+    }).catch(() => {});
   }
 
   if (menuButton && navigation) {
@@ -712,8 +740,12 @@ document.addEventListener('DOMContentLoaded', () => {
       menuButton.setAttribute('aria-expanded', String(open));
       navigation.classList.toggle('is-open', open);
       document.body.classList.toggle('menu-open', open);
-      loadLocale(document.documentElement.lang === 'en' ? 'en' : 'de').then((locale) => {
-        menuButton.setAttribute('aria-label', open ? locale.accessibility.close_menu : locale.accessibility.open_menu);
+      const language = document.documentElement.lang === 'en' ? 'en' : 'de';
+      loadLocale(language).then((locale) => {
+        if ((document.documentElement.lang === 'en' ? 'en' : 'de') === language &&
+            menuButton.getAttribute('aria-expanded') === String(open)) {
+          menuButton.setAttribute('aria-label', open ? locale.accessibility.close_menu : locale.accessibility.open_menu);
+        }
       }).catch(() => {});
     });
     navigation.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
@@ -758,7 +790,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (languageButton) {
     languageButton.addEventListener('click', () => {
-      setLanguage(document.documentElement.lang === 'de' ? 'en' : 'de');
+      setLanguage(requestedLanguage === 'de' ? 'en' : 'de');
     });
   }
 

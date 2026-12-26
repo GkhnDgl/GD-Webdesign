@@ -672,3 +672,274 @@ test('Master Template A renders configured customer content and typed CTAs in bo
   assert.equal(getNode('.brand-logo').children[0].alt, 'Customer logo');
   assert.equal(mockDocument.title, config.seo.title.en);
 });
+
+test('Homepage showcase and marquee accessibility labels and iframe titles localize in both directions', async () => {
+  const vm = require('node:vm');
+
+  // Verify initial German HTML fallback values match locales/de.json
+  assert.ok(indexHtml.includes(`aria-label="${de.accessibility.studio_marquee}"`));
+  assert.ok(indexHtml.includes(`aria-label="${de.accessibility.showcase_controls}"`));
+  assert.ok(indexHtml.includes(`aria-label="${de.accessibility.showcase_tablet_frame}"`));
+  assert.ok(indexHtml.includes(`title="${de.accessibility.showcase_desktop_preview}"`));
+  assert.ok(indexHtml.includes(`title="${de.accessibility.showcase_tablet_preview}"`));
+  assert.ok(indexHtml.includes(`title="${de.accessibility.showcase_mobile_preview}"`));
+  assert.ok(indexHtml.includes(`<li>${de.services.list_one}</li>`), 'index.html German service list_one fallback must match locales/de.json');
+
+  const createEl = (tag = 'div') => ({
+    tagName: tag.toUpperCase(),
+    textContent: '',
+    title: '',
+    content: '',
+    attributes: {},
+    listeners: {},
+    classList: { add() {}, remove() {}, contains() { return false; }, toggle() {} },
+    setAttribute(k, v) { this.attributes[k] = String(v); },
+    getAttribute(k) { return this.attributes[k] ?? null; },
+    removeAttribute(k) { delete this.attributes[k]; },
+    addEventListener(evt, fn) { this.listeners[evt] = fn; },
+    matches() { return false; },
+    append() {},
+    replaceChildren() {},
+    querySelector() { return null; },
+    querySelectorAll() { return []; }
+  });
+
+  const nodes = {
+    heroProof: createEl('div'),
+    heroArt: createEl('div'),
+    heroPhone: createEl('div'),
+    heroDesktopIframe: createEl('iframe'),
+    heroMobileIframe: createEl('iframe'),
+    studioMarquee: createEl('div'),
+    showcaseControls: createEl('div'),
+    tabletFrame: createEl('div'),
+    showcaseDesktopIframe: createEl('iframe'),
+    showcaseTabletIframe: createEl('iframe'),
+    showcaseMobileIframe: createEl('iframe'),
+    langBtn: createEl('button')
+  };
+
+  const heroRoot = {
+    querySelector(sel) {
+      if (sel === '.hero-proof') return nodes.heroProof;
+      if (sel === '.hero-art') return nodes.heroArt;
+      if (sel === '.hero-phone') return nodes.heroPhone;
+      if (sel === '.hero-browser-screen iframe') return nodes.heroDesktopIframe;
+      if (sel === '.hero-phone iframe') return nodes.heroMobileIframe;
+      return null;
+    },
+    querySelectorAll() { return []; }
+  };
+
+  const showcaseRoot = {
+    querySelector(sel) {
+      if (sel === '.showcase-controls') return nodes.showcaseControls;
+      if (sel === '.tablet-frame') return nodes.tabletFrame;
+      if (sel === '.desktop-preview-frame') return nodes.showcaseDesktopIframe;
+      if (sel === '#view-tablet iframe') return nodes.showcaseTabletIframe;
+      if (sel === '.phone-preview-frame') return nodes.showcaseMobileIframe;
+      return null;
+    },
+    querySelectorAll() { return []; }
+  };
+
+  const docElement = createEl('html');
+  docElement.lang = 'de';
+  const listeners = {};
+  const context = {
+    document: {
+      baseURI: 'https://example.test/GD-Webdesign/index.html',
+      documentElement: docElement,
+      body: createEl('body'),
+      title: '',
+      addEventListener: (evt, fn) => { listeners[evt] = fn; },
+      querySelector(sel) {
+        if (sel === '.hero-redesign') return heroRoot;
+        if (sel === '.studio-marquee') return nodes.studioMarquee;
+        if (sel === '#template-showcase') return showcaseRoot;
+        if (sel === '#language-toggle') return nodes.langBtn;
+        return null;
+      },
+      querySelectorAll() { return []; },
+      createElement: createEl,
+      createTextNode: (v) => v
+    },
+    window: { addEventListener() {}, innerWidth: 1280 },
+    fetch: async (url) => {
+      if (url.endsWith('/locales/de.json')) return { ok: true, json: async () => de };
+      if (url.endsWith('/locales/en.json')) return { ok: true, json: async () => en };
+      throw new Error('Unexpected fetch: ' + url);
+    },
+    localStorage: { getItem: () => 'de', setItem() {} },
+    console: { warn() {}, error() {} },
+    URL,
+    Promise,
+    Set
+  };
+
+  vm.runInNewContext(mainJs, context);
+  await listeners.DOMContentLoaded();
+  await new Promise((r) => setTimeout(r, 15));
+
+  const checkLocale = (locale, lang) => {
+    assert.equal(docElement.lang, lang);
+    assert.equal(nodes.heroProof.getAttribute('aria-label'), locale.accessibility.hero_proof);
+    assert.equal(nodes.heroArt.getAttribute('aria-label'), locale.accessibility.hero_art);
+    assert.equal(nodes.heroPhone.getAttribute('aria-label'), locale.accessibility.hero_phone);
+    assert.equal(nodes.heroDesktopIframe.title, locale.accessibility.hero_desktop_preview);
+    assert.equal(nodes.heroMobileIframe.title, locale.accessibility.hero_mobile_preview);
+    assert.equal(nodes.studioMarquee.getAttribute('aria-label'), locale.accessibility.studio_marquee);
+    assert.equal(nodes.showcaseControls.getAttribute('aria-label'), locale.accessibility.showcase_controls);
+    assert.equal(nodes.tabletFrame.getAttribute('aria-label'), locale.accessibility.showcase_tablet_frame);
+    assert.equal(nodes.showcaseDesktopIframe.title, locale.accessibility.showcase_desktop_preview);
+    assert.equal(nodes.showcaseTabletIframe.title, locale.accessibility.showcase_tablet_preview);
+    assert.equal(nodes.showcaseMobileIframe.title, locale.accessibility.showcase_mobile_preview);
+  };
+
+  checkLocale(de, 'de');
+
+  nodes.langBtn.listeners.click();
+  for (let i = 0; i < 30 && docElement.lang !== 'en'; i++) await new Promise((r) => setTimeout(r, 5));
+  checkLocale(en, 'en');
+
+  nodes.langBtn.listeners.click();
+  for (let i = 0; i < 30 && docElement.lang !== 'de'; i++) await new Promise((r) => setTimeout(r, 5));
+  checkLocale(de, 'de');
+});
+
+test('Language switching ignores out-of-order responses and recovers cleanly from fetch errors', async () => {
+  const vm = require('node:vm');
+  const deferred = () => {
+    let resolve;
+    let reject;
+    const promise = new Promise((res, rej) => { resolve = res; reject = rej; });
+    return { promise, resolve, reject };
+  };
+
+  const createEl = (tag = 'div') => ({
+    tagName: tag.toUpperCase(),
+    textContent: '',
+    title: '',
+    content: '',
+    attributes: {},
+    listeners: {},
+    classList: { add() {}, remove() {}, contains() { return false; }, toggle() {} },
+    setAttribute(k, v) { this.attributes[k] = String(v); },
+    getAttribute(k) { return this.attributes[k] ?? null; },
+    removeAttribute(k) { delete this.attributes[k]; },
+    addEventListener(evt, fn) { this.listeners[evt] = fn; },
+    matches() { return false; },
+    append() {},
+    replaceChildren() {},
+    querySelector() { return null; },
+    querySelectorAll() { return []; }
+  });
+
+  const docElement = createEl('html');
+  docElement.lang = 'de';
+  const heroTitle = createEl('h1');
+  const showcaseControls = createEl('div');
+  const langBtn = createEl('button');
+  let storedLang = 'de';
+  const listeners = {};
+  const requests = [];
+  const consoleErrors = [];
+
+  const context = {
+    document: {
+      baseURI: 'https://example.test/GD-Webdesign/index.html',
+      documentElement: docElement,
+      body: createEl('body'),
+      title: '',
+      addEventListener: (evt, fn) => { listeners[evt] = fn; },
+      querySelector(sel) {
+        if (sel === '#language-toggle') return langBtn;
+        if (sel === '#template-showcase') {
+          return {
+            querySelector(child) {
+              return child === '.showcase-controls' ? showcaseControls : null;
+            },
+            querySelectorAll() { return []; }
+          };
+        }
+        return null;
+      },
+      querySelectorAll(sel) {
+        if (sel === '#hero-title') return [heroTitle];
+        return [];
+      },
+      createElement: createEl,
+      createTextNode: (v) => v
+    },
+    window: { addEventListener() {}, innerWidth: 1280 },
+    fetch: (url) => {
+      const d = deferred();
+      requests.push({ url, ...d });
+      return d.promise;
+    },
+    localStorage: { getItem: () => storedLang, setItem: (_k, v) => { storedLang = v; } },
+    console: { warn() {}, error: (...args) => consoleErrors.push(args.join(' ')) },
+    URL,
+    Promise,
+    Set
+  };
+
+  const flush = () => new Promise((r) => setTimeout(r, 15));
+
+  vm.runInNewContext(mainJs, context);
+  listeners.DOMContentLoaded();
+  assert.equal(requests.length, 1);
+  assert.ok(requests[0].url.endsWith('/locales/de.json'));
+  requests[0].resolve({ ok: true, json: async () => de });
+  await flush();
+  assert.equal(docElement.lang, 'de');
+  assert.equal(heroTitle.textContent, de.hero.title);
+
+  // Rapidly click DE -> EN -> DE while EN is still pending
+  langBtn.listeners.click();
+  langBtn.listeners.click();
+  assert.equal(requests.length, 3);
+  assert.ok(requests[1].url.endsWith('/locales/en.json'), 'first click must request EN');
+  assert.ok(requests[2].url.endsWith('/locales/de.json'), 'second rapid click must request DE');
+
+  // Resolve the newer DE request FIRST, then the stale EN request SECOND
+  requests[2].resolve({ ok: true, json: async () => de });
+  await flush();
+  assert.equal(docElement.lang, 'de');
+  assert.equal(heroTitle.textContent, de.hero.title);
+  assert.equal(showcaseControls.getAttribute('aria-label'), de.accessibility.showcase_controls);
+
+  requests[1].resolve({ ok: true, json: async () => en });
+  await flush();
+  assert.equal(docElement.lang, 'de', 'stale EN response must not overwrite DE');
+  assert.equal(heroTitle.textContent, de.hero.title, 'stale EN title must not overwrite DE');
+  assert.equal(showcaseControls.getAttribute('aria-label'), de.accessibility.showcase_controls, 'stale EN aria-label must not overwrite DE');
+  assert.equal(langBtn.textContent, 'EN');
+  assert.equal(langBtn.getAttribute('aria-pressed'), 'false');
+  assert.equal(storedLang, 'de');
+
+  // Failed latest request must leave current language consistent and reset toggle state
+  langBtn.listeners.click();
+  assert.equal(requests.length, 4);
+  assert.ok(requests[3].url.endsWith('/locales/en.json'));
+  requests[3].reject(new Error('Network offline'));
+  await flush();
+  assert.equal(docElement.lang, 'de');
+  assert.equal(heroTitle.textContent, de.hero.title);
+  assert.equal(langBtn.textContent, 'EN');
+  assert.equal(langBtn.getAttribute('aria-pressed'), 'false');
+  assert.equal(consoleErrors.length, 1);
+
+  // Next toggle click should retry EN cleanly (because requestedLanguage rolled back to DE)
+  langBtn.listeners.click();
+  assert.equal(requests.length, 5);
+  assert.ok(requests[4].url.endsWith('/locales/en.json'));
+  requests[4].resolve({ ok: true, json: async () => en });
+  await flush();
+  assert.equal(docElement.lang, 'en');
+  assert.equal(heroTitle.textContent, en.hero.title);
+  assert.equal(showcaseControls.getAttribute('aria-label'), en.accessibility.showcase_controls);
+  assert.equal(langBtn.textContent, 'DE');
+  assert.equal(langBtn.getAttribute('aria-pressed'), 'true');
+  assert.equal(storedLang, 'en');
+});

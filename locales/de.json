@@ -182,7 +182,13 @@
     "hero_art": "Einblick in ein responsives Website-Konzept",
     "hero_phone": "Dieselbe Website in der Smartphone-Ansicht",
     "hero_desktop_preview": "Website-Beispiel von GDesign in der Desktop-Ansicht",
-    "hero_mobile_preview": "Website-Beispiel von GDesign in der Smartphone-Ansicht"
+    "hero_mobile_preview": "Website-Beispiel von GDesign in der Smartphone-Ansicht",
+    "studio_marquee": "Konzeption, Webdesign, Entwicklung und Betreuung",
+    "showcase_controls": "Geräteansicht der Website-Vorschau",
+    "showcase_desktop_preview": "Interaktive Desktop-Vorschau des GDesign Branchenkonzepts",
+    "showcase_tablet_frame": "Tablet-Vorschau",
+    "showcase_tablet_preview": "Interaktive Tablet-Vorschau des GDesign Branchenkonzepts",
+    "showcase_mobile_preview": "Interaktive Smartphone-Vorschau des GDesign Branchenkonzepts"
   },
   "leistungen": {
     "meta_title": "Leistungen & Pakete – GDesign",

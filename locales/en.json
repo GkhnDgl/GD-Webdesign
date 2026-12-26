@@ -182,7 +182,13 @@
     "hero_art": "A look at a responsive website concept",
     "hero_phone": "The same website in its smartphone view",
     "hero_desktop_preview": "GDesign website example in desktop view",
-    "hero_mobile_preview": "GDesign website example in smartphone view"
+    "hero_mobile_preview": "GDesign website example in smartphone view",
+    "studio_marquee": "Concept, web design, development and support",
+    "showcase_controls": "Device view for the website preview",
+    "showcase_desktop_preview": "Interactive desktop preview of the GDesign industry concept",
+    "showcase_tablet_frame": "Tablet preview",
+    "showcase_tablet_preview": "Interactive tablet preview of the GDesign industry concept",
+    "showcase_mobile_preview": "Interactive smartphone preview of the GDesign industry concept"
   },
   "leistungen": {
     "meta_title": "Services & Packages – GDesign",
