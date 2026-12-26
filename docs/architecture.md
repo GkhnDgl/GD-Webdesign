@@ -127,3 +127,71 @@ The roadmap defines the staged delivery:
 - **M3.3:** extend the dashboard with active customer operations after the first pilot onboarding.
 - **Later phases:** improve integrations and automation only when actual customer volume and operating evidence justify them.
 
+## 9. Commercial packages and industry-template relationship
+
+The commercial package and the industry template are separate selections. Every package is offered for every industry category; do not create a separate template for each package combination.
+
+| Industry category | Starter | Business | Profi / Growth |
+|---|:---:|:---:|:---:|
+| Craft & outdoor services (Template A) | Available | Available | Available |
+| Local services & studios (Template B) | Available | Available | Available |
+| Gastronomy & food (Template C) | Available | Available | Available |
+
+This is the agreed offer structure. It does not imply that Templates B and C have already been implemented; template delivery status remains governed by the roadmap.
+
+### Agreed package prices and monthly content-care allowance
+
+| Package | One-time setup fee | Monthly fee | Monthly content-care allowance |
+|---|---:|---:|---:|
+| Starter | €349 | €29 | 15 minutes |
+| Business | €549 | €39 | 30 minutes |
+| Profi / Growth | €899 | €59 | 30 minutes |
+
+These are the currently agreed commercial working prices. Tax treatment, contract wording, payment terms, and any future price changes must be confirmed separately before customer-facing contractual publication.
+
+### Starter
+
+- Single-page website.
+- Responsive layout.
+- Business information and contact options.
+- SEO basics.
+- 15 minutes of monthly content care.
+
+### Business
+
+Includes the meaningful Starter capabilities, plus:
+
+- Expanded content sections.
+- Reference gallery / slider.
+- WhatsApp contact button.
+- Enhanced local SEO.
+- 30 minutes of monthly content care.
+
+### Profi / Growth
+
+Includes the meaningful Business capabilities, plus:
+
+- One-time Google Business Profile review and optimization during initial setup, subject to customer access and authorization.
+- Google Maps integration on the website.
+- A direct Google review link or an appropriately selected review tool.
+- 30 minutes of monthly content care.
+
+The Profi package does not include ongoing Google Business Profile administration, review monitoring or replies, recurring profile posts, active review campaigns, ongoing SEO campaigns, or ranking guarantees.
+
+### Monthly content-care boundaries
+
+- The allowance applies per calendar month.
+- Unused minutes expire at month-end and do not roll over.
+- Included content care covers small changes to existing content, such as text edits, image replacements, opening-hours and contact-detail updates, and adjustments to existing service descriptions.
+- Larger redesigns, extensive new pages, and new functionality are outside the allowance and require a separate estimate.
+- Additional work is only started after the customer has approved the scope and separate cost.
+- Requests and time spent must be documented.
+- Defects caused by GD Webdesign's own implementation are corrected without consuming the customer's content-care allowance. This does not create an unlimited maintenance or third-party service guarantee; responsibilities and exclusions must be described clearly in the customer agreement.
+
+### Shared package-definition rules for the future configurator
+
+- Model package capabilities independently from industry-specific template sections.
+- Resolve package inheritance explicitly: Business includes the meaningful Starter capabilities; Profi includes the meaningful Business capabilities.
+- Do not interpret “includes” as a promise that every industry-specific section is identical. The selected template determines the applicable content structure; the package determines the commercial capabilities.
+- Keep optional third-party integrations, provider fees, and technical feasibility explicit. In particular, finalize the implementation and privacy requirements for review widgets/tools before promising a specific provider or data feed.
+- Treat the package matrix as the agreed commercial working baseline, not as finalized legal terms.
