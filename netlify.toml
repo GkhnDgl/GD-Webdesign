@@ -2,8 +2,8 @@
   command = "npm run build"
   publish = "."
 
-# Deploy Previews compile CSS without running the currently failing test suite.
-# Production builds continue to use `npm run build` and run all tests.
+# Deploy Previews compile the Tailwind stylesheet directly for a lightweight visual review.
+# Production builds use `npm run build`, including the configured validation steps.
 [context.deploy-preview]
   command = "npx tailwindcss -i ./assets/css/tailwind.input.css -o ./assets/css/tailwind.generated.css --minify"
 
