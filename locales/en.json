@@ -198,7 +198,7 @@
     "lead": "From design to launch, with a clear offer and personal support that continues after your website goes live.",
     "packages_tag": "Website packages",
     "packages_title": "Clear packages for clear requirements",
-    "packages_lead": "Three clearly structured offers with a one-time setup and monthly support.",
+    "packages_lead": "Three clearly defined packages with a one-time setup fee and monthly support.",
     "price_once": "one-time",
     "package1_badge": "Essential",
     "package1_title": "Starter",
@@ -224,12 +224,14 @@
     "package3_title": "Pro / Growth",
     "package3_monthly": "+ €59 / month",
     "package3_desc": "For businesses looking to expand their digital presence and grow their visibility.",
-    "package3_feature1": "Extended local visibility",
-    "package3_feature2": "Google Maps optimization",
-    "package3_feature3": "Review tools",
-    "package3_feature4": "60 minutes of updates per month",
+    "package3_feature1": "One-time review and optimization of your Google Business Profile",
+    "package3_feature2": "Google Maps integration on your website",
+    "package3_feature3": "Direct Google review link or a suitable review tool",
+    "package3_feature4": "30 minutes of content care per month",
     "package3_feature5": "Personal support within the agreed scope",
-    "package3_cta": "Request Pro"
+    "package3_cta": "Request Pro",
+    "package_care_note": "Monthly content care covers small changes to existing content. The allowance applies per calendar month and unused minutes expire. New pages, extensive revisions and additional functionality are quoted separately and only started after approval. Defects caused by our own implementation do not count towards the content-care allowance.",
+    "package_tax_note": "No VAT is charged pursuant to Section 19 of the German VAT Act (UStG)."
   },
   "projekte": {
     "meta_title": "Projects & Template Showcase – GDesign",
