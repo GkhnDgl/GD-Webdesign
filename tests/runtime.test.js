@@ -98,8 +98,9 @@ test('Root locale files contain agency-specific content and no generic business 
 
   assert.equal(de.nav.brand, 'GDesign');
   assert.equal(en.nav.brand, 'GDesign');
-  assert.match(de.hero.title, /Digitale Erlebnisse/);
-  assert.match(en.hero.title, /Digital experiences/);
+  assert.match(de.hero.title, /Auftritt, der überzeugt/);
+  assert.match(en.hero.title, /website that makes an impression/);
+  assert.ok(indexHtml.includes(de.hero.title), 'index.html hero title should match German locale');
 });
 
 test('Contact form placeholders exist in both locales', () => {
@@ -138,14 +139,53 @@ function checkSelectorMatchesHtml(selector, html, docName) {
   }
 }
 
-test('All translation map selectors match elements in both index.html and boilerplate index.html', () => {
+test('All translation map selectors match Master Template A and applicable homepage elements, including redesigned guards', () => {
   const translations = getTranslations();
+  const templateOnlyKeys = new Set([
+    'hero.badge',
+    'hero.metric_code',
+    'hero.metric_code_label',
+    'hero.metric_speed',
+    'hero.metric_speed_label',
+    'hero.metric_accessibility',
+    'hero.metric_accessibility_label',
+    'nav.services',
+    'nav.gallery',
+    'nav.process',
+    'nav.about',
+    'nav.contact'
+  ]);
   for (const [key, selectors] of Object.entries(translations)) {
     for (const selector of selectors) {
-      checkSelectorMatchesHtml(selector, indexHtml, 'index.html');
       checkSelectorMatchesHtml(selector, boilerplateHtml, 'templates/one-pager-boilerplate/index.html');
+      if (!templateOnlyKeys.has(key)) {
+        checkSelectorMatchesHtml(selector, indexHtml, 'index.html');
+      }
     }
   }
+
+  // Verify redesigned homepage elements have matching HTML targets and localization handlers in main.js
+  assert.match(indexHtml, /class="hero-section hero-redesign"/);
+  assert.match(indexHtml, /class="hero-copy"[\s\S]{0,200}class="badge"/);
+  assert.match(mainJs, /redesignHero\.querySelector\('\.hero-copy > \.badge'\)/);
+  assert.match(indexHtml, /class="hero-proof"/);
+  assert.match(mainJs, /redesignHero\.querySelectorAll\('\.hero-proof span'\)/);
+  assert.match(indexHtml, /class="hero-art-note-text"/);
+  assert.match(indexHtml, /class="hero-browser-address"/);
+  assert.match(indexHtml, /class="hero-browser-status"/);
+  assert.match(indexHtml, /class="hero-art-caption"/);
+  assert.match(indexHtml, /class="studio-marquee-track"/);
+  assert.match(mainJs, /document\.querySelector\('\.studio-marquee-track'\)/);
+  assert.match(indexHtml, /id="services"[\s\S]*?class="section-cta-row"[\s\S]*?class="btn btn-secondary"/);
+  assert.match(mainJs, /#services \.section-cta-row \.btn-secondary/);
+  assert.match(indexHtml, /id="contact"[\s\S]*?class="section-cta-row"[\s\S]*?class="btn btn-primary"/);
+  assert.match(indexHtml, /id="contact"[\s\S]*?class="section-cta-row"[\s\S]*?class="btn btn-secondary"/);
+  assert.match(mainJs, /#contact \.section-cta-row \.btn-primary/);
+  assert.match(mainJs, /#contact \.section-cta-row \.btn-secondary/);
+  assert.match(indexHtml, /id="tab-tablet"/);
+  assert.match(indexHtml, /class="browser-url"/);
+  assert.match(mainJs, /#tab-tablet \.tab-label/);
+  assert.match(mainJs, /\.browser-url/);
 });
 
 test('DOM translation and accessibility updates function correctly during language switch', async () => {
@@ -327,7 +367,8 @@ test('DOM translation and accessibility updates function correctly during langua
   assert.equal(docElement.lang, 'en');
   assert.equal(brandText.textContent, boilerplateConfig.business.name);
   assert.equal(heroTitle.textContent, boilerplateConfig.content.hero.title.en);
-  assert.equal(metricLabel1.textContent, 'Adapted to your brand');
+  assert.equal(metricLabel1.textContent, en.hero.metric_code_label);
+  assert.notEqual(en.hero.metric_code_label, de.hero.metric_code_label);
   assert.equal(impressumTitle.textContent, en.legal.imprint_title);
   assert.equal(impressumCopy.textContent, boilerplateConfig.legal.imprintDetails.en);
   assert.ok(impressumCopy.textContent.includes(boilerplateConfig.business.legalName));
@@ -339,6 +380,21 @@ test('DOM translation and accessibility updates function correctly during langua
   assert.equal(langBtn.getAttribute('aria-label'), en.accessibility.switch_to_german);
   assert.equal(menuBtn.getAttribute('aria-label'), en.accessibility.close_menu);
   assert.equal(storedLang, 'en');
+
+  // Switch back to DE to verify bidirectional localization
+  langBtn.click();
+  for (let i = 0; i < 50; i++) {
+    if (docElement.lang === 'de') break;
+    await new Promise(r => setTimeout(r, 10));
+  }
+
+  assert.equal(docElement.lang, 'de');
+  assert.equal(heroTitle.textContent, boilerplateConfig.content.hero.title.de);
+  assert.equal(metricLabel1.textContent, de.hero.metric_code_label);
+  assert.equal(impressumTitle.textContent, de.legal.imprint_title);
+  assert.equal(langBtn.textContent, 'EN');
+  assert.equal(langBtn.getAttribute('aria-pressed'), 'false');
+  assert.equal(storedLang, 'de');
 });
 
 
@@ -469,30 +525,46 @@ test('Homepage About CTA is translated when switching between German and English
 });
 
 
-test('Master Template A renders configured customer content and typed CTAs in both languages', () => {
-  const match = mainJs.match(/function applyConfig\(config, language = 'de', locale = null\) \{[\s\S]*?\n  \}\n\n  async function loadLocale/);
-  assert.ok(match, 'Configured rendering function must remain testable');
-  const applyConfigSource = match[0].replace(/\n\n  async function loadLocale[\s\S]*$/, '');
-  let applyConfig;
+test('Master Template A renders configured customer content and typed CTAs in both languages', async () => {
+  const vm = require('node:vm');
 
   class Element {
     constructor(tag = 'div', className = '') {
       this.tagName = tag.toUpperCase();
       this.className = className;
       this.textContent = '';
+      this.content = '';
+      this.href = '';
+      this.src = '';
+      this.alt = '';
+      this.target = '';
+      this.rel = '';
       this.children = [];
       this.attributes = {};
-      this.style = { setProperty: () => {} };
+      this.listeners = {};
+      this.style = { setProperty(key, value) { this[key] = value; } };
       this.classList = {
-        add: (name) => { if (!this.className.split(/\s+/).includes(name)) this.className = (this.className + ' ' + name).trim(); },
-        remove: (...names) => { this.className = this.className.split(/\s+/).filter((name) => !names.includes(name)).join(' '); }
+        add: (...names) => {
+          const list = this.className.split(/\s+/).filter(Boolean);
+          for (const name of names) if (!list.includes(name)) list.push(name);
+          this.className = list.join(' ');
+        },
+        remove: (...names) => {
+          this.className = this.className.split(/\s+/).filter((name) => name && !names.includes(name)).join(' ');
+        },
+        contains: (name) => this.className.split(/\s+/).includes(name),
+        toggle: () => {}
       };
     }
     append(...children) { this.children.push(...children); }
     replaceChildren(...children) { this.children = [...children]; this.textContent = ''; }
     setAttribute(name, value) { this.attributes[name] = String(value); }
+    getAttribute(name) { return this.attributes[name] ?? null; }
     removeAttribute(name) { delete this.attributes[name]; }
+    addEventListener(evt, fn) { this.listeners[evt] = fn; }
+    matches() { return false; }
     querySelector() { return null; }
+    querySelectorAll() { return []; }
   }
 
   const nodes = new Map();
@@ -500,11 +572,21 @@ test('Master Template A renders configured customer content and typed CTAs in bo
     if (!nodes.has(selector)) nodes.set(selector, new Element());
     return nodes.get(selector);
   };
+  const body = new Element('body', 'template-master-a');
+  const docElement = new Element('html');
+  docElement.lang = 'de';
+  const langBtn = new Element('button');
+  langBtn.id = 'language-toggle';
   const ctas = Object.fromEntries(['nav-primary', 'hero-primary', 'hero-secondary'].map((placement) => [placement, new Element('a')]));
-  const document = {
+  const listeners = {};
+  const mockDocument = {
+    baseURI: 'https://example.github.io/GD-Webdesign/templates/one-pager-boilerplate/index.html',
     title: '',
-    documentElement: new Element('html'),
+    documentElement: docElement,
+    body,
+    addEventListener: (evt, fn) => { listeners[evt] = fn; },
     querySelector(selector) {
+      if (selector === '#language-toggle') return langBtn;
       if (selector.startsWith('[data-cta-placement=')) {
         const placement = selector.match(/"([^"]+)"/)?.[1];
         return ctas[placement] || null;
@@ -514,22 +596,16 @@ test('Master Template A renders configured customer content and typed CTAs in bo
     querySelectorAll(selector) {
       if (selector === '.brand-text') return [getNode('.brand-text')];
       if (selector === '.brand-logo') return [getNode('.brand-logo')];
+      if (selector === '.footer-bottom p:first-child') return [getNode('.footer-bottom p:first-child')];
       if (selector.startsWith('[data-cta-placement=')) {
         const placement = selector.match(/"([^"]+)"/)?.[1];
         return ctas[placement] ? [ctas[placement]] : [];
       }
       return [];
     },
-    createElement(tag) { return new Element(tag); }
+    createElement(tag) { return new Element(tag); },
+    createTextNode(text) { return text; }
   };
-  document.documentElement.style.setProperty = (key, value) => { document.documentElement.style[key] = value; };
-
-  applyConfig = new Function('document', 'pageBaseUrl', 'resolveLocalizedValue', 'URL', 'return (' + applyConfigSource + ')')(
-    document,
-    'https://example.github.io/GD-Webdesign/templates/one-pager-boilerplate/index.html',
-    (value, language) => typeof value === 'object' && value !== null ? value[language] : value,
-    URL
-  );
 
   const config = structuredClone(boilerplateConfig);
   config.branding.logo = {
@@ -538,7 +614,33 @@ test('Master Template A renders configured customer content and typed CTAs in bo
   };
   config.ctas[0] = { ...config.ctas[0], type: 'url', value: 'https://example.com/contact' };
 
-  applyConfig(config, 'de', { footer: { rights: '© {businessName}' } });
+  let storedLang = 'de';
+  const context = {
+    document: mockDocument,
+    window: { addEventListener() {}, innerWidth: 1280 },
+    fetch: async (url) => {
+      if (url.endsWith('/config.json')) return { ok: true, json: async () => config };
+      if (url.endsWith('/locales/de.json')) return { ok: true, json: async () => boilerplateDe };
+      if (url.endsWith('/locales/en.json')) return { ok: true, json: async () => boilerplateEn };
+      throw new Error('Unexpected fetch: ' + url);
+    },
+    localStorage: { getItem: () => storedLang, setItem: (_k, v) => { storedLang = v; } },
+    console: { warn() {}, error() {} },
+    URL,
+    Promise,
+    Set
+  };
+
+  vm.runInNewContext(mainJs, context);
+  await listeners.DOMContentLoaded();
+  for (let i = 0; i < 30 && !getNode('#hero-title').textContent; i++) {
+    await new Promise((resolve) => setTimeout(resolve, 5));
+  }
+
+  // Verify initial German rendering from config.json via observable DOM output
+  assert.equal(body.classList.contains('config-invalid'), false);
+  assert.equal(docElement.style['--color-primary'], config.branding.primaryColor);
+  assert.equal(getNode('.brand-text').textContent, config.business.name);
   assert.equal(getNode('#hero-title').textContent, config.content.hero.title.de);
   assert.equal(getNode('#services .bento-grid').children.length, config.content.services.items.length);
   assert.equal(getNode('#process .process-grid').children.length, config.content.process.steps.length);
@@ -550,16 +652,23 @@ test('Master Template A renders configured customer content and typed CTAs in bo
   assert.equal(ctas['nav-primary'].href, 'https://example.com/contact');
   assert.equal(ctas['nav-primary'].target, '_blank');
   assert.equal(ctas['nav-primary'].rel, 'noopener noreferrer');
-  assert.equal(document.title, config.seo.title.de);
+  assert.equal(mockDocument.title, config.seo.title.de);
   assert.equal(getNode('meta[name="description"]').content, config.seo.description.de);
   assert.equal(getNode('.brand-logo').children[0].alt, 'Kundenlogo');
+  assert.equal(getNode('.footer-bottom p:first-child').textContent, boilerplateDe.footer.rights.replaceAll('{businessName}', config.business.name));
 
-  applyConfig(config, 'en', { footer: { rights: '© {businessName}' } });
+  // Switch to English and verify re-rendering
+  langBtn.listeners.click();
+  for (let i = 0; i < 30 && docElement.lang !== 'en'; i++) {
+    await new Promise((resolve) => setTimeout(resolve, 5));
+  }
+  assert.equal(docElement.lang, 'en');
+  assert.equal(storedLang, 'en');
   assert.equal(getNode('#hero-title').textContent, config.content.hero.title.en);
   assert.equal(getNode('#services .bento-grid').children[0].children[0].textContent, config.content.services.items[0].title.en);
   assert.equal(getNode('#gallery .gallery-grid').children[0].children[1].children[0].textContent, config.content.gallery.items[0].title.en);
   assert.equal(getNode('#impressum .legal-copy').textContent, config.legal.imprintDetails.en);
   assert.equal(getNode('#datenschutz .legal-copy').textContent, config.legal.privacyDetails.en);
   assert.equal(getNode('.brand-logo').children[0].alt, 'Customer logo');
-  assert.equal(document.title, config.seo.title.en);
+  assert.equal(mockDocument.title, config.seo.title.en);
 });

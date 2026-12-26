@@ -24,10 +24,11 @@ test('Desktop preview header and mockup content adapt to narrow viewports', () =
   assert.match(css, /\.mockup-hero-stats\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/s);
 });
 
-test('German and English homepage positioning consistently describes reusable templates', () => {
+test('German and English homepage positioning communicates tailored websites and reusable templates', () => {
   for (const locale of [de, en]) {
-    assert.match(locale.hero.subtitle, /template/i);
-    assert.match(locale.services.title, /template/i);
+    assert.match(locale.hero.subtitle, /individuelle websites|tailored websites/i);
+    assert.match(locale.services.title, /digitaler auftritt|digital presence/i);
+    assert.match(locale.about.title, /template/i);
     assert.match(locale.about.description, /template/i);
     assert.match(locale.projekte.studies_lead, /concept|entwürfe|konzepte/i);
     for (let index = 1; index <= 3; index += 1) assert.match(locale.projekte[`study${index}_description`], /./);
@@ -91,15 +92,18 @@ test('Template preview permits same-origin framing without weakening global fram
 
 const homepageSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
-test('Desktop showcase is a live interactive template preview with a fictional address', () => {
+test('Desktop showcase is a live interactive template preview clearly labeled as a sample site', () => {
   assert.ok(homepageSource.includes('class="desktop-preview-frame"'));
   assert.ok(homepageSource.includes('src="templates/one-pager-boilerplate/index.html"'));
   assert.ok(!homepageSource.includes('templates/one-pager-boilerplate/index.html#hero'));
-  assert.ok(homepageSource.includes('www.meisterbetrieb-gartenbau.example'));
+  assert.ok(homepageSource.includes(de.template_showcase.browser_url), 'desktop browser bar should show the localized sample website label');
+  assert.match(de.template_showcase.browser_url, /beispiel/i);
+  assert.match(en.template_showcase.browser_url, /sample/i);
   assert.ok(!homepageSource.includes('gd-webdesign.de/templates/one-pager-boilerplate/'));
   assert.ok(css.includes('.desktop-preview-frame'));
   const mainScript = fs.readFileSync(path.join(root, 'assets/js/main.js'), 'utf8');
-  assert.match(mainScript, /desktop-preview-frame, \.phone-preview-frame/);
+  assert.match(mainScript, /desktop-preview-frame, #view-tablet iframe, \.phone-preview-frame|desktop-preview-frame, \.phone-preview-frame/);
+  assert.match(mainScript, /setEl\('\.browser-url', ts\.browser_url\)/);
 });
 
 test('Embedded preview scrolling stays contained and cannot chain to the agency homepage', () => {

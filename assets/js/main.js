@@ -332,6 +332,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
+      const homeServicesCta = document.querySelector('#services .section-cta-row .btn-secondary');
+      if (homeServicesCta && locale.services && typeof locale.services.cta_link === 'string') {
+        homeServicesCta.textContent = locale.services.cta_link;
+      }
+
       const homeContactCtaPrimary = document.querySelector('#contact .section-cta-row .btn-primary');
       if (homeContactCtaPrimary && locale.contact && typeof locale.contact.cta_primary === 'string') {
         homeContactCtaPrimary.textContent = locale.contact.cta_primary;
