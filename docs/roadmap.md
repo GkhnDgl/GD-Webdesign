@@ -130,4 +130,4 @@ The current working prices and monthly content-care allowances are:
 
 The future private dashboard configurator must use this separation and reflect the agreed capability inheritance and service boundaries. The configurator scope and implementation are not completed by documenting this commercial baseline. The timed Master Template A benchmark should be performed through the configured customer workflow once that workflow is available, avoiding a redundant manual benchmark beforehand.
 
-The package matrix is a commercial working baseline, not finalized contract wording. Tax treatment, payment terms, precise third-party review-tool implementation, and legal terms remain to be confirmed before contractual publication.
+The package matrix is a commercial working baseline, not finalized contract wording. The current startup plan is to apply the Kleinunternehmerregelung under § 19 UStG, subject to eligibility and formal tax setup before launch. Payment terms, precise third-party review-tool implementation, and legal terms remain to be confirmed before contractual publication.
