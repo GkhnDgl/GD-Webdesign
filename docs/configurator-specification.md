@@ -36,25 +36,19 @@ The previous target of hosting the configurator in a separate Netlify project is
 - Enforce firewall rules on the Pi and router. Verify that no router port-forwarding rule exposes the configurator.
 - Require application authentication even when a request originates from the LAN or VPN.
 - Enforce authorization on every server-side read and write operation. The MVP has one owner account and no public registration.
-- Use secure, HttpOnly, SameSite session cookies; protect state-changing requests against CSRF; apply rate limits to sign-in; use a strong password and MFA if the selected authentication approach supports it.
-- Use HTTPS between browser and application where practical, including on the LAN/VPN. WireGuard encryption is an additional network boundary, not a substitute for application authentication.
+- Use secure, HttpOnly, SameSite session cookies; protect state-changing requests against CSRF; apply rate limits to sign-in; use a strong password and TOTP-based MFA. Provide one-time recovery codes and a documented owner-controlled recovery procedure. No public registration is available.
+- Use HTTPS for browser-to-application traffic on both the LAN and WireGuard VPN. The selected approach is a local certificate authority (CA); install and trust its root certificate on each client device. WireGuard encryption is an additional network boundary, not a substitute for application authentication.
+- The service must work locally without an internet connection. Login, project editing, draft persistence, preview, DE/EN switching, and export must not depend on a cloud service, external API, CDN, or remote font provider.
+- Keep the configurator reachable only over the trusted LAN or WireGuard VPN. No public port forwarding or public admin endpoint.
 - Do not store credentials, session secrets, API keys, or private customer assets in frontend code, Git, or logs.
 - Keep the application unavailable by default if VPN/network access is unavailable; do not create an unauthenticated fallback.
 - Record security-relevant events (sign-in attempts, session changes, draft create/update/delete, backup and restore, configuration export) without logging passwords, tokens, or unnecessary personal data.
 
 ### 2.3 Backend and persistence decision
 
-The hosting decision is made; the database technology is not yet selected.
+**Selected backend and persistence baseline:** Python 3 with Flask and SQLite. This is the agreed target architecture for the prototype and the Pi 5 application, subject to compatibility and operational verification. Keep database access server-side, use transactions, configure safe journaling, and back up using a consistent method. Do not add Supabase, containers, PostgreSQL, or other infrastructure by default.
 
-Before implementation, compare a lightweight local database (for example SQLite) with a managed database option and, only if justified, a self-hosted server database. Evaluate:
-- operational complexity and maintenance on a single Pi;
-- transactional integrity and recovery after power loss;
-- backup and restore simplicity;
-- access control and encryption options;
-- portability and future migration;
-- total recurring cost and dependency on external services.
-
-Do not add Supabase, containers, PostgreSQL, or other infrastructure by default. Choose the simplest option that meets the verified requirements. If SQLite is selected, keep database access server-side, use transactions, configure safe journaling, and back up using a consistent method.
+The local-first requirement is binding: core functionality must remain available without internet access. SQLite stores project/configuration metadata and draft state; uploaded media is stored as files in a controlled local per-project/per-draft storage area. The database stores references and metadata, not image binaries.
 
 ### 2.4 Availability and operational limitations
 
@@ -130,11 +124,13 @@ The exact nested object keys and allowed values must be taken from the checked-i
 
 ### Asset handling
 
+- Uploads are stored locally on the Pi in a controlled, project-scoped media area. SQLite stores file references and metadata only.
+- The initial accepted formats are JPEG, PNG, and WebP. SVG is excluded from the MVP to avoid active-content risks.
 - Do not accept arbitrary filesystem paths or arbitrary remote URLs as trusted assets.
-- Decide whether uploads are stored under a controlled per-draft media directory on the Pi or are referenced from an approved asset library.
-- Validate file type by content where possible, enforce size limits, generate safe filenames, prevent path traversal, and keep uploads outside executable/public application directories.
+- Validate actual file content (not only the supplied extension or MIME type), enforce configurable size limits, generate safe filenames, prevent path traversal, and keep uploads outside executable application directories.
 - Preview may access only the selected draft's authorized assets.
 - Do not upload real customer assets during the Zero W prototype.
+- Define image dimension limits, per-file and per-project size limits, storage quotas, and cleanup behavior before implementation.
 
 ## 6. Localization and validation
 
@@ -159,7 +155,10 @@ The MVP must not imply that `approved_for_export` is customer approval or public
 
 Required behavior:
 - Create, list, open, edit, save, and delete drafts.
-- Show saved/unsaved state and last-saved timestamp.
+- Auto-save changed draft data after a short debounce (initial target: 1–2 seconds), with visible save status and last-saved timestamp.
+- Provide an explicit manual Save action.
+- Auto-save updates the current working draft; it must not create a historical version for every keystroke. Create restorable historical versions at deliberate/manual save points or other explicitly defined milestones.
+- Allow the owner to inspect and restore a prior version without silently overwriting the current draft.
 - Prevent accidental overwrites where two browser sessions edit the same draft (optimistic version check or equivalent).
 - Keep a minimal audit trail for material state changes.
 - Define retention and deletion before real customer data is entered.
@@ -241,13 +240,15 @@ No hardware order is authorized by this specification.
 - AI-generated copy without owner review.
 - Real customer data before security, retention, backup, and restore acceptance.
 
-## 13. Open decisions before implementation
+## 13. Remaining decisions before implementation
 
-- [ ] Select the server-side application runtime and service manager after the Zero W feasibility prototype.
-- [ ] Select the database/persistence technology using the criteria in section 2.3.
-- [ ] Select the authentication/session implementation and MFA approach.
-- [ ] Decide internal HTTPS/certificate handling for LAN and VPN clients.
-- [ ] Decide asset upload limits, storage layout, and file validation strategy.
+- [ ] Verify Python/Flask compatibility and acceptable performance on the Raspberry Pi Zero W; the Pi 5 remains the production target.
+- [ ] Select and verify the service manager and deployment/update procedure on the chosen Pi OS.
+- [ ] Specify password hashing parameters, TOTP enrollment, recovery-code handling, session lifetime, and account recovery.
+- [ ] Implement and test local CA issuance, client trust installation, certificate renewal, and key protection.
+- [ ] Define per-file/per-project upload limits, image dimension limits, storage quotas, and cleanup behavior.
+- [ ] Define exact auto-save debounce, historical version creation rules, and retention limits.
+- [ ] Define the export package format, deterministic file layout, and pre-export asset/reference validation.
 - [ ] Define draft retention/deletion policy.
 - [ ] Define backup destination, schedule, encryption key custody, retention, and monitoring.
 - [ ] Define Pi OS update and recovery/restore procedures.
@@ -259,6 +260,7 @@ No hardware order is authorized by this specification.
 
 - [ ] User approves the Pi 5 as the long-term private configurator host, reachable only over LAN/WireGuard.
 - [ ] User approves the Pi Zero W as the first prototype target only.
+- [ ] Local-first operation, Python/Flask/SQLite baseline, password + TOTP, local-CA HTTPS, local media storage, and separated export/publish actions are recorded and verified in the prototype.
 - [ ] Template A fields are mapped to the existing configuration contract.
 - [ ] Template/package independence and the nine-combination target are explicit.
 - [ ] Authentication, authorization, network isolation, preview isolation, and data handling are specified.
