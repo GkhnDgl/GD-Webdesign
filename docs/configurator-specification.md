@@ -194,7 +194,9 @@ Before production use with real customer data:
 - Run an automated backup every 24 hours. Create an additional on-demand backup before important system, application, or data changes.
 - Retain 7 daily backups, 4 weekly backups, and 6 monthly backups; define the exact rotation and calendar-boundary behavior during implementation so retention is predictable and storage use is bounded.
 - Monitor backup completion and report failures visibly to the owner; do not silently treat a failed or incomplete backup as successful.
-- Document the restore procedure and complete a successful restore test to a separate location/device.
+- Run an automated restore test once per month against a separate test directory or test device; verify that the restored database and media are readable and internally consistent without overwriting production data.
+- Before production use with real customer data, complete an additional manual full restore test to a separate location/device and document the result.
+- Document the restore procedure, test evidence, and recovery steps for primary-device failure.
 - Define a recovery checklist for primary SSD failure, backup SSD failure, power loss, router failure, OS corruption, and accidental deletion.
 - OS and application security updates on a defined maintenance cadence.
 - Restrict administrative access and remove unused services.
