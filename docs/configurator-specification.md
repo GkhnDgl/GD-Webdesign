@@ -72,7 +72,10 @@ This is an owner-operated home-hosted internal tool, not a high-availability ser
 6. Receive inline validation feedback and a clear completion status.
 7. Save the draft; reopen and continue later.
 8. Preview the configuration in German and English, at desktop and mobile viewport sizes.
-9. Review and export the generated template configuration when needed for a later, separately approved customer project workflow.
+9. Review the generated template configuration and its referenced media.
+10. Use the distinct **Export draft** action to create a local export package/structure containing only the selected configuration and referenced, approved assets. Export does not create or modify a customer repository, deploy a website, or make content public.
+
+**Publish website** is a separate future workflow, outside the MVP, requiring a distinct explicit owner approval immediately before consequential GitHub/Netlify actions. Export approval is not publishing approval. For a later approved publication workflow, required media files are copied from the configurator's private local storage into the respective customer repository (for example, under `assets/images/`). The generated configuration uses relative paths to those exported files. Netlify builds and serves the website from the connected customer repository; the configurator Pi does not serve the public customer media.
 
 No publish, repository creation, Netlify deployment, domain/DNS change, customer email, invoicing, or payment action is included in the MVP.
 
