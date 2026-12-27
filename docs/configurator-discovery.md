@@ -1,6 +1,6 @@
 # Configurator Discovery & Raspberry Pi Test Plan
 
-**Status:** Discovery record for user review; not an implementation specification yet.  
+**Status:** Discovery record updated with the user's hosting decision; detailed implementation requirements are in [configurator-specification.md](./configurator-specification.md).  
 **Updated:** 2026-12-27  
 **Related roadmap:** [docs/roadmap.md](./roadmap.md)  
 **Repository workflow:** [docs/WORKFLOW.md](./WORKFLOW.md)
@@ -37,21 +37,19 @@ The configurator is a separate product from the public agency website. Its imple
 - Keep general interface translations separate from customer-specific localized content, following the template's existing conventions.
 - Keep the master template client-neutral. Never store real customer data or secrets in this repository.
 
-### Hosting and architecture — decision boundary to resolve
+### Hosting and architecture — user decision recorded (2026-12-27)
 
-The existing [architecture decision](./architecture.md) specifies a separate private configurator repository and a separate Netlify project, with Supabase as a candidate backend and Netlify Functions for privileged server-side operations.
+The user selected **Option B: Raspberry Pi 5 as the long-term private application host**. The configurator will be reachable only from the trusted home LAN or through the existing FRITZ!Box WireGuard VPN. It must not be exposed directly to the public internet; no public port forwarding or public admin endpoint is permitted.
 
-A home-hosted internal environment using the existing FRITZ!Box WireGuard VPN has also been discussed as a cost-conscious operating option. The current working hardware path is to test first on the existing Raspberry Pi Zero W and, if the test supports it, use a Raspberry Pi 5 as the more capable internal machine.
+The existing Raspberry Pi Zero W is the first prototype/feasibility test target only. It is not the intended long-term host. The selected Raspberry Pi 5 hardware remains unpurchased; the user has explicitly withheld purchase authorization.
 
-These options are not yet reconciled into one final hosting decision. The Pi test must therefore be treated as a private development/technical-feasibility test, not as authorization to replace the separately documented Netlify target architecture. Before production implementation, explicitly decide whether the Pi is:
-1. only a local development/test host;
-2. the long-term private application host reachable through WireGuard; or
-3. a temporary host alongside a separate production deployment.
+This decision supersedes the earlier target of hosting the configurator itself in a separate Netlify project. Netlify remains the target for the public agency website and customer websites. The later internal CRM/customer-operations dashboard remains a separate future scope and must not be conflated with this configurator.
 
-Regardless of the choice, require authentication, server-side authorization, secure backups, encrypted transport, and no public port exposure for the internal application. Do not put secrets in Git or browser code.
+The configurator source is intended for a separate private GitHub repository. The Pi hosts the server-side application and private data; authentication and authorization remain mandatory even over VPN. Backend/database technology, application runtime, internal HTTPS, media storage, retention, and backup implementation remain open technical decisions to be evaluated before implementation.
 
-Supabase remains a candidate, not an approved provider. Compare total cost, access controls, row-level security, backups, retention, data-processing terms, and operational complexity before selecting a backend or storing real customer data.
+Require firewall restrictions, encrypted transport, secure sessions, server-side authorization, encrypted off-device backups, and a tested restore procedure before real customer data is stored. The home-hosted service is owner-operated and has no high-availability guarantee; outages of power, router, internet, or the Pi can make it unavailable.
 
+Supabase remains an unapproved candidate only. Do not add a managed backend or extra infrastructure without a cost/security/operational comparison.
 ## 3. MVP user journey
 
 1. Owner signs in to the private configurator.
@@ -161,8 +159,8 @@ A second external SSD is a possible later backup destination, not part of the cu
 2. Inspect Template A's actual schema, runtime validation, and repository tests; map every required configurator field.
 3. Build a minimal prototype and run it on the existing Raspberry Pi Zero W using synthetic data.
 4. Record functional results, resource usage, network/VPN behavior, and limitations.
-5. Refine the architecture and decide the long-term private hosting/backend arrangement.
-6. Only then reconsider purchasing the selected Raspberry Pi 5 setup.
+5. Finalize the technical choices left open in [configurator-specification.md](./configurator-specification.md), using the Pi 5 as the target host.
+6. Only after the Zero W feasibility results and a separate explicit approval, reconsider purchasing the selected Raspberry Pi 5 setup.
 7. Implement the owner-only MVP and complete Template A integration.
 8. Run the one timed end-to-end benchmark through the finished configurator.
 9. Add and verify Templates B and C through the same architecture.
@@ -183,16 +181,19 @@ The public agency website release gate remains unchanged: the configurator and a
 
 ## 8. Open decisions required before implementation
 
-- [ ] Final hosting model: Pi-hosted private application, separate Netlify project, or staged combination.
-- [ ] Whether the Raspberry Pi 5 is intended as the long-term internal host or only as a development/test server.
-- [ ] Backend and persistence provider; Supabase is only a candidate.
+- [ ] Backend/database and persistence technology.
+- [ ] Application runtime, service manager, and deployment/update procedure on Pi OS.
 - [ ] Exact authentication/session implementation and MFA approach.
+- [ ] Internal HTTPS/certificate approach for LAN and VPN access.
 - [ ] Draft data model and retention/deletion policy.
-- [ ] Backup schedule, encryption, off-device destination, and restore procedure.
+- [ ] Backup schedule, encryption key custody, off-device destination, monitoring, and restore procedure.
 - [ ] Preview isolation and the technical mechanism for loading the existing template safely.
 - [ ] Exact package capability mapping, including any optional third-party features.
-- [ ] Whether the SSD is used for application data, backups, or both (primary and backup must remain separate).
-- [ ] Whether the current separate private repository and Netlify project decision is retained or superseded by the home-hosted approach.
+- [ ] Asset upload/storage approach and file validation limits.
+- [ ] Reconcile the current Template A JSON Schema with the separate runtime validator where they differ.
+
+The Pi 5 hosting role and VPN-only access boundary are no longer open decisions; see [configurator-specification.md](./configurator-specification.md).
+
 
 ## 9. Acceptance criteria for the specification phase
 
