@@ -184,15 +184,18 @@ Required behavior:
 
 ## 9. Backups, recovery, and maintenance
 
+**Initial backup destination decision:** Use exclusively a second external SSD as the backup destination for the initial setup. Do not configure cloud/off-site backup at this stage. The backup SSD must be physically separate from the primary application SSD and must not be treated as part of the same storage device.
+
 Before production use with real customer data:
-- Automated encrypted backups of the database and required private media.
-- At least one backup destination physically or administratively separate from the Pi's primary SSD. A second external SSD is a possible later option, not yet purchased.
-- A retention schedule and backup monitoring/alerting method.
-- A documented restore procedure and a successful restore test to a separate location/device.
-- A recovery checklist for SD/SSD failure, power loss, router failure, OS corruption, and accidental deletion.
+- Create automated encrypted backups of the database and required private media on the second external SSD.
+- Define the backup schedule, retention policy, monitoring/alerting, encryption method, and separate key custody before implementation.
+- Document the restore procedure and complete a successful restore test to a separate location/device.
+- Define a recovery checklist for primary SSD failure, backup SSD failure, power loss, router failure, OS corruption, and accidental deletion.
 - OS and application security updates on a defined maintenance cadence.
 - Restrict administrative access and remove unused services.
 - Use a reliable power supply and cooling; assess safe shutdown behavior and power-loss risk.
+
+**Known limitation:** With only a second external SSD and no geographically separate copy, the backup does not protect against events that affect both devices at the same location, such as theft, fire, or major water damage. This reduced protection is an explicit initial-stage decision, not an equivalent substitute for an off-site backup. Reassess off-site backup separately before storing substantial or business-critical customer data.
 
 The same SSD, its partitions, or the Pi's microSD card do not count as an independent backup. No real customer data may be used until backup and restore acceptance criteria pass.
 
