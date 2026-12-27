@@ -193,7 +193,9 @@ Before production use with real customer data:
 - Create automated encrypted backups of the database and required private media on the second external SSD.
 - Run an automated backup every 24 hours. Create an additional on-demand backup before important system, application, or data changes.
 - Retain 7 daily backups, 4 weekly backups, and 6 monthly backups; define the exact rotation and calendar-boundary behavior during implementation so retention is predictable and storage use is bounded.
-- Monitor backup completion and report failures visibly to the owner; do not silently treat a failed or incomplete backup as successful.
+- Provide a backup status view in the configurator showing the timestamp of the last successful backup, the result of the most recent attempt, and whether the next scheduled backup is due or overdue.
+- Persistently flag failed, incomplete, or overdue backups so the owner sees the warning on the next visit; do not silently treat a failed or incomplete backup as successful. Define the precise overdue threshold and any notification mechanism during implementation.
+- Record restore-test executions separately from backup runs, including timestamp, test scope, result, and any error details needed for diagnosis.
 - Run an automated restore test once per month against a separate test directory or test device; verify that the restored database and media are readable and internally consistent without overwriting production data.
 - Before production use with real customer data, complete an additional manual full restore test to a separate location/device and document the result.
 - Set the recovery point objective (RPO) to a maximum of 24 hours of data loss. This is the target maximum age of recoverable data after an incident and aligns with the daily backup interval; the actual achievable point depends on the latest successful backup.
