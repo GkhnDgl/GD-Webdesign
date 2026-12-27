@@ -62,6 +62,7 @@ Do not treat the Netlify deploy preview, green CI, merged PRs, or a successful G
 | C | Gastronomy and food | Menu, opening hours, location and directions |
 
 All three commercial packages (Starter, Business, and Profi / Growth) are offered across all three industry categories. This is a package-by-template matrix, not nine separate templates. Package definitions remain independent of template-specific sections.
+The configurator combines the selected dimensions dynamically; package capabilities are centrally defined and evaluated against the selected template. Unavailable capabilities must be communicated clearly without fabricating template fields or forking the template contract (D-42).
 
 ### 3.3 Agreed commercial working baseline
 
