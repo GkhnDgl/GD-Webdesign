@@ -202,6 +202,8 @@ Before production use with real customer data:
 - Set the recovery time objective (RTO) to restore the configurator within 8 hours after a relevant outage. This is a planning target, not a guaranteed service level; validate it in restore exercises and document any limitations.
 - Document the restore procedure, test evidence, and recovery steps for primary-device failure.
 - Define a recovery checklist for primary SSD failure, backup SSD failure, power loss, router failure, OS corruption, and accidental deletion.
+- If the backup SSD fails or becomes unavailable, display a prominent persistent warning and record the backup destination as unavailable. Do not report new backups as protected until a replacement drive has been configured, encrypted before use, and a complete successful backup run has been verified.
+- Treat all historical backups on a failed or unavailable backup SSD as unavailable until they have been recovered and verified from a usable copy. Do not imply that those restore points remain accessible.
 - OS and application security updates on a defined maintenance cadence.
 - Restrict administrative access and remove unused services.
 - Use a reliable power supply and cooling; assess safe shutdown behavior and power-loss risk.
