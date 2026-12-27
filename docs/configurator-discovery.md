@@ -164,11 +164,12 @@ A second external SSD is a possible later backup destination, not part of the cu
 
 ### Backup principles
 
-- Draft/configuration data must be backed up automatically before production use.
-- Backups must be encrypted and stored separately from the primary device.
-- A second external SSD may be added later as a separate backup target.
-- Test restoration, not merely backup creation.
-- Define retention and deletion behavior before real customer data is stored.
+- Initial backup destination: exclusively a second external SSD, physically separate from the primary application SSD.
+- No cloud/off-site backup is to be configured in the initial setup.
+- Backups must be automated and encrypted before production use with real customer data.
+- Define schedule, retention, monitoring, encryption method, and separate key custody before implementation.
+- Test restoration, not merely backup creation; document and verify the restore procedure.
+- A second SSD at the same location does not protect against theft, fire, or other events affecting both devices. Reassess off-site backup separately before storing substantial or business-critical customer data.
 - Do not treat the same SSD or the microSD card as an independent backup.
 
 ## 6. Proposed delivery sequence
