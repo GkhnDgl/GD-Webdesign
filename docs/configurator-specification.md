@@ -72,7 +72,9 @@ This is an owner-operated home-hosted internal tool, not a high-availability ser
 
 - The owner may create and maintain an unrestricted number of website projects; there is no one-project-only limit in the MVP.
 - Multiple projects may coexist and remain independently editable. The owner can switch between projects and resume work on any of them.
-- The project overview is the central entry point after authentication. It lists existing projects and provides an action to create another project.
+- After authentication, open the **GDesign Zentrale dashboard** as the default landing page. It provides a cross-project overview and surfaces upcoming appointments, due tasks/follow-ups, and important system or backup warnings.
+- The persistent main navigation provides access to the dashboard, website projects/project overview, the website configurator (in the context of a selected project), and settings. Future modules such as lead research and CRM may appear only when specified and implemented; they are not part of the configurator MVP.
+- The separate **project overview** lists all website projects and provides actions to search/filter, create, open, switch between, and resume projects.
 - Each project keeps its own selected template, package, draft/configuration state, and associated media. Changes in one project must not overwrite or leak into another project.
 - The owner-only model remains unchanged: multi-project support does not introduce multiple user accounts, staff roles, or external sharing.
 - Each project has the following metadata: a required display project name; optional customer/company name, industry, contact person, email address, phone number, website/domain, and general internal notes; creation and last-modified timestamps are generated automatically.
@@ -80,21 +82,22 @@ This is an owner-operated home-hosted internal tool, not a high-availability ser
 - Customer/project metadata is stored separately from website draft/configuration data. Updating customer details must not silently modify an existing or historical website draft.
 - Each project has a chronological **Project History** for dated interactions and operational records, including calls, emails, meetings, agreements, appointments, tasks, and other notes. Entries can record date/time, type, participants, subject, summary, agreements, follow-up date, and status. Entries remain separate from website draft history and do not alter website configuration.
 - Planned appointments and due tasks feed the Zentrale dashboard for upcoming items and reminders. Detailed reminder delivery and calendar synchronization behavior remain open.
-- Project lifecycle details are tracked under O-02. The status model and duplication behavior are agreed; permanent deletion and undo policy remain open.
+- Project lifecycle details are tracked under O-02. The status model, duplication, archive/trash deletion with a 30-day recovery period, and simple undo/reversal approach are agreed; exact undo scope and UI behavior remain implementation details.
 
 ### Main journey
 
-1. Authenticate.
-2. Open the project overview or create a new website project.
-3. Create a new website draft within the selected project.
-3. Select an industry template (A initially; B and C added later).
-4. Select a commercial package independently (Starter, Business, Profi / Growth).
-5. Enter the business identity, contact, branding, SEO, localized copy, template-specific sections, media references, CTAs, and legal text.
-6. Receive inline validation feedback and a clear completion status.
-7. Save the draft; reopen and continue later.
-8. Preview the configuration in German and English, at desktop and mobile viewport sizes.
-9. Review the generated template configuration and its referenced media.
-10. Use the distinct **Export draft** action to create a local export package/structure containing only the selected configuration and referenced, approved assets. Export does not create or modify a customer repository, deploy a website, or make content public.
+1. Authenticate and land on the GDesign Zentrale dashboard.
+2. Review project overview information, upcoming appointments, due tasks/follow-ups, and system/backup warnings.
+3. Open the project overview from the main navigation, or create a new website project.
+4. Open an existing project or resume work; create a new website draft within the selected project.
+5. Select an industry template (A initially; B and C added later).
+6. Select a commercial package independently (Starter, Business, Profi / Growth).
+7. Enter the business identity, contact, branding, SEO, localized copy, template-specific sections, media references, CTAs, and legal text.
+8. Receive inline validation feedback and a clear completion status.
+9. Save the draft; reopen and continue later.
+10. Preview the configuration in German and English, at desktop and mobile viewport sizes.
+11. Review the generated template configuration and its referenced media.
+12. Use the distinct **Export draft** action to create a local export package/structure containing only the selected configuration and referenced, approved assets. Export does not create or modify a customer repository, deploy a website, or make content public.
 
 **Publish website** is a separate future workflow, outside the MVP, requiring a distinct explicit owner approval immediately before consequential GitHub/Netlify actions. Export approval is not publishing approval. For a later approved publication workflow, required media files are copied from the configurator's private local storage into the respective customer repository (for example, under `assets/images/`). The generated configuration uses relative paths to those exported files. Netlify builds and serves the website from the connected customer repository; the configurator Pi does not serve the public customer media.
 
@@ -355,6 +358,7 @@ The specification is considered complete only when the completion gate in **Sect
 | D-27 | Restore verification | Agreed | Monthly isolated restore test; full manual restore test before real customer data; verify database/media consistency and document results. |
 | D-28 | Product/template strategy | Agreed | Template and package selections independent; Template A first, B/C later; all three packages across all three industry templates. |
 | D-42 | Dynamic template/package composition | Agreed | Treat template and package as independent dimensions and dynamically combine them in one configurator. Support all nine combinations after Templates A, B, and C are integrated; do not create nine separate template/package implementations or forks. Define package capabilities centrally, evaluate them against the selected template, and clearly communicate unavailable capabilities without inventing unsupported template fields. The selected template's schema and validation contract remain authoritative. |
+| D-43 | Zentrale dashboard as post-login landing page | Agreed | After successful authentication, the owner lands on the GDesign Zentrale dashboard, not directly in the project overview or configurator. The dashboard provides a cross-project overview and surfaces upcoming appointments, due tasks/follow-ups, and important system/backup warnings. Persistent navigation provides access to the dashboard, the separate website project overview, the selected-project configurator, and settings. Future modules such as lead research and CRM remain separate and are not included in the configurator MVP. |
 | D-29 | Existing Template A contract | Agreed | Reuse existing `config.json`, JSON Schema, and runtime validation; do not create a parallel model. Inspect actual contract before final mapping. |
 | D-30 | Multi-project workspace | Agreed | Support an unrestricted number of independently editable website projects. Provide a central project overview and allow the owner to switch between and resume projects. Project lifecycle details remain open under O-02. |
 | D-33 | Project identity | Agreed | Every project receives an automatically generated, unique, immutable UUID as its internal identifier. The owner-facing project name is freely chosen, editable at any time, and need not be unique. Internal data, media, drafts, and relationships use the immutable ID, not the display name. |
@@ -375,7 +379,7 @@ Priorities: **P0 = must resolve before implementation begins**; **P1 = must reso
 
 | Order | ID | Topic | Priority | Status | Required outcome |
 |---:|---|---|---|---|---|
-| 1 | O-01 | Product scope and MVP user journey | P0 | Partly specified | Final screen-by-screen workflow and navigation for the GDesign Zentrale shell and first configurator module. Agreed: the Zentrale has its own start/dashboard and navigation; the configurator is its first module; it supports an unrestricted multi-project workspace with a central project overview and create/open/switch/resume actions. Project identity and lifecycle, duplicate, archive/delete, and undo details are resolved under O-02. |
+| 1 | O-01 | Product scope and MVP user journey | P0 | Partly specified | Final screen-by-screen workflow and navigation for the GDesign Zentrale shell and first configurator module. Agreed: post-login landing is the Zentrale dashboard (D-43); it surfaces cross-project information, upcoming appointments, due tasks/follow-ups, and system/backup warnings. Persistent navigation provides dashboard, website project overview, selected-project configurator, and settings. The project overview supports create/open/switch/resume. Exact screen layouts and remaining step-by-step interaction details are still to be specified. Project identity and lifecycle decisions are recorded under O-02. |
 | 2 | O-02 | Project identity and lifecycle | P0 | Partly specified | Agreed: immutable UUID identity, editable non-unique display name, project metadata, chronological project history, seven project statuses and lifecycle boundaries, independent duplication, archive/trash deletion with a 30-day recovery window, and a simple undo/reversal approach. Exact undo scope, duration, and UI behavior remain implementation details. |
 | 3 | O-03 | Template/package capability model | P0 | Partly specified | Define package capability matrix and how unavailable/incompatible fields behave across templates; all combinations must be representable. |
 | 4 | O-04 | Template A schema and field mapping | P0 | Verification | Inspect real schema/runtime contract; map every field, required/optional state, default, conditional dependency, and unsupported field. |
