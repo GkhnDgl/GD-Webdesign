@@ -301,3 +301,114 @@ No hardware order is authorized by this specification.
 - [ ] No publishing or production customer deployment is included in the MVP.
 - [ ] Hardware purchase remains blocked pending separate explicit approval.
 - [ ] Implementation begins only after the specification is reviewed and accepted.
+
+
+---
+
+**TOTP clock drift decision (owner-approved 2026-12-27):** Accept codes from the current 30-second window and one adjacent window before and after (±30 seconds). Synchronize the Pi clock with NTP whenever network connectivity is available and display a clear warning when synchronization is unavailable.\n\n## 15. Specification completeness register and decision backlog
+
+**Purpose:** This is the master index for completing the configurator specification before implementation authorization. It distinguishes decisions already agreed from areas that still require product/technical decisions. A topic is not considered fully specified merely because its heading exists. The detailed requirements in Sections 1–14 remain authoritative; this register provides status, priority, and sequence.
+
+**Status vocabulary**
+- **Agreed:** owner decision recorded; implementation detail may still need verification.
+- **Partly specified:** baseline exists, but material behavior or edge cases remain to be decided.
+- **Open:** requires discussion and an explicit decision.
+- **Verification:** decision exists, but must be proven on hardware or in a prototype.
+- **Deferred:** deliberately outside the MVP.
+
+### 15.1 Agreed decisions — baseline
+
+| ID | Area | Status | Recorded baseline |
+|---|---|---|---|
+| D-01 | Purpose and ownership | Agreed | Private, owner-operated configurator; one owner account; no customer portal, public registration, staff roles, or external sharing. |
+| D-02 | Hosting and access | Agreed | Raspberry Pi 5 (4 GB) long-term host; home LAN or existing FRITZ!Box WireGuard only; no public port forwarding or public admin endpoint. |
+| D-03 | Prototype device | Agreed | Existing Raspberry Pi Zero W first for feasibility/compatibility; not the production target; use synthetic data only. |
+| D-04 | Backend | Agreed | Python 3 + Flask + SQLite; subject to prototype compatibility and operational verification. |
+| D-05 | Frontend | Agreed | Semantic HTML5, Tailwind CSS, vanilla JavaScript; mobile-first and accessible. |
+| D-06 | Local-first behavior | Agreed | Core workflows work on LAN without internet: login, edit, save/load, DE/EN, preview, and export. Remote access uses WireGuard. |
+| D-07 | TLS | Agreed | Local certificate authority and HTTPS for LAN/VPN; trust root certificate on client devices. |
+| D-08 | User/account baseline | Agreed | One owner/admin account; username/password; no registration; server-side authorization and sessions. |
+| D-09 | Password policy | Agreed | Minimum 4 characters initially; no mandatory character composition; reject common/known-compromised passwords; Argon2id hashes with unique salts; no routine forced rotation. Reassess before real customer data. |
+| D-10 | TOTP phases | Agreed | Phase 1 test: TOTP disabled/optional, password login only, synthetic data and private access. Phase 2 production: TOTP mandatory before real customer data or productive operation. |
+| D-11 | TOTP compatibility | Agreed | QR enrollment; Google Authenticator, Microsoft Authenticator, and Aegis compatibility; activate only after first valid code. |
+| D-12 | TOTP clock tolerance | Agreed | Accept current 30-second window plus one adjacent window before and after (±30 seconds); synchronize Pi clock with NTP whenever network is available; clearly warn if synchronization is unavailable. |
+| D-13 | Recovery codes | Agreed | 10 codes per set, 12 cryptographically random characters each, single use, displayed once, hashes only stored; regenerate after successful recovery. |
+| D-14 | Session lifetime | Agreed | 30-minute inactivity timeout and 12-hour absolute maximum. |
+| D-15 | Authentication lockout | Agreed | Password: 5 failures in rolling 15 minutes → 15-minute lockout; further failures extend from latest failure. Equivalent server-side recovery-code protection. TOTP in Phase 2: separate 5-in-15-minute counter and 15-minute lockout with same extension rule. Success clears the respective counter. |
+| D-16 | Account recovery | Agreed | Only unused recovery code; no password-only reset, admin bypass, or alternate recovery channel. Set new password; in Phase 2 re-enroll and verify TOTP before productive access. |
+| D-17 | Authenticator replacement | Agreed | Planned replacement requires current password + current TOTP and verification of new device before old secret is invalidated. Lost device uses recovery code, revokes sessions, re-enrolls TOTP, and issues a new recovery set. One active authenticator at a time. |
+| D-18 | Data persistence | Agreed | SQLite for project/configuration/draft metadata; local project-scoped files for media. |
+| D-19 | Save model | Agreed | Debounced auto-save (initial target 1–2 seconds) updates current draft; explicit manual save; deliberate save points create restorable history. Show status/time and prevent stale overwrites. |
+| D-20 | Media policy | Agreed | JPEG/PNG/WebP only; SVG excluded. 20 MB/file; 8,000 × 8,000 px maximum; 100 files/project; 250 MB/project. Validate content, safely decode, safe filenames, prevent traversal. Keep private originals; generate optimized variants; strip EXIF from website variants. |
+| D-21 | Export boundary | Agreed | Local export only; selected draft plus referenced and approved assets. No repository changes, deployment, DNS, or publication. |
+| D-22 | Publishing boundary | Agreed | Separate future workflow, outside MVP, requiring distinct explicit owner approval immediately before action. Customer hosting serves published assets; Pi remains private. |
+| D-23 | Backup destination | Agreed | Exclusively a second external SSD, physically separate from primary SSD, at the same location. No off-site/cloud backup in initial setup; revisit only if business grows substantially. |
+| D-24 | Backup protection | Agreed | Encrypt each backup before writing; key stored separately in password manager/secure medium, never on backup SSD or in backup set; owner-only key access. |
+| D-25 | Backup schedule and retention | Agreed | Automated every 24 hours plus manual before important changes; retain 7 daily, 4 weekly, 6 monthly. |
+| D-26 | Recovery objectives | Agreed | Planning targets: RPO ≤24 hours; RTO ≤8 hours. Must be validated through restore tests; not service guarantees. |
+| D-27 | Restore verification | Agreed | Monthly isolated restore test; full manual restore test before real customer data; verify database/media consistency and document results. |
+| D-28 | Product/template strategy | Agreed | Template and package selections independent; Template A first, B/C later; all three packages across all three industry templates. |
+| D-29 | Existing Template A contract | Agreed | Reuse existing `config.json`, JSON Schema, and runtime validation; do not create a parallel model. Inspect actual contract before final mapping. |
+
+### 15.2 Remaining specification work — ordered by dependency and risk
+
+Priorities: **P0 = must resolve before implementation begins**; **P1 = must resolve before feature implementation is considered complete / before production data**; **P2 = later MVP hardening or explicitly bounded follow-up**. The order below is the recommended discussion sequence, not a claim that every item blocks the first prototype.
+
+| Order | ID | Topic | Priority | Status | Required outcome |
+|---:|---|---|---|---|---|
+| 1 | O-01 | Product scope and MVP user journey | P0 | Partly specified | Final screen-by-screen workflow, navigation, project start, continue, duplicate, archive/delete, and exit behavior. |
+| 2 | O-02 | Project identity and lifecycle | P0 | Open | Required project fields, unique identifiers, naming rules, statuses, lifecycle transitions, duplicate behavior, archive/delete and undo policy. |
+| 3 | O-03 | Template/package capability model | P0 | Partly specified | Define package capability matrix and how unavailable/incompatible fields behave across templates; all combinations must be representable. |
+| 4 | O-04 | Template A schema and field mapping | P0 | Verification | Inspect real schema/runtime contract; map every field, required/optional state, default, conditional dependency, and unsupported field. |
+| 5 | O-05 | Form UX and conditional logic | P0 | Open | Field grouping/order, help text, defaults, required indicators, conditional visibility, repeatable groups, character limits, and input widgets. |
+| 6 | O-06 | Validation behavior | P0 | Partly specified | Define client/server validation responsibilities, timing, error placement, cross-field rules, normalization, and export-blocking errors. |
+| 7 | O-07 | Localization and content completeness | P0 | Partly specified | Define DE/EN fallback, missing translation behavior, language switching with unsaved edits, and localization of validation/preview/export. |
+| 8 | O-08 | Draft and version lifecycle | P0 | Partly specified | Define draft statuses, manual save semantics, version naming/retention, restore confirmation, conflict handling, and behavior after crash/restart. |
+| 9 | O-09 | Media lifecycle and UX | P0 | Partly specified | Define upload progress, replacement, removal, alt text, captions, focal point/crop, ordering, duplicate detection, and cleanup of unreferenced files. |
+| 10 | O-10 | Preview behavior | P0 | Partly specified | Define live-update timing, preview errors, viewport presets, language switching, navigation between page sections, and isolation/expiry of preview access. |
+| 11 | O-11 | Export package contract | P0 | Partly specified | Define exact directory/file structure, naming, manifest, config serialization, asset variants, validation report, reproducibility, and overwrite behavior. |
+| 12 | O-12 | Export approval and audit | P0 | Partly specified | Define explicit confirmation, selected-draft identity, approval scope, audit fields, export history, and handling of partial/failed exports. |
+| 13 | O-13 | Security-sensitive re-authentication | P0 | Open | Decide whether password/TOTP re-entry is required for recovery-code display/regeneration, authenticator changes, destructive actions, backup-key operations, and restore. |
+| 14 | O-14 | Authorization and CSRF/session details | P0 | Partly specified | Define session rotation, cookie lifetime/flags, CSRF token strategy, origin checks, logout/revocation, and server-side authorization test cases. |
+| 15 | O-15 | TOTP enrollment and time handling details | P0 | Partly specified | Specify secret protection, QR handling, clock source/health, NTP failure state, warning placement, and behavior when drift exceeds ±30 seconds. |
+| 16 | O-16 | Password/recovery/TOTP throttling details | P0 | Partly specified | Define counter persistence, lockout UI, retry messaging, reset semantics, recovery-code throttling interaction, and operational recovery from accidental lockout. |
+| 17 | O-17 | HTTPS CA lifecycle | P0 | Partly specified | Define CA creation/storage/backup, server certificate issuance/renewal, client trust installation, revocation/replacement, and recovery after CA loss. |
+| 18 | O-18 | LAN/WireGuard firewall and DNS | P0 | Partly specified | Define allowed interfaces/subnets, firewall ownership, local hostname/IP strategy, VPN access checks, and proof that no public exposure exists. |
+| 19 | O-19 | Database model and integrity | P0 | Partly specified | Define entities/relations, constraints, transactions, SQLite journal mode, integrity checks, migration strategy, and concurrency assumptions. |
+| 20 | O-20 | Media storage internals | P0 | Partly specified | Define path layout, draft/project association, atomic upload/replace/delete, orphan cleanup, storage quotas, and behavior on disk-full or interrupted writes. |
+| 21 | O-21 | Backup implementation details | P0 | Partly specified | Select encryption/archive tooling, consistency/snapshot method, naming/manifest, verification/checksum, retention pruning, and failure handling. |
+| 22 | O-22 | Backup status and restore runbook | P0 | Partly specified | Define overdue threshold, persistent warning behavior, backup destination loss handling, restore sequence, evidence log, and RPO/RTO measurement. |
+| 23 | O-23 | Installation and service operation | P0 | Open | Select supported OS baseline, Python/runtime versions, service manager, least-privilege service account, startup/restart policy, and filesystem permissions. |
+| 24 | O-24 | Updates, rollback, and maintenance | P0 | Open | Define reviewed release installation, backup-before-update, database migrations, rollback, maintenance window, and recovery from failed update. |
+| 25 | O-25 | Configuration and secrets | P0 | Partly specified | Define environment/config file location and permissions, secret generation/rotation, no-secrets-in-Git policy, and recovery of required secrets. |
+| 26 | O-26 | Logging, audit, and diagnostics | P1 | Partly specified | Define events retained, log location/rotation, timestamps, redaction, audit integrity, diagnostic export, and retention. Never log passwords, TOTP values, recovery codes, or customer secrets. |
+| 27 | O-27 | Privacy, retention, and deletion | P1 | Open | Define stored customer data categories, retention, project deletion, media cleanup, backup expiry, and how deletion propagates to retained backups. |
+| 28 | O-28 | Error states and resilience | P1 | Open | Define user-visible behavior for database unavailable, SSD disconnect/full, network loss, process restart, corrupted image, failed export, and interrupted save. |
+| 29 | O-29 | Accessibility and responsive interaction | P1 | Partly specified | Define keyboard-only flows, focus management, screen-reader labels/errors, contrast, reduced motion, and supported viewport/browser matrix. |
+| 30 | O-30 | Performance and resource budgets | P1 | Verification | Define acceptable startup, form response, auto-save, preview, image processing, export, backup, and memory/disk/CPU targets; measure on Zero W and Pi 5. |
+| 31 | O-31 | Browser/device support | P1 | Open | Define supported browsers and minimum versions on desktop/mobile, certificate trust steps, and whether tablet is in MVP acceptance. |
+| 32 | O-32 | Testing strategy and test data | P1 | Partly specified | Define unit/integration/security/functional tests, synthetic fixtures, schema contract tests, backup/restore tests, and manual acceptance matrix. |
+| 33 | O-33 | Pi Zero W feasibility gate | P1 | Verification | Test boot, Flask/SQLite, TLS, authentication, persistence, media processing, preview, export, backup, thermal/power/storage behavior; document pass/fail and limitations. |
+| 34 | O-34 | Pi 5 production acceptance | P1 | Verification | After separate purchase approval, verify supported OS, SSD reliability, network/VPN/TLS, performance, backup/restore, and sustained operation. |
+| 35 | O-35 | Installation and owner handover | P1 | Open | Define first-run setup, owner account provisioning, recovery-code custody, client CA installation, operational instructions, and emergency procedures. |
+| 36 | O-36 | MVP boundary and future publishing interface | P2 | Partly specified | Define stable export interface and explicit non-goals; do not specify or implement repository/Netlify publishing in this MVP. |
+| 37 | O-37 | Future multi-user/CRM integration | Deferred | Deferred | Keep extension points clean, but do not implement customer login, staff roles, CRM, lead pipeline, or external sharing now. |
+
+### 15.3 Recommended specification sequence
+
+1. **Product and data contract:** O-01 through O-08. Resolve what a project is, how the user moves through it, and how content is represented and saved.
+2. **Media, preview, and export:** O-09 through O-12. Resolve the complete draft-to-export journey without publishing.
+3. **Security and private access:** O-13 through O-18. Resolve privileged actions, authentication edge cases, CA lifecycle, and network boundary.
+4. **Persistence and operations:** O-19 through O-25. Resolve database/media integrity, backups, installation, updates, and secrets.
+5. **Quality and acceptance:** O-26 through O-35. Resolve diagnostics, privacy, failure behavior, accessibility, performance, supported clients, testing, hardware gates, and handover.
+6. **Boundaries:** O-36 and O-37. Record the future interface and deferred work without expanding the MVP.
+
+### 15.4 Specification completion gate
+
+The specification is ready for implementation planning only when:
+- Every P0 item is either **Agreed** or explicitly marked **Not applicable** with an owner-approved rationale.
+- The existing Template A schema and runtime behavior have been inspected and mapped.
+- All P1 items have a defined acceptance method; hardware verification may remain pending, but its test plan and pass/fail thresholds must be specified.
+- No unresolved item silently changes the agreed privacy, security, backup, hosting, or publishing boundaries.
+- The owner has reviewed and explicitly accepted the consolidated specification.
+- Implementation authorization remains a separate decision; approval of this document does not authorize hardware purchase, production deployment, or public publishing.
