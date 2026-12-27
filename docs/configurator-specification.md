@@ -106,6 +106,9 @@ No publish, repository creation, Netlify deployment, domain/DNS change, customer
 - The selected template determines the schema and content sections.
 - The selected package determines commercial capabilities and package-specific guidance; it must not fork the template or alter the underlying template schema without a documented template requirement.
 - All nine combinations (three packages × three industry templates) are intended to be available after Templates B and C are integrated.
+- The configurator combines the selected template and package dynamically; do not implement nine separate template/package variants or forks.
+- Package capabilities are defined centrally and evaluated against the selected template. Clearly communicate when a package capability is not available for the selected template/package combination; do not invent unsupported template fields or imply that an unavailable feature is configured.
+- Template-specific fields and validation remain governed by the selected template's own contract. Package selection must not silently mutate or fork that contract.
 - Model package capability definitions centrally. Business inherits the meaningful Starter capabilities; Profi / Growth inherits the meaningful Business capabilities, subject to the agreed definitions in `docs/architecture.md`.
 - Do not fabricate unavailable template fields. A template-specific form is generated from an explicit field map and its validated schema.
 
@@ -349,6 +352,7 @@ The specification is considered complete only when the completion gate in **Sect
 | D-26 | Recovery objectives | Agreed | Planning targets: RPO ≤24 hours; RTO ≤8 hours. Must be validated through restore tests; not service guarantees. |
 | D-27 | Restore verification | Agreed | Monthly isolated restore test; full manual restore test before real customer data; verify database/media consistency and document results. |
 | D-28 | Product/template strategy | Agreed | Template and package selections independent; Template A first, B/C later; all three packages across all three industry templates. |
+| D-42 | Dynamic template/package composition | Agreed | Treat template and package as independent dimensions and dynamically combine them in one configurator. Support all nine combinations after Templates A, B, and C are integrated; do not create nine separate template/package implementations or forks. Define package capabilities centrally, evaluate them against the selected template, and clearly communicate unavailable capabilities without inventing unsupported template fields. The selected template's schema and validation contract remain authoritative. |
 | D-29 | Existing Template A contract | Agreed | Reuse existing `config.json`, JSON Schema, and runtime validation; do not create a parallel model. Inspect actual contract before final mapping. |
 | D-30 | Multi-project workspace | Agreed | Support an unrestricted number of independently editable website projects. Provide a central project overview and allow the owner to switch between and resume projects. Project lifecycle details remain open under O-02. |
 | D-33 | Project identity | Agreed | Every project receives an automatically generated, unique, immutable UUID as its internal identifier. The owner-facing project name is freely chosen, editable at any time, and need not be unique. Internal data, media, drafts, and relationships use the immutable ID, not the display name. |
