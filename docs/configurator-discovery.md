@@ -96,6 +96,7 @@ The exact field inventory, conditional fields, required/optional rules, and pack
 - Template A is the first fully supported template.
 - The data model leaves clear extension points for Templates B and C.
 - Package capabilities are modeled centrally and independently of template-specific sections.
+- Compose the selected template and package dynamically in one configurator; do not create nine separate implementations. Evaluate centrally defined package capabilities against the selected template and clearly indicate unavailable capabilities without inventing template fields. The template's own schema and validation contract remain authoritative.
 - Business includes the meaningful Starter capabilities; Profi / Growth includes the meaningful Business capabilities, subject to the agreed package definitions in `docs/architecture.md`.
 
 ### Data entry and validation
