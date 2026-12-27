@@ -196,6 +196,8 @@ Before production use with real customer data:
 - Monitor backup completion and report failures visibly to the owner; do not silently treat a failed or incomplete backup as successful.
 - Run an automated restore test once per month against a separate test directory or test device; verify that the restored database and media are readable and internally consistent without overwriting production data.
 - Before production use with real customer data, complete an additional manual full restore test to a separate location/device and document the result.
+- Set the recovery point objective (RPO) to a maximum of 24 hours of data loss. This is the target maximum age of recoverable data after an incident and aligns with the daily backup interval; the actual achievable point depends on the latest successful backup.
+- Set the recovery time objective (RTO) to restore the configurator within 8 hours after a relevant outage. This is a planning target, not a guaranteed service level; validate it in restore exercises and document any limitations.
 - Document the restore procedure, test evidence, and recovery steps for primary-device failure.
 - Define a recovery checklist for primary SSD failure, backup SSD failure, power loss, router failure, OS corruption, and accidental deletion.
 - OS and application security updates on a defined maintenance cadence.
