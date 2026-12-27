@@ -187,8 +187,11 @@ Required behavior:
 **Initial backup destination decision:** Use exclusively a second external SSD as the backup destination for the initial setup. Do not configure cloud/off-site backup at this stage. The backup SSD must be physically separate from the primary application SSD and must not be treated as part of the same storage device.
 
 Before production use with real customer data:
+- Encrypt each backup before it is written to the second external SSD; do not rely solely on filesystem/device encryption of the destination drive.
+- Keep the backup decryption key separately from the backup data, using a secure password manager or a separate securely stored medium. Never place the key on the backup SSD or inside the backup set.
+- Restrict access to the key to the owner and document a recovery method so backups remain decryptable if the primary device fails.
 - Create automated encrypted backups of the database and required private media on the second external SSD.
-- Define the backup schedule, retention policy, monitoring/alerting, encryption method, and separate key custody before implementation.
+- Define the backup schedule, retention policy, and monitoring/alerting before implementation.
 - Document the restore procedure and complete a successful restore test to a separate location/device.
 - Define a recovery checklist for primary SSD failure, backup SSD failure, power loss, router failure, OS corruption, and accidental deletion.
 - OS and application security updates on a defined maintenance cadence.
