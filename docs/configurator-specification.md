@@ -347,6 +347,7 @@ The specification is considered complete only when the completion gate in **Sect
 | D-29 | Existing Template A contract | Agreed | Reuse existing `config.json`, JSON Schema, and runtime validation; do not create a parallel model. Inspect actual contract before final mapping. |
 | D-30 | Multi-project workspace | Agreed | Support an unrestricted number of independently editable website projects. Provide a central project overview and allow the owner to switch between and resume projects. Project lifecycle details remain open under O-02. |
 | D-31 | GDesign Zentrale product shell | Agreed | Design the application from the outset as an overarching private GDesign Zentrale with its own start/dashboard and navigation. The website configurator is the first module within it; retain its agreed functionality and evolve its architecture into the shared platform rather than restarting it. Other capabilities remain separate modules with clear boundaries and are not automatically part of the configurator MVP. |
+| D-32 | Zentrale module boundaries | Agreed | Keep lead research as a separate future module of the Zentrale, not embedded in the website configurator. The configurator remains the first delivery priority. Current parallel activity is limited to internal/manual lead research and acquisition preparation; an automated lead-research module and CRM/customer management require later specifications. No outbound contact is authorized by this decision. |
 
 ### 15.2 Remaining specification work — ordered by dependency and risk
 
@@ -390,7 +391,7 @@ Priorities: **P0 = must resolve before implementation begins**; **P1 = must reso
 | 34 | O-34 | Pi 5 production acceptance | P1 | Verification | After separate purchase approval, verify supported OS, SSD reliability, network/VPN/TLS, performance, backup/restore, and sustained operation. |
 | 35 | O-35 | Installation and owner handover | P1 | Open | Define first-run setup, owner account provisioning, recovery-code custody, client CA installation, operational instructions, and emergency procedures. |
 | 36 | O-36 | MVP boundary and future publishing interface | P2 | Partly specified | Define stable export interface and explicit non-goals; do not specify or implement repository/Netlify publishing in this MVP. |
-| 37 | O-37 | Future multi-user/CRM integration | Deferred | Deferred | Keep extension points clean, but do not implement customer login, staff roles, CRM, lead pipeline, or external sharing now. |
+| 37 | O-37 | Future Zentrale modules and integrations | Deferred | Deferred | Define separate module specifications for automated lead research, CRM/customer management, customer operations, and integrations after the configurator priority. Keep clear module/data boundaries; do not implement these capabilities in the configurator MVP. No outbound contact without separate explicit owner approval. |
 
 ### 15.3 Recommended specification sequence
 
