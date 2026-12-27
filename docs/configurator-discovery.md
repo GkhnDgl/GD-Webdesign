@@ -71,6 +71,8 @@ The exact field inventory, conditional fields, required/optional rules, and pack
 - Owner-only sign-in for the first version.
 - Authorization enforced on every private data operation, not only in the UI.
 - Secure server-side sessions, secure HttpOnly/SameSite cookies, CSRF protection, sign-in rate limiting, and password + TOTP MFA.
+- Initial password minimum: 4 characters, as explicitly accepted by the owner. No mandatory character-class composition or periodic password changes without a security reason; reject commonly used or known-compromised passwords. Store only Argon2id hashes with unique salts; never store or log plaintext passwords.
+- The 4-character minimum is a consciously accepted but materially weaker initial policy. Keep sign-in rate limiting and TOTP MFA. Before using real customer data, explicitly review the minimum length with the owner; any increase (e.g. to 12 characters) requires a separate owner decision.
 - One-time recovery codes and a documented owner-controlled recovery process.
 - No public registration or customer portal in the MVP.
 
