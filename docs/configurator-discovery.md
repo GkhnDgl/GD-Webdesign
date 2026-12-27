@@ -246,3 +246,12 @@ The Pi 5 hosting role and VPN-only access boundary are no longer open decisions;
 - [ ] The Zero W test plan and evidence requirements are agreed.
 - [ ] Hardware purchase remains separate and requires a later explicit user decision.
 - [ ] A focused implementation task is created only after the specification is accepted.
+
+
+---
+
+## 10. Specification register
+
+The authoritative, ordered specification backlog and decision status are maintained in [Section 15 of the functional and technical specification](./configurator-specification.md#15-specification-completeness-register-and-decision-backlog). Continue the discussion in that order. Do not treat the prototype test plan as a substitute for unresolved product/security/operations decisions.
+
+The TOTP clock policy is now an agreed decision: accept the current 30-second window plus one adjacent window on either side (±30 seconds), synchronize the Pi clock through NTP whenever network connectivity is available, and show a clear warning when synchronization is unavailable. Remaining enrollment/clock-health edge cases are tracked as O-15 in the master register.
