@@ -59,7 +59,7 @@ Supabase remains an unapproved candidate only. Do not add a managed backend or e
 1. Owner signs in to the private GDesign Zentrale.
 2. Owner lands on the Zentrale start/dashboard and opens the Website Configurator module.
 3. The configurator shows its central project overview, which lists existing website projects and offers creation of another project.
-4. Owner opens an existing project or creates a new one; multiple projects can coexist and be edited independently.
+4. Owner opens an existing project or creates a new one; multiple projects can coexist and be edited independently. Each receives an automatically generated immutable UUID; its freely editable display name is not required to be unique.
 5. Owner creates a new draft within the selected project and selects an industry/template.
 6. Owner selects a commercial package independently from the template.
 7. Owner enters business identity, contact details, branding, SEO, localized content, services/sections, media references, and supported calls to action as required by the selected template.
