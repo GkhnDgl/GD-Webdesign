@@ -236,4 +236,10 @@ Lead research is a separate future module of the Zentrale, not a feature embedde
 
 **O-02.1 recorded:** immutable automatically generated UUID for internal identity; freely editable, non-unique display name for the owner-facing project name.
 
-The next discussion item is **O-02.2 — Project metadata**, followed by project status and lifecycle rules. The Raspberry Pi Zero W feasibility work remains a later verification gate using synthetic data only. Pi 5 purchase and production setup require separate owner approval.
+**O-02.2 recorded:** required project display name; optional customer/company name, industry, contact person, email, phone, website/domain, and general internal notes; automatic creation and last-modified timestamps. Customer metadata is separate from website draft/configuration data, and metadata edits must not silently alter historical drafts.
+
+**Project History recorded:** each project has a chronological log for calls, emails, meetings, agreements, appointments, tasks, and notes, with date/time, type, participants, subject, summary, agreements, follow-up date, and status as supported fields. Upcoming appointments and due tasks appear on the Zentrale dashboard. Project history remains separate from website draft history.
+
+**Calendar direction recorded:** the owner's existing calendar is Apple Calendar/iCloud. Plan for two-way synchronization of appointments and supported task-related entries between the Zentrale and iCloud. CalDAV is the preferred protocol candidate to evaluate, not a confirmed implementation choice. Offline operation and queued synchronization remain required; detailed task mapping, authentication, conflict handling, and sync behavior are open under O-38.
+
+The next discussion item is the remaining O-02 project lifecycle rules (statuses, duplication, archiving, deletion, and undo). The Raspberry Pi Zero W feasibility work remains a later verification gate using synthetic data only. Pi 5 purchase and production setup require separate owner approval.
