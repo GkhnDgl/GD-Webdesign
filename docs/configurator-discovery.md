@@ -180,7 +180,7 @@ A second external SSD is a possible later backup destination, not part of the cu
 - Recovery point objective (RPO): maximum target data loss of 24 hours, aligned with the daily backup interval and subject to the latest successful backup.
 - Recovery time objective (RTO): target to restore the configurator within 8 hours after a relevant outage. This is a planning target, not a guaranteed service level; validate it through restore exercises.
 - Keep the restore procedure and test evidence available for recovery.
-- A second SSD at the same location does not protect against theft, fire, or other events affecting both devices. Reassess off-site backup separately before storing substantial or business-critical customer data.
+- A second SSD at the same location does not protect against theft, fire, or other events affecting both devices. This limitation is accepted for the current setup: no additional backup at another location is currently planned or required, and this must not remain a recurring pre-production action item. If the business performs very well and grows substantially, the owner may revisit an off-site backup. The option is deferred, not permanently rejected.
 - Do not treat the same SSD or the microSD card as an independent backup.
 - If the backup SSD fails or becomes unavailable, show a prominent persistent warning and mark the backup destination unavailable. New backups count as protected only after a replacement drive is configured, encrypted before use, and a complete successful backup run is verified.
 - Treat historical backups on the failed/unavailable SSD as unavailable until recovered and verified from a usable copy.
