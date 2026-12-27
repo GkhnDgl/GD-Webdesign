@@ -275,37 +275,23 @@ No hardware order is authorized by this specification.
 
 ## 13. Remaining decisions before implementation
 
-- [ ] Verify Python/Flask compatibility and acceptable performance on the Raspberry Pi Zero W; the Pi 5 remains the production target.
-- [ ] Select and verify the service manager and deployment/update procedure on the chosen Pi OS.
-- [x] Agree password hashing policy, TOTP phase gate, recovery-code-only account recovery, and session lifetime; implementation parameters and verification remain open.
-- [ ] Implement and test local CA issuance, client trust installation, certificate renewal, and key protection.
-- [ ] Define per-file/per-project upload limits, image dimension limits, storage quotas, and cleanup behavior.
-- [ ] Define exact auto-save debounce, historical version creation rules, and retention limits.
-- [ ] Define the export package format, deterministic file layout, and pre-export asset/reference validation.
-- [ ] Define draft retention/deletion policy.
-- [ ] Define backup destination, schedule, encryption key custody, retention, and monitoring.
-- [ ] Define Pi OS update and recovery/restore procedures.
-- [ ] Resolve any mismatch between Template A JSON Schema and its current runtime validator.
-- [ ] Complete exact package capability mapping for all three packages.
-- [ ] Confirm the private repository name and access model.
+The authoritative, prioritized list of remaining decisions is maintained in **Section 15.2 (O-01–O-37)** below. This section is intentionally not a second checklist, to prevent conflicting or stale status records.
 
 ## 14. Acceptance criteria for this specification
 
-- [ ] User approves the Pi 5 as the long-term private configurator host, reachable only over LAN/WireGuard.
-- [ ] User approves the Pi Zero W as the first prototype target only.
-- [ ] Local-first operation, Python/Flask/SQLite baseline, password + TOTP, local-CA HTTPS, local media storage, and separated export/publish actions are recorded and verified in the prototype.
-- [ ] Template A fields are mapped to the existing configuration contract.
-- [ ] Template/package independence and the nine-combination target are explicit.
-- [ ] Authentication, authorization, network isolation, preview isolation, and data handling are specified.
-- [ ] Backup and restore gates are defined before real customer data use.
-- [ ] No publishing or production customer deployment is included in the MVP.
-- [ ] Hardware purchase remains blocked pending separate explicit approval.
-- [ ] Implementation begins only after the specification is reviewed and accepted.
-
+The specification is considered complete only when the completion gate in **Section 15.4** is met. In particular:
+- Every P0 decision is agreed or explicitly marked not applicable with an owner-approved rationale.
+- The existing Template A schema and runtime validator have been inspected and mapped.
+- P1 verification plans include observable acceptance criteria and pass/fail thresholds.
+- Security, privacy, backup, hosting, and publishing boundaries remain consistent.
+- The owner explicitly accepts the consolidated specification.
+- Implementation, hardware purchase, production deployment, and publishing each remain separate authorization decisions.
 
 ---
 
-**TOTP clock drift decision (owner-approved 2026-12-27):** Accept codes from the current 30-second window and one adjacent window before and after (±30 seconds). Synchronize the Pi clock with NTP whenever network connectivity is available and display a clear warning when synchronization is unavailable.\n\n## 15. Specification completeness register and decision backlog
+**TOTP clock drift decision (owner-approved 2026-12-27):** Accept codes from the current 30-second window and one adjacent window before and after (±30 seconds). Synchronize the Pi clock with NTP whenever network connectivity is available and display a clear warning when synchronization is unavailable.
+
+## 15. Specification completeness register and decision backlog
 
 **Purpose:** This is the master index for completing the configurator specification before implementation authorization. It distinguishes decisions already agreed from areas that still require product/technical decisions. A topic is not considered fully specified merely because its heading exists. The detailed requirements in Sections 1–14 remain authoritative; this register provides status, priority, and sequence.
 
