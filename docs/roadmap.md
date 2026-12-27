@@ -31,6 +31,7 @@ The following points are grounded in the repository history and project decision
 - Master Template A's configurable content model, `config.json`, JSON Schema, runtime validation, and automated tests were implemented and merged earlier. The recorded nine browser acceptance areas passed. The timed end-to-end setup benchmark through the future configurator remains outstanding.
 - The public enquiry journey has been simplified. While GitHub Pages is the active host, form submissions are intentionally disabled and direct email is offered; a working production form receiver still needs to be configured and tested on the final host.
 - The architecture, security, and approval boundaries are documented in `docs/architecture.md` and `docs/WORKFLOW.md`.
+- Supporting business planning, financial assumptions, and legal/compliance verification topics are maintained in [business-model.md](./business-model.md), [financial-plan.md](./financial-plan.md), and [legal-compliance.md](./legal-compliance.md). These documents do not override the canonical roadmap, architecture, or workflow.
 
 Do not treat the Netlify deploy preview, green CI, merged PRs, or a successful GitHub Pages workflow as proof that the final production launch has been completed.
 
@@ -206,7 +207,15 @@ Provider choices, data model details, effort, and sequencing for these items wil
 - The selected Raspberry Pi 5 hardware setup is not ordered. The user explicitly withheld purchase approval; do not initiate an order or treat the shopping review as procurement authorization.
 - The configurator's long-term Pi 5 hosting decision is recorded; its detailed security, persistence, backup, and runtime choices must be completed before implementation.
 
-## 9. Planning review and next checkpoint
+## 9. Related business planning documents
+
+- [business-model.md](./business-model.md) — positioning, target groups, acquisition preparation, and onboarding principles.
+- [financial-plan.md](./financial-plan.md) — provisional cost, contribution, break-even, growth, and capacity assumptions.
+- [legal-compliance.md](./legal-compliance.md) — open legal, privacy, contract, marketing, and launch-verification topics.
+
+These are supporting references. This file remains the single canonical source for priorities, milestones, schedule, and release gates; `docs/architecture.md` remains canonical for technical architecture and package definitions.
+
+## 10. Planning review and next checkpoint
 
 This roadmap records the decisions agreed through 2026-12-26 and the initial configurator/hardware discovery from 2026-12-27. It is a planning baseline and still needs user review before the configurator specification and implementation begin.
 
