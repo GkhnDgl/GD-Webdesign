@@ -10,11 +10,25 @@ GD Webdesign is organized into three independently deployable website layers and
 | Area | Source repository | Hosting | Visibility |
 |---|---|---|---|
 | Agency website and initial master templates | Existing `GkhnDgl/GD-Webdesign` | Netlify project | Public website; private source repository after production migration |
-| Internal dashboard | Separate private repository (to be created) | Separate Netlify project | Private, authenticated application |
+| Internal website configurator | Separate private repository (to be created) | Raspberry Pi 5 on the owner's home network; LAN/WireGuard VPN only | Private, owner-authenticated application; no public internet exposure |
+| Later internal dashboard / CRM | Separate private repository (to be created) | Hosting decision deferred until that phase | Private, authenticated application |
 | Each customer website | One private repository per actual customer project | One Netlify project per customer | Public customer website; private source repository |
 | Shared backend | Dashboard-owned backend configuration and server functions | Supabase and Netlify Functions, subject to provider/plan verification | Authenticated and server-side only |
 
-The existing repository remains the agency website and master-template source initially. A separate template repository is not required until operational scale makes that separation worthwhile.
+The existing repository remains the agency website and master-template source initially. A separate template repository is not required until operational scale makes that separation worthwhile. The internal configurator is a separate application and is hosted on the owner's Raspberry Pi 5 as decided on 2026-12-27; this supersedes the former Netlify hosting target for the configurator only. The later CRM/dashboard remains a separate deferred application.
+
+
+## 1A. Private configurator hosting
+
+The private website configurator is hosted long-term on a Raspberry Pi 5 (4 GB RAM) at the owner's home. It is accessible only from the trusted home LAN or through the existing FRITZ!Box WireGuard VPN. No public port forwarding, public DNS endpoint, or direct internet exposure is permitted.
+
+The existing Raspberry Pi Zero W is used only for the initial prototype and feasibility test. The Pi 5 is not purchased or commissioned until the user separately approves the purchase after the Zero W test and specification review.
+
+The configurator has a separate private GitHub repository. GitHub stores source code, not customer records or secrets. The Pi runs the server-side application and private persistence layer. Application authentication and server-side authorization are required even for LAN/VPN requests. Firewall restrictions, secure sessions, encrypted transport, encrypted off-device backups, and a tested restore procedure are production prerequisites.
+
+The configurator is an owner-operated internal tool with no high-availability commitment; home power, router, connectivity, and device failures may cause temporary unavailability. Netlify remains the target host for the public agency website and individual customer websites. The later CRM/customer-operations dashboard is a separate deferred scope.
+
+The application runtime, database, internal certificate approach, media storage, backup destination, retention, and recovery process remain subject to the detailed configurator specification and Zero W feasibility test.
 
 ## 2. Agency website hosting migration
 
