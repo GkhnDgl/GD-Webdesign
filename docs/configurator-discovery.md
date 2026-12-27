@@ -24,6 +24,7 @@ The configurator is a separate product from the public agency website. Its imple
 - All three packages (Starter, Business, Profi / Growth) must ultimately be available with all three industry templates (A, B, C).
 - The selected template defines the content structure. The selected package defines commercial capabilities.
 - The MVP includes data entry, validation, draft saving/resuming, and live preview.
+- The owner can create and maintain an unrestricted number of independent website projects, work on multiple projects in parallel, and switch between them from a central project overview. Detailed project lifecycle rules remain open under O-02.
 - Preview must support desktop/mobile and German/English.
 - Saving a draft must never publish a website or imply permission to publish.
 - The timed setup benchmark is performed once through the completed configurator workflow. Do not conduct a redundant manual benchmark beforehand.
@@ -53,15 +54,17 @@ Supabase remains an unapproved candidate only. Do not add a managed backend or e
 ## 3. MVP user journey
 
 1. Owner signs in to the private configurator.
-2. Owner creates a new draft and selects an industry/template.
-3. Owner selects a commercial package independently from the template.
-4. Owner enters business identity, contact details, branding, SEO, localized content, services/sections, media references, and supported calls to action as required by the selected template.
-5. The configurator validates the data against the selected template's contract and displays actionable, localized errors.
-6. Owner previews the draft in German and English and at desktop and mobile sizes.
-7. Owner saves the draft and can resume editing later.
-8. Owner reviews the generated configuration and preview.
-9. Owner can explicitly export a draft as a local package containing its configuration and referenced media. Export does not publish or deploy.
-10. Website publishing is a separate future workflow requiring a distinct explicit owner approval. For that future workflow, approved assets are copied into the customer repository and served by the customer website hosting (for example, Netlify), not by the configurator Pi.
+2. Owner opens the central project overview, which lists existing website projects and offers creation of another project.
+3. Owner opens an existing project or creates a new one; multiple projects can coexist and be edited independently.
+4. Owner creates a new draft within the selected project and selects an industry/template.
+5. Owner selects a commercial package independently from the template.
+6. Owner enters business identity, contact details, branding, SEO, localized content, services/sections, media references, and supported calls to action as required by the selected template.
+7. The configurator validates the data against the selected template's contract and displays actionable, localized errors.
+8. Owner previews the draft in German and English and at desktop and mobile sizes.
+9. Owner saves the draft and can resume editing later.
+10. Owner reviews the generated configuration and preview.
+11. Owner can explicitly export a draft as a local package containing its configuration and referenced media. Export does not publish or deploy.
+12. Website publishing is a separate future workflow requiring a distinct explicit owner approval. For that future workflow, approved assets are copied into the customer repository and served by the customer website hosting (for example, Netlify), not by the configurator Pi.
 
 The exact field inventory, conditional fields, required/optional rules, and package capability mapping remain subject to a schema inspection and a dedicated specification review.
 
