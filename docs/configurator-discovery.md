@@ -45,7 +45,7 @@ The existing Raspberry Pi Zero W is the first prototype/feasibility test target 
 
 This decision supersedes the earlier target of hosting the configurator itself in a separate Netlify project. Netlify remains the target for the public agency website and customer websites. The later internal CRM/customer-operations dashboard remains a separate future scope and must not be conflated with this configurator.
 
-The configurator source is intended for a separate private GitHub repository. The Pi hosts the server-side application and private data; authentication and authorization remain mandatory even over VPN. Backend/database technology, application runtime, internal HTTPS, media storage, retention, and backup implementation remain open technical decisions to be evaluated before implementation.
+The configurator source is intended for a separate private GitHub repository. The Pi hosts the server-side application and private data; authentication and authorization remain mandatory even over VPN. The agreed architecture baseline is local-first operation, Python 3 + Flask + SQLite, password + TOTP authentication, and HTTPS using a local certificate authority. These choices must still pass implementation and Zero W compatibility tests. Media is stored locally in project-scoped directories; initial formats are JPEG, PNG, and WebP, with SVG excluded from the MVP. Auto-save, manual save, and deliberate restorable versions are separate behaviors.
 
 Require firewall restrictions, encrypted transport, secure sessions, server-side authorization, encrypted off-device backups, and a tested restore procedure before real customer data is stored. The home-hosted service is owner-operated and has no high-availability guarantee; outages of power, router, internet, or the Pi can make it unavailable.
 
@@ -59,7 +59,9 @@ Supabase remains an unapproved candidate only. Do not add a managed backend or e
 5. The configurator validates the data against the selected template's contract and displays actionable, localized errors.
 6. Owner previews the draft in German and English and at desktop and mobile sizes.
 7. Owner saves the draft and can resume editing later.
-8. Owner reviews the generated configuration and preview. No publishing or external customer deployment occurs in this MVP.
+8. Owner reviews the generated configuration and preview.
+9. Owner can explicitly export a draft as a local package containing its configuration and referenced media. Export does not publish or deploy.
+10. Website publishing is a separate future workflow requiring a distinct explicit owner approval. For that future workflow, approved assets are copied into the customer repository and served by the customer website hosting (for example, Netlify), not by the configurator Pi.
 
 The exact field inventory, conditional fields, required/optional rules, and package capability mapping remain subject to a schema inspection and a dedicated specification review.
 
@@ -68,7 +70,8 @@ The exact field inventory, conditional fields, required/optional rules, and pack
 ### Authentication and access
 - Owner-only sign-in for the first version.
 - Authorization enforced on every private data operation, not only in the UI.
-- Secure session handling and MFA where supported.
+- Secure server-side sessions, secure HttpOnly/SameSite cookies, CSRF protection, sign-in rate limiting, and password + TOTP MFA.
+- One-time recovery codes and a documented owner-controlled recovery process.
 - No public registration or customer portal in the MVP.
 
 ### Template and package selection
@@ -88,10 +91,11 @@ The exact field inventory, conditional fields, required/optional rules, and pack
 - Validate asset paths and CTA destinations according to the existing template security rules.
 
 ### Draft persistence
-- Create, save, reopen, and update drafts.
-- Preserve draft state between sessions.
-- Make the saved/unsaved state clear to the owner.
-- No publish action in the MVP.
+- Store draft metadata/configuration in SQLite and media files in local project-scoped storage.
+- Auto-save changed data after a short debounce (initial target: 1–2 seconds) and provide a separate manual Save action.
+- Auto-save updates the current draft; historical versions are created only at deliberate save points/milestones, not for every keystroke.
+- Allow prior versions to be inspected and restored.
+- Preserve drafts between sessions and show saved/unsaved state and last-save time.
 - Define retention, deletion, and backup behavior before production data use.
 
 ### Preview
@@ -100,6 +104,12 @@ The exact field inventory, conditional fields, required/optional rules, and pack
 - Support desktop and mobile viewport modes.
 - Preview must not publish, deploy, or expose draft data publicly.
 - Clearly distinguish preview from a live customer website.
+
+### Export and publication boundary
+- Provide a local **Export draft** action that packages only the selected draft configuration and referenced, approved assets.
+- Export must not create/update repositories, trigger Netlify builds, change DNS, or publish content.
+- Keep **Publish website** as a separate future workflow requiring distinct explicit owner approval immediately before execution.
+- Future approved publication copies selected media into the customer repository (for example `assets/images/`) and uses relative paths in the configuration. Netlify serves the deployed website assets; the configurator Pi remains private.
 
 ### Audit and sensitive actions
 - Keep privileged operations server-side.
@@ -179,13 +189,13 @@ The public agency website release gate remains unchanged: the configurator and a
 - Real customer data during the Raspberry Pi Zero W prototype test.
 - Public exposure of the internal configurator.
 
-## 8. Open decisions required before implementation
+## 8. Remaining decisions required before implementation
 
-- [ ] Backend/database and persistence technology.
-- [ ] Application runtime, service manager, and deployment/update procedure on Pi OS.
-- [ ] Exact authentication/session implementation and MFA approach.
-- [ ] Internal HTTPS/certificate approach for LAN and VPN access.
-- [ ] Draft data model and retention/deletion policy.
+- [ ] Verify Python/Flask compatibility and acceptable performance on the Raspberry Pi Zero W; Pi 5 remains the production target.
+- [ ] Select and verify the service manager and deployment/update procedure on Pi OS.
+- [ ] Specify password hashing, TOTP enrollment, recovery-code handling, and session lifetime.
+- [ ] Implement and test local CA issuance, client trust installation, certificate renewal, and key protection.
+- [ ] Define draft retention/deletion policy and historical version limits.
 - [ ] Backup schedule, encryption key custody, off-device destination, monitoring, and restore procedure.
 - [ ] Preview isolation and the technical mechanism for loading the existing template safely.
 - [ ] Exact package capability mapping, including any optional third-party features.
