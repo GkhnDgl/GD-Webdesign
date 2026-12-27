@@ -172,7 +172,9 @@ A second external SSD is a possible later backup destination, not part of the cu
 - Backups must be automated and encrypted before production use with real customer data.
 - Run automated backups every 24 hours and create an additional on-demand backup before important system, application, or data changes.
 - Retain 7 daily, 4 weekly, and 6 monthly backups; specify deterministic rotation and calendar-boundary behavior during implementation.
-- Monitor completion and visibly alert the owner to failures; incomplete backups must never be reported as successful.
+- Provide a configurator backup-status view with the last successful backup timestamp, latest attempt result, and due/overdue state for the next scheduled backup.
+- Persistently flag failed, incomplete, or overdue backups for the owner's next visit. Define the exact overdue threshold and any notification mechanism during implementation; never report an incomplete backup as successful.
+- Log restore tests separately from backup runs, recording timestamp, scope, outcome, and diagnostic errors.
 - Run an automated restore test monthly in an isolated test directory or on a separate test device; verify database and media readability/consistency without overwriting production data.
 - Complete and document an additional manual full restore test to a separate location/device before real customer data is used in production.
 - Recovery point objective (RPO): maximum target data loss of 24 hours, aligned with the daily backup interval and subject to the latest successful backup.
