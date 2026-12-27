@@ -175,6 +175,8 @@ A second external SSD is a possible later backup destination, not part of the cu
 - Monitor completion and visibly alert the owner to failures; incomplete backups must never be reported as successful.
 - Run an automated restore test monthly in an isolated test directory or on a separate test device; verify database and media readability/consistency without overwriting production data.
 - Complete and document an additional manual full restore test to a separate location/device before real customer data is used in production.
+- Recovery point objective (RPO): maximum target data loss of 24 hours, aligned with the daily backup interval and subject to the latest successful backup.
+- Recovery time objective (RTO): target to restore the configurator within 8 hours after a relevant outage. This is a planning target, not a guaranteed service level; validate it through restore exercises.
 - Keep the restore procedure and test evidence available for recovery.
 - A second SSD at the same location does not protect against theft, fire, or other events affecting both devices. Reassess off-site backup separately before storing substantial or business-critical customer data.
 - Do not treat the same SSD or the microSD card as an independent backup.
