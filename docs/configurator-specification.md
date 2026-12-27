@@ -110,6 +110,8 @@ No publish, repository creation, Netlify deployment, domain/DNS change, customer
 - Package capabilities are defined centrally and evaluated against the selected template. Clearly communicate when a package capability is not available for the selected template/package combination; do not invent unsupported template fields or imply that an unavailable feature is configured.
 - Template-specific fields and validation remain governed by the selected template's own contract. Package selection must not silently mutate or fork that contract.
 - Model package capability definitions centrally. Business inherits the meaningful Starter capabilities; Profi / Growth inherits the meaningful Business capabilities, subject to the agreed definitions in `docs/architecture.md`.
+- Treat `docs/architecture.md` as the canonical source for the current package prices, included services, monthly care allowances, and exclusions. Keep configurator labels, package capability data, and generated package summaries aligned with it. Current care allowances are Starter 15 minutes, Business 30 minutes, and Profi / Growth 30 minutes per calendar month.
+- Profi / Growth includes a one-time Google Business Profile review and optimization during initial setup (subject to customer access and authorization), Google Maps integration on the website, and a direct Google review link or an appropriately selected review tool. It does not include ongoing profile administration, review monitoring/replies, recurring profile posts, active review campaigns, ongoing SEO campaigns, or ranking guarantees.
 - Do not fabricate unavailable template fields. A template-specific form is generated from an explicit field map and its validated schema.
 
 ## 5. Template A field mapping
