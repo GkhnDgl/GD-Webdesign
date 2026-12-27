@@ -1,129 +1,233 @@
 # Project Workflow & Quality Management Guidance — GD Webdesign
 
-This document defines the standard operating procedures, quality gates, decision management rules, and technical conventions for the GD Webdesign repository ecosystem.
+This document defines recurring workflows, quality gates, agent responsibilities, and approval boundaries for the GD Webdesign project. Follow the project instructions and the actual repository state; do not invent progress, test results, approvals, or deployment status.
 
 ---
 
-## 1. Core Workflow & Operations
+## 1. Core Operating Principles
 
-### 1.1 Development & Branching Model
-- All development, bug fixes, and documentation changes must be delivered via Git pull requests targeting the `main` branch.
-- Never commit directly to `main` or merge PRs without explicit review and user approval.
-- Branch naming convention:
-  - `feat/<feature-description>`
-  - `bug/<bug-description>` or `fix/<fix-description>`
-  - `docs/<doc-description>`
-- Google Jules is not part of the active project workflow. Do not assign work to Jules or add a `jules` label.
-- Use maintainer-led implementation and review. GitHub Copilot or other review assistance may be used where available, but a tool's review is not a substitute for maintainer verification.
+- Inspect the repository, relevant Issues/PRs/branches, and this document before acting.
+- Deliver development, bug fixes, and documentation changes through pull requests targeting `main`. Do not commit directly to `main`.
+- Branch names: `feat/<description>`, `fix/<description>`, or `docs/<description>`.
+- Reuse existing Issues and PRs; avoid duplicate work.
+- Communicate with the user in German. Write GitHub Issues, PR specifications, and technical tasks in English.
+- At significant checkpoints, offer 2–4 relevant next actions and recommend one. Do not ask the user to choose when the requested action is clear and authorized.
+- Distinguish preparation, implementation, automated checks, deployment, actual behavior, user verification, and acceptance.
+- Never claim success without evidence.
 
-### 1.2 Iterative Decision Management
-After every significant workflow milestone or recurring technical step, propose 2–4 relevant next actions and recommend one with a brief rationale. Do not ask the user to choose when the next action is already explicitly requested and authorized.
+## 2. Agent Responsibilities & Resource Management
 
----
+### 2.1 ChatGPT — Lead Architect & Coordinator
+- Analyze requirements, architecture, dependencies, and repository state.
+- Prepare specifications, implementation plans, Issues, and acceptance criteria.
+- Select and coordinate the appropriate implementation/review agent.
+- Inspect diffs and evidence, verify corrections, and maintain roadmap/documentation consistency.
+- Handle small, isolated changes directly when available tools permit.
+- Never claim unverified implementation, test, or deployment results.
 
-## 2. Quality Gates & Verification Standards
+### 2.2 Antigravity — Primary Implementer
+- Preferred for substantial features, templates, components, refactoring, and complex bug fixes.
+- Implement to the agreed specification and repository conventions.
+- Run relevant tests and checks before PR handover.
+- Document changed files, exact commands/results, and remaining limitations.
 
-A green CI build or successful deployment alone is insufficient proof that a change is ready.
+### 2.3 GitHub Copilot — Independent Review, Targeted Testing & Selective Implementation
+- Review implementation PRs for correctness, security, accessibility, performance, responsiveness, maintainability, and regressions.
+- Add or run targeted tests when they provide additional evidence.
+- Handle small/medium implementation tasks when Copilot offers a clear advantage.
+- Verify corrections when an independent review is valuable.
 
-### Quality Gate Checklist
-1. **Automated tests:** run `npm test` (`node --test`). All relevant tests must pass with zero failures. Include regression tests for bug fixes and localization changes.
-2. **Build integrity:** run `npm run build` and confirm the generated Tailwind CSS has no syntax or purging errors.
-3. **Responsive verification:** test mobile (`sm`), tablet (`md`), desktop (`lg`), and large-screen (`xl`) layouts. Check navigation, overflow, and touch-target usability.
-4. **i18n consistency:** German (`de.json`) and English (`en.json`) locale files must retain matching key hierarchies and complete translations.
-5. **Accessibility and CSP:** maintain keyboard navigation, semantic markup, accessible names, and appropriate ARIA state. Do not introduce inline styles or scripts that violate the configured Content Security Policy.
-6. **Security and privacy:** do not commit credentials, private tokens, customer personal data, or unmasked customer email addresses. Keep secrets in server-side environment variables.
-
-Manual browser checks must be reported separately from automated tests. Never mark a manual check as passed without evidence.
-
----
-
-## 3. Hosting & Deployment Environment Rules
-
-### 3.1 Current state and target state
-- **Current state:** the repository is public and GitHub Pages remains the existing published preview/hosting route.
-- **Agreed target:** the agency website is publicly served by Netlify, while the GitHub source repository is private before production launch.
-- A private source repository does not make the deployed website private. Source visibility, Netlify site visibility, and deploy-preview access are separate settings.
-- Customer websites will use an independent private GitHub repository and independent Netlify project per actual customer project.
-- The internal dashboard will use its own private repository and separate authenticated Netlify project. It must not be placed under the public agency website as an `/admin` route.
-
-### 3.2 Agency website migration sequence
-1. Audit repository contents, Git history, Actions, forms, paths, and current deployment configuration.
-2. Revoke/rotate any credentials that were ever exposed in public history. Making a repository private does not undo prior exposure.
-3. Connect Netlify to the existing repository using least-privilege GitHub App permissions. Configure production branch, build command, publish directory, environment variables, and deploy protections.
-4. Verify a Netlify deployment while GitHub Pages remains available as fallback. Test the published revision, assets, localization, forms, redirects, security headers, HTTPS, and critical user journeys.
-5. With explicit user approval, switch the GitHub repository to private only after confirming the Netlify integration continues to work.
-6. Re-run the production deployment and checks after the visibility change.
-7. Configure the production domain/DNS and HTTPS; obtain user acceptance.
-8. Disable GitHub Pages only after Netlify production behavior is verified and accepted.
-
-Do not initiate a production deployment, repository visibility change, DNS change, or retirement of the existing host without explicit user approval.
-
-### 3.3 Platform-specific behavior
-- GitHub Pages does not apply `netlify.toml` headers, redirects, caching, or form handling.
-- Do not fake contact-form success on a host that does not process submissions.
-- Validate security headers, form delivery, redirects, and caching on the actual Netlify deployment.
-- Protect deploy previews and branch deploys separately; do not assume private source code automatically protects all generated URLs.
-- A green GitHub Actions run does not prove that the intended revision is live or that the site works.
+### 2.4 Agent Selection and Monthly Resources
+- Prefer Antigravity for substantial implementation; ChatGPT for architecture, specifications, coordination, verification, and small changes; Copilot for independent reviews and targeted additional tests.
+- Antigravity normally runs the relevant tests during implementation. Do not repeat adequate tests through Copilot without a specific reason.
+- Copilot credits and GitHub Actions minutes are limited monthly resources that reset each calendar month. Avoid unnecessary Copilot runs, repeated reviews, redundant CI executions, and tests that add no evidence.
+- Reserve Copilot capacity for high-value independent reviews or tasks where it provides a clear advantage.
+- Never assume remaining quotas. Ask the user or use available account information when an exact budget assessment is needed.
+- The user may explicitly choose another agent.
 
 ---
 
-## 4. Repository and Application Boundaries
+## 3. Development Workflow
 
-- The existing `GD-Webdesign` repository contains the agency website and the initial client-neutral master-template ecosystem.
-- The internal dashboard belongs in a separate private repository and separate Netlify project.
-- Each actual customer website belongs in its own private repository and Netlify project. Create these when a customer project begins, not in advance.
-- Do not place customer-specific private data, credentials, or production environment files in the shared agency repository or master templates.
-- Keep master templates generic. Customer-specific content belongs only in the respective customer project/configuration.
-- Shared backend services may be used by the dashboard, but access must be authenticated and authorized server-side. See `docs/architecture.md`.
+### 3.1 Before Implementation
+1. Inspect the repository, relevant Issues/PRs, branches, and applicable documentation.
+2. Define goal, scope, known target files, technical requirements, and acceptance criteria.
+3. Recommend an agent and explain the choice, including resource considerations.
+4. Create or update a focused Issue when appropriate; do not create duplicates.
+5. Implement on a dedicated branch from the current `main`, unless an existing PR branch is explicitly being continued.
+6. Open a PR targeting `main`. Never push directly to `main`.
+
+### 3.2 Implementation Handover
+The implementation agent must provide:
+- Summary and changed files.
+- Exact tests/build commands run and their results.
+- Relevant accessibility, responsive, localization, and security checks.
+- Known limitations, untested behavior, and remaining risks.
+- Any required configuration or user verification.
+
+Antigravity is expected to run relevant tests before handover. Additional Copilot testing is selective, not automatic.
+
+### 3.3 Implementation PR Review
+- Inspect the diff, target branch, linked Issue, changed files, and available checks.
+- Use Copilot for independent review when appropriate and when the expected value justifies its resource cost.
+- Treat review comments as candidate findings until verified.
+- Report severity, affected file/line where available, impact, and recommended fix.
+- Separate confirmed defects from risks and assumptions.
+- Fix in-scope findings on the existing PR branch where supported. Keep unrelated refactors separate.
+- Re-run relevant checks after corrections and report resolved, partially resolved, outstanding, and unverified findings.
+
+Severity levels:
+- **Critical:** severe security exposure, data loss, or major production-breaking issue.
+- **High:** significant functional failure, security weakness, or release-blocking regression.
+- **Medium:** material quality, accessibility, maintainability, or compatibility issue.
+- **Low:** minor polish or non-blocking cleanup.
+
+### 3.4 Documentation-only PRs
+For PRs that exclusively change documentation (e.g. Markdown, specifications, project instructions, or roadmap documents):
+- The user's own review and explicit acceptance are sufficient.
+- No additional Copilot review is required.
+- No dedicated CI run or automated test execution is required solely for documentation changes.
+- Do not block such a PR because optional CI or review checks were not run.
+- Clearly state that application tests/builds were not applicable or were not run.
+- Mixed documentation and code changes follow the normal implementation review and testing workflow.
+
+### 3.5 Before Merge — Recommendation Only
+For implementation PRs, check as applicable:
+- Acceptance criteria are met.
+- Relevant findings are addressed or explicitly accepted by the user.
+- Required tests and CI checks have passed.
+- No known blocking regression remains.
+- The PR targets `main`.
+- Security and privacy requirements remain satisfied.
+
+For documentation-only PRs, the user's review is the applicable acceptance gate; do not impose code-review or CI requirements.
+
+When the PR is ready, provide a merge recommendation and the required commit information. **Only the user may merge. No agent may execute a merge or push directly to `main`.**
+
+Whenever the user asks whether a PR can be merged, asks to merge, or a PR is ready for merge, provide:
+1. A German Conventional Commit message.
+2. A German extended commit description.
+Present them in separate copy-ready code blocks and describe only actual changes.
+
+Never bypass branch protection or required security controls.
 
 ---
 
-## 5. Dashboard, Data, and Automation Rules
+## 4. Hosting, Deployment & Website Verification
 
-### 5.1 Dashboard scope
-The dashboard is initially owner-only and includes:
-- Overview of leads, customers, open tasks, service status, and key financial indicators.
-- Acquisition/CRM pipeline with research notes, qualification, proposal/contact drafts, approvals, and response history.
-- Customer records, contacts, contracts, domains, websites/hosting projects, service requests, maintenance tasks, and activity history.
-- A read-only operational finance overview; it is not an accounting or invoicing system.
-- Guided tasks and automations with explicit confirmation before consequential actions.
+### 4.1 Distinguish Project Components
+- The public agency website and customer websites are intended for Netlify hosting.
+- The private internal website configurator is intended to run long-term on a Raspberry Pi 5 and be accessible only through the home LAN or the existing WireGuard VPN. The Raspberry Pi Zero W is a prototype/test device only.
+- The configurator must not be publicly exposed through port forwarding or a public admin endpoint. Authentication and server-side authorization remain required.
+- The later CRM/customer-operations dashboard is a separate, deferred application; do not conflate it with the configurator.
+- Do not assume that Netlify hosts the private configurator or the later dashboard.
 
-Employee roles and a customer portal may be added later but are not MVP scope.
+### 4.2 Deployment Approval
+Do not initiate production deployments, repository visibility changes, DNS/domain changes, public hosting changes, or retirement of an existing host without explicit user approval.
 
-### 5.2 Backend and secrets
-- Evaluate Supabase for database, authentication, and private file storage; validate row-level security and authorization before real customer data is stored.
-- Use Netlify Functions for privileged server-side operations.
-- Store secrets only in server-side environment variables. Never expose service-role keys or privileged credentials in browser code, public configuration, or Git history.
-- Select provider plans, retention, backups, data-processing terms, and security controls before production use.
+A private source repository does not make a deployed website private. Treat source visibility, site visibility, and preview access as separate settings.
 
-### 5.3 Lead research and outreach
-- Store only the minimum necessary lead information and retain its source.
-- Use AI for analysis and draft preparation, not unreviewed external action.
-- Do not automate indiscriminate scraping or unsolicited bulk email.
-- Verify applicable privacy and channel-specific marketing rules before any outreach. Require user review and explicit approval before sending a message or making an external commitment.
-- Track opt-outs and honor them in subsequent workflows.
+### 4.3 Verify Actual Deployment
+Distinguish between:
+- **CI status:** whether automated workflows succeeded.
+- **Published revision:** which commit/artifact was deployed.
+- **Delivered content:** whether expected files and assets are served.
+- **Runtime behavior:** whether the website works as intended.
+- **Visual result:** whether intended design changes are visible.
 
-### 5.4 Approval and audit
-Require explicit user confirmation before changing repository visibility, production settings, domains/DNS, sending external communications, changing contract/payment status, or deleting resources. Record consequential actions with actor, timestamp, target, and result. Report success only after provider confirmation.
+A green workflow does not prove that the intended revision is live or functional. Use the platform actually configured for the project; do not assume a hosting provider or deployment result.
+
+### 4.4 If Changes Are Not Visible
+Investigate before proposing more implementation. Check:
+- Whether the change was merged into `main`.
+- Whether the published commit matches the intended revision.
+- Whether changed files are in the published output.
+- Asset paths, project subpaths, build configuration, and deployment settings.
+- Browser caching and stale assets.
+- JavaScript errors, missing resources, and runtime behavior.
+- Whether the change affects the page or interaction being inspected.
+
+Do not assume caching is the cause without evidence.
+
+### 4.5 Website Testing
+Select checks based on changed functionality:
+- Desktop visual verification.
+- Mobile/tablet responsive verification.
+- Interactive behavior: navigation, forms, buttons, and calls to action.
+- Regression checks: accessibility, links, localization, and critical user journeys.
+
+Clearly distinguish static inspection, automated test results, and actual browser/live-site verification. Never claim a browser test was performed if only static inspection was possible.
 
 ---
 
-## 6. Reusable Template Ecosystem
+## 5. Quality & Security Standards
 
-- Client boilerplate templates reside under `templates/` (e.g., `templates/one-pager-boilerplate/`).
-- Templates must remain strictly client-neutral and generic.
-- Never hardcode client-specific credentials, private API tokens, unmasked email addresses, or real customer data in master templates or core JS files.
-- Store content in template-specific locale files (`templates/one-pager-boilerplate/locales/{de,en}.json`).
+After significant implementation or correction work, assess relevant areas:
+- Semantic HTML5, keyboard access, focus states, and accessibility.
+- Mobile-first behavior across `sm`, `md`, `lg`, and `xl`.
+- Existing Tailwind/CSS conventions and vanilla JavaScript behavior.
+- Separation of layout, templates, configuration, and content.
+- Matching German/English locale key hierarchies and complete translations.
+- Performance, asset loading, and unnecessary dependencies.
+- Safe handling of user data and applicable security headers/CSP.
+- No hardcoded credentials, tokens, customer personal data, or unmasked customer email addresses.
+- Secrets only in server-side environment variables; Netlify secrets only in Netlify environment variables when applicable.
+- Compliance with existing architecture and actual deployment configuration.
+
+Run `npm test` and `npm run build` when these scripts exist and are relevant. Report unavailable scripts rather than implying they ran. Manual browser checks must be reported separately and never marked passed without evidence.
+
+Do not introduce unrelated refactors simply because an opportunity exists.
 
 ---
 
-## 7. Completion Report Requirements
+## 6. Repository, Configurator & Data Boundaries
 
-When completing a task or submitting a Pull Request, report:
-1. Summary of changes and affected files.
-2. Exact automated test/build commands run and their results.
-3. Responsive, accessibility, localization, and browser checks actually performed; mark unperformed checks as unverified.
-4. Known host limitations and the actual published revision where applicable.
-5. Remaining risks, blockers, required user verification, and 2–4 relevant next steps with one recommendation.
+- Keep master templates client-neutral. Customer-specific content belongs only in the respective customer project/configuration.
+- Do not commit customer credentials, private tokens, or real customer data to shared repositories or master templates.
+- The private configurator is owner-operated and separate from the public agency website and the later CRM/dashboard.
+- Configurator implementation must follow `docs/configurator-specification.md` and the agreed Pi 5/LAN/WireGuard security boundary.
+- Do not use real customer data before authentication, backup, and restore requirements have been implemented and verified.
+- Do not assume backend, database, media storage, retention, or backup choices are finalized when the specification marks them open.
+- The later dashboard/backend architecture must be evaluated in its own phase; do not silently reuse or merge it with the configurator.
 
-Do not mark a milestone complete solely because a PR was merged or CI passed. Evaluate its acceptance criteria and required manual verification.
+---
+
+## 7. Roadmap & Milestone Management
+
+At significant milestones, compare actual repository state with `docs/roadmap.md`, the visual roadmap/timeline, Issues, PRs, and implementation evidence.
+
+Summarize when useful:
+- Completed work supported by evidence.
+- Work in progress.
+- Outstanding issues and severity.
+- Blockers and dependencies.
+- Recommended next task and rationale.
+
+Prioritize by dependencies, user impact, risk, and agreed roadmap. Do not silently replace agreed priorities. Do not mark a milestone complete solely because its PR was merged or CI passed; evaluate acceptance criteria and applicable verification.
+
+---
+
+## 8. Approval & Change Boundaries
+
+Distinguish analysis, recommendation, preparation, execution, and acceptance.
+
+- The user is the sole person authorized to merge PRs into `main`.
+- ChatGPT, Antigravity, and Copilot must never merge or push directly to `main`.
+- Code changes must remain within the selected scope and available permissions.
+- Explicit user approval is required for consequential deployments, production configuration changes, repository visibility changes, DNS/domain changes, purchases, external communications, deletions, and other consequential external actions unless already specifically authorized.
+- Never bypass branch protection or security controls.
+- If tools cannot perform an action, explain the limitation and provide the next practical step.
+- Verify authorized changes and report the actual outcome.
+
+---
+
+## 9. Completion & Handover
+
+After significant work, provide a concise report:
+- **Completed:** what was actually changed and affected files/links.
+- **Verification:** exact checks/commands and their results.
+- **Findings:** remaining defects, risks, blockers, or unverified items.
+- **User action:** required review, verification, or approval.
+- **Next step:** 2–4 relevant actions and one recommendation.
+
+Do not repeat a full report when nothing material has changed.
