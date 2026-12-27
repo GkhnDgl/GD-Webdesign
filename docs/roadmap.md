@@ -207,7 +207,7 @@ Provider choices, data model details, effort, and sequencing for these items wil
 - Recalculate effort after R0 and after each phase. If capacity is insufficient, adjust optional scope or dates; do not remove quality gates or user acceptance to preserve a target date.
 - All implementation and documentation changes follow the pull-request workflow in `docs/WORKFLOW.md`, targeting `main`. Do not commit directly to `main` or merge without explicit user review and approval.
 - The selected Raspberry Pi 5 hardware setup is not ordered. The user explicitly withheld purchase approval; do not initiate an order or treat the shopping review as procurement authorization.
-- The configurator's long-term Pi 5 hosting decision is recorded; its detailed security, persistence, backup, and runtime choices must be completed before implementation.
+- The configurator's long-term Pi 5 hosting decision is recorded. The initial backup destination is a second external SSD only; cloud/off-site backup is deferred. Backup schedule, retention, encryption/key custody, monitoring, and restore acceptance must be specified before production use with real customer data.
 
 ## 9. Planning review and next checkpoint
 
