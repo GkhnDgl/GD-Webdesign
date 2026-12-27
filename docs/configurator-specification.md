@@ -68,10 +68,20 @@ This is an owner-operated home-hosted internal tool, not a high-availability ser
 - No customer login, public registration, staff roles, or external sharing.
 - All draft records are private to the owner.
 
+### Project workspace and multi-project support
+
+- The owner may create and maintain an unrestricted number of website projects; there is no one-project-only limit in the MVP.
+- Multiple projects may coexist and remain independently editable. The owner can switch between projects and resume work on any of them.
+- The project overview is the central entry point after authentication. It lists existing projects and provides an action to create another project.
+- Each project keeps its own selected template, package, draft/configuration state, and associated media. Changes in one project must not overwrite or leak into another project.
+- The owner-only model remains unchanged: multi-project support does not introduce multiple user accounts, staff roles, or external sharing.
+- Project lifecycle details such as identifiers, naming constraints, statuses, duplication, archiving, deletion, and undo remain open under O-02.
+
 ### Main journey
 
 1. Authenticate.
-2. Create a new website draft.
+2. Open the project overview or create a new website project.
+3. Create a new website draft within the selected project.
 3. Select an industry template (A initially; B and C added later).
 4. Select a commercial package independently (Starter, Business, Profi / Growth).
 5. Enter the business identity, contact, branding, SEO, localized copy, template-specific sections, media references, CTAs, and legal text.
@@ -335,6 +345,7 @@ The specification is considered complete only when the completion gate in **Sect
 | D-27 | Restore verification | Agreed | Monthly isolated restore test; full manual restore test before real customer data; verify database/media consistency and document results. |
 | D-28 | Product/template strategy | Agreed | Template and package selections independent; Template A first, B/C later; all three packages across all three industry templates. |
 | D-29 | Existing Template A contract | Agreed | Reuse existing `config.json`, JSON Schema, and runtime validation; do not create a parallel model. Inspect actual contract before final mapping. |
+| D-30 | Multi-project workspace | Agreed | Support an unrestricted number of independently editable website projects. Provide a central project overview and allow the owner to switch between and resume projects. Project lifecycle details remain open under O-02. |
 
 ### 15.2 Remaining specification work — ordered by dependency and risk
 
@@ -342,7 +353,7 @@ Priorities: **P0 = must resolve before implementation begins**; **P1 = must reso
 
 | Order | ID | Topic | Priority | Status | Required outcome |
 |---:|---|---|---|---|---|
-| 1 | O-01 | Product scope and MVP user journey | P0 | Partly specified | Final screen-by-screen workflow, navigation, project start, continue, duplicate, archive/delete, and exit behavior. |
+| 1 | O-01 | Product scope and MVP user journey | P0 | Partly specified | Final screen-by-screen workflow and navigation. Agreed: unrestricted multi-project workspace, central project overview, create/open/switch/resume projects. Project identity and lifecycle, duplicate, archive/delete, and undo details are resolved under O-02. |
 | 2 | O-02 | Project identity and lifecycle | P0 | Open | Required project fields, unique identifiers, naming rules, statuses, lifecycle transitions, duplicate behavior, archive/delete and undo policy. |
 | 3 | O-03 | Template/package capability model | P0 | Partly specified | Define package capability matrix and how unavailable/incompatible fields behave across templates; all combinations must be representable. |
 | 4 | O-04 | Template A schema and field mapping | P0 | Verification | Inspect real schema/runtime contract; map every field, required/optional state, default, conditional dependency, and unsupported field. |
