@@ -27,7 +27,11 @@ The GDesign Zentrale is a separate private product from the public agency websit
 - All three packages (Starter, Business, Profi / Growth) must ultimately be available with all three industry templates (A, B, C).
 - The selected template defines the content structure. The selected package defines commercial capabilities.
 - The MVP includes data entry, validation, draft saving/resuming, and live preview.
-- The owner can create and maintain an unrestricted number of independent website projects, work on multiple projects in parallel, and switch between them from a central project overview. Detailed project lifecycle rules remain open under O-02.
+- The owner can create and maintain an unrestricted number of independent website projects, work on multiple projects in parallel, and switch between them from a central project overview.
+- Agreed project metadata: required editable display name; optional customer/company, industry, contact person, email, phone, website/domain, and general internal notes; automatic creation/last-modified timestamps. Customer metadata is separate from website drafts.
+- Each project has a chronological Project History for calls, emails, meetings, agreements, appointments, tasks, and notes. Entries are separate from website draft history. Upcoming appointments and due tasks appear on the Zentrale dashboard.
+- The owner's current calendar provider is Apple Calendar/iCloud. Plan for two-way synchronization of appointments and supported task-related entries; evaluate CalDAV as the preferred protocol candidate. The Zentrale remains locally usable offline and queues synchronization until connectivity returns. Exact task mapping, authentication, conflicts, and sync behavior remain open under O-38.
+- Remaining project lifecycle rules (statuses, duplication, archiving, deletion, and undo) remain open under O-02.
 - Preview must support desktop/mobile and German/English.
 - Saving a draft must never publish a website or imply permission to publish.
 - The timed setup benchmark is performed once through the completed configurator workflow. Do not conduct a redundant manual benchmark beforehand.
@@ -263,3 +267,5 @@ The Pi 5 hosting role and VPN-only access boundary are no longer open decisions;
 The authoritative, ordered specification backlog and decision status are maintained in [Section 15 of the functional and technical specification](./configurator-specification.md#15-specification-completeness-register-and-decision-backlog). Continue the discussion in that order. Do not treat the prototype test plan as a substitute for unresolved product/security/operations decisions.
 
 The TOTP clock policy is now an agreed decision: accept the current 30-second window plus one adjacent window on either side (±30 seconds), synchronize the Pi clock through NTP whenever network connectivity is available, and show a clear warning when synchronization is unavailable. Remaining enrollment/clock-health edge cases are tracked as O-15 in the master register.
+
+The project metadata and Project History baseline is agreed under O-02. The owner uses Apple Calendar/iCloud; two-way synchronization is a required direction for appointments and supported task-related entries. CalDAV is a candidate to evaluate, not yet a verified implementation choice. Detailed integration behavior is tracked under O-38.
