@@ -48,6 +48,7 @@ Do not treat the Netlify deploy preview, green CI, merged PRs, or a successful G
 - Supabase remains a candidate for database, authentication, and private storage, not a final provider decision. Evaluate provider plans, access controls, row-level security, backups, retention, and data-processing terms before implementation or production data use.
 - Privileged operations must run server-side, for example through Netlify Functions. Secrets must never be exposed in browser code or committed to Git.
 - Delivery stages: (1) configurator form, validation, save/resume, and preview; (2) customer management/CRM; (3) controlled GitHub/Netlify project generation and further automation. Stages 2 and 3 follow the agency launch unless a later decision changes this sequence.
+- The discovery record and the Raspberry Pi Zero W test plan are maintained in [`docs/configurator-discovery.md`](./configurator-discovery.md). The home-hosted Pi option is not yet reconciled with the separate Netlify project specified in `docs/architecture.md`; resolve this explicitly before implementation.
 
 ### 3.2 Three master templates and industry coverage
 
@@ -100,7 +101,7 @@ The schedule deliberately moves the agency production launch to the end of the s
 
 | ID | Phase / outcome | Target window | Indicative effort | Status |
 |---|---|---|---:|---|
-| R0 | Confirm roadmap, scope, dependencies, and configurator specification | 2026-12-26 – 2027-01-10 | 8–12 h | In planning |
+| R0 | Confirm roadmap, scope, dependencies, and configurator specification | 2026-12-26 – 2027-01-10 | 8–12 h | Discovery documented; review and decisions open |
 | R1 | Build private configurator foundation and complete Template A workflow | 2027-01-11 – 2027-02-28 | 60–80 h | Planned |
 | R2 | Test Template A through configurator and run the single timed benchmark | 2027-03-01 – 2027-03-14 | 15–20 h | Planned |
 | R3 | Build and integrate Master Template B | 2027-03-15 – 2027-04-11 | 25–35 h | Planned |
@@ -119,6 +120,7 @@ Effort ranges are preliminary estimates, not measured historical delivery rates.
 - Template A's existing schema/runtime behavior inspected and reused where appropriate.
 - Separate repository and hosting boundaries retained.
 - Open decisions and non-goals recorded before implementation begins.
+- Raspberry Pi Zero W test plan reviewed; the selected Raspberry Pi 5 shopping list remains unpurchased until the Zero W test and hosting decision justify it.
 
 **R1 — Configurator and Template A**
 - Private authenticated configurator foundation exists in its separate repository/project.
@@ -201,13 +203,16 @@ Provider choices, data model details, effort, and sequencing for these items wil
 - Do not choose Supabase or another provider without reviewing plan limits, security, access controls, retention, backups, and data-processing terms.
 - Recalculate effort after R0 and after each phase. If capacity is insufficient, adjust optional scope or dates; do not remove quality gates or user acceptance to preserve a target date.
 - All implementation and documentation changes follow the pull-request workflow in `docs/WORKFLOW.md`, targeting `main`. Do not commit directly to `main` or merge without explicit user review and approval.
+- The selected Raspberry Pi 5 hardware setup is not ordered. The user explicitly withheld purchase approval; do not initiate an order or treat the shopping review as procurement authorization.
+- The home-hosted configurator option must be reconciled with the existing separate private Netlify project architecture before production implementation.
 
 ## 9. Planning review and next checkpoint
 
-This roadmap records the decisions agreed through 2026-12-26. It is a planning baseline and still needs user review before the configurator specification and implementation begin.
+This roadmap records the decisions agreed through 2026-12-26 and the initial configurator/hardware discovery from 2026-12-27. It is a planning baseline and still needs user review before the configurator specification and implementation begin.
 
 At the next checkpoint:
-- Confirm this phase order, release gate, effort ranges, and target windows.
-- Resolve any open scope decisions in the configurator specification.
+- Review [`docs/configurator-discovery.md`](./configurator-discovery.md), including the hosting discrepancy and open decisions.
+- Confirm the Raspberry Pi Zero W test scope and required evidence.
+- Resolve hosting, backend, authentication, persistence, backup, and preview decisions.
 - Re-estimate R1–R6 based on the actual existing Template A implementation and chosen backend/hosting options.
 - Only then create focused implementation tasks for the configurator.
