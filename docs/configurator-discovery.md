@@ -90,6 +90,14 @@ The exact field inventory, conditional fields, required/optional rules, and pack
 - Render user-provided text safely; do not inject it as executable HTML.
 - Validate asset paths and CTA destinations according to the existing template security rules.
 
+### Media upload and processing
+- Accept JPEG, PNG, and WebP only; SVG is excluded from the MVP.
+- Enforce server-side limits of 20 MB per file, 8,000 px maximum width and height, 100 media files per project, and 250 MB total media per project.
+- Validate file contents and safely decode images; generate safe uniform filenames and prevent path traversal.
+- Keep original uploads in private local project storage. Generate optimized website-ready variants and strip EXIF metadata, especially GPS/location data, from those variants.
+- Before export, validate all referenced assets and include only referenced assets explicitly approved for export; omit unused media.
+- Verify limits, processing, storage, and performance on the Zero W prototype and repeat relevant checks on the Pi 5. Use synthetic/test assets only on the Zero W.
+
 ### Draft persistence
 - Store draft metadata/configuration in SQLite and media files in local project-scoped storage.
 - Auto-save changed data after a short debounce (initial target: 1–2 seconds) and provide a separate manual Save action.
