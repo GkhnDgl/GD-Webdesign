@@ -170,7 +170,9 @@ A second external SSD is a possible later backup destination, not part of the cu
 - Store the decryption key separately in a secure password manager or on a separate securely stored medium; never include it on the backup SSD or in the backup set.
 - Limit key access to the owner and document recovery so backups remain decryptable after primary-device failure.
 - Backups must be automated and encrypted before production use with real customer data.
-- Define schedule, retention, and monitoring before implementation.
+- Run automated backups every 24 hours and create an additional on-demand backup before important system, application, or data changes.
+- Retain 7 daily, 4 weekly, and 6 monthly backups; specify deterministic rotation and calendar-boundary behavior during implementation.
+- Monitor completion and visibly alert the owner to failures; incomplete backups must never be reported as successful.
 - Test restoration, not merely backup creation; document and verify the restore procedure.
 - A second SSD at the same location does not protect against theft, fire, or other events affecting both devices. Reassess off-site backup separately before storing substantial or business-critical customer data.
 - Do not treat the same SSD or the microSD card as an independent backup.
