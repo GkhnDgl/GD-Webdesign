@@ -1,0 +1,205 @@
+# Configurator Discovery & Raspberry Pi Test Plan
+
+**Status:** Discovery record for user review; not an implementation specification yet.  
+**Updated:** 2026-12-27  
+**Related roadmap:** [docs/roadmap.md](./roadmap.md)  
+**Repository workflow:** [docs/WORKFLOW.md](./WORKFLOW.md)
+
+## 1. Purpose and delivery boundary
+
+The first priority is a private internal website configurator for GDesign. It supports the repeatable preparation of customer website configurations. It is not part of the public agency website and must not expose an unauthenticated administration route.
+
+The initial delivery focuses on the configurator foundation and the complete workflow for Master Template A. The architecture must allow Templates B and C to be added without creating a separate configurator or package-specific template forks.
+
+The configurator is a separate product from the public agency website. Its implementation, hosting, data, credentials, and access controls must remain isolated from the public website and shared client-neutral templates.
+
+## 2. Decisions already recorded
+
+### Product and scope
+
+- The configurator is private and initially owner-only.
+- Authentication and server-side authorization are required; a hidden URL is not access control.
+- The first complete template workflow is Master Template A.
+- Template selection and commercial package selection are independent.
+- All three packages (Starter, Business, Profi / Growth) must ultimately be available with all three industry templates (A, B, C).
+- The selected template defines the content structure. The selected package defines commercial capabilities.
+- The MVP includes data entry, validation, draft saving/resuming, and live preview.
+- Preview must support desktop/mobile and German/English.
+- Saving a draft must never publish a website or imply permission to publish.
+- The timed setup benchmark is performed once through the completed configurator workflow. Do not conduct a redundant manual benchmark beforehand.
+- CRM, customer management, bulk acquisition automation, and automated project generation are deferred; they are not MVP requirements or prerequisites for the agency website launch.
+
+### Existing template contract
+
+- Reuse the existing Template A `config.json`, JSON Schema, and runtime validation as the initial data contract.
+- Do not create a parallel content model for Template A.
+- Inspect the actual schema and runtime behavior before finalizing field mapping.
+- Keep general interface translations separate from customer-specific localized content, following the template's existing conventions.
+- Keep the master template client-neutral. Never store real customer data or secrets in this repository.
+
+### Hosting and architecture — decision boundary to resolve
+
+The existing [architecture decision](./architecture.md) specifies a separate private configurator repository and a separate Netlify project, with Supabase as a candidate backend and Netlify Functions for privileged server-side operations.
+
+A home-hosted internal environment using the existing FRITZ!Box WireGuard VPN has also been discussed as a cost-conscious operating option. The current working hardware path is to test first on the existing Raspberry Pi Zero W and, if the test supports it, use a Raspberry Pi 5 as the more capable internal machine.
+
+These options are not yet reconciled into one final hosting decision. The Pi test must therefore be treated as a private development/technical-feasibility test, not as authorization to replace the separately documented Netlify target architecture. Before production implementation, explicitly decide whether the Pi is:
+1. only a local development/test host;
+2. the long-term private application host reachable through WireGuard; or
+3. a temporary host alongside a separate production deployment.
+
+Regardless of the choice, require authentication, server-side authorization, secure backups, encrypted transport, and no public port exposure for the internal application. Do not put secrets in Git or browser code.
+
+Supabase remains a candidate, not an approved provider. Compare total cost, access controls, row-level security, backups, retention, data-processing terms, and operational complexity before selecting a backend or storing real customer data.
+
+## 3. MVP user journey
+
+1. Owner signs in to the private configurator.
+2. Owner creates a new draft and selects an industry/template.
+3. Owner selects a commercial package independently from the template.
+4. Owner enters business identity, contact details, branding, SEO, localized content, services/sections, media references, and supported calls to action as required by the selected template.
+5. The configurator validates the data against the selected template's contract and displays actionable, localized errors.
+6. Owner previews the draft in German and English and at desktop and mobile sizes.
+7. Owner saves the draft and can resume editing later.
+8. Owner reviews the generated configuration and preview. No publishing or external customer deployment occurs in this MVP.
+
+The exact field inventory, conditional fields, required/optional rules, and package capability mapping remain subject to a schema inspection and a dedicated specification review.
+
+## 4. Functional requirements for the first delivery
+
+### Authentication and access
+- Owner-only sign-in for the first version.
+- Authorization enforced on every private data operation, not only in the UI.
+- Secure session handling and MFA where supported.
+- No public registration or customer portal in the MVP.
+
+### Template and package selection
+- Template choices are modeled independently from package choices.
+- Template A is the first fully supported template.
+- The data model leaves clear extension points for Templates B and C.
+- Package capabilities are modeled centrally and independently of template-specific sections.
+- Business includes the meaningful Starter capabilities; Profi / Growth includes the meaningful Business capabilities, subject to the agreed package definitions in `docs/architecture.md`.
+
+### Data entry and validation
+- Map fields to the existing Template A configuration contract.
+- Reuse its JSON Schema and runtime validation where appropriate.
+- Keep customer-specific content localized in German and English.
+- Keep general UI labels, validation messages, navigation, and accessibility text in the appropriate locale files.
+- Validate user input on both client and server boundaries.
+- Render user-provided text safely; do not inject it as executable HTML.
+- Validate asset paths and CTA destinations according to the existing template security rules.
+
+### Draft persistence
+- Create, save, reopen, and update drafts.
+- Preserve draft state between sessions.
+- Make the saved/unsaved state clear to the owner.
+- No publish action in the MVP.
+- Define retention, deletion, and backup behavior before production data use.
+
+### Preview
+- Preview the selected template using the same configuration contract as the real template.
+- Support German and English.
+- Support desktop and mobile viewport modes.
+- Preview must not publish, deploy, or expose draft data publicly.
+- Clearly distinguish preview from a live customer website.
+
+### Audit and sensitive actions
+- Keep privileged operations server-side.
+- Do not include service-role keys, API tokens, passwords, or other secrets in frontend assets or Git.
+- Any future publishing, repository creation, deployment, domain, DNS, customer communication, or deletion action requires a separate explicit confirmation and audit record.
+
+## 5. Raspberry Pi test strategy
+
+### Existing test device
+
+The existing Raspberry Pi Zero W and microSD card will be used first to test whether a lightweight private prototype can run and be accessed. The Zero W is a constrained test device; results must not be used as a performance proxy for a Raspberry Pi 5.
+
+Test objectives:
+- OS installation/boot and stable local network connectivity.
+- Application startup and restart behavior.
+- Browser access to the interface.
+- Core form interactions, validation, and configuration generation.
+- Draft persistence using non-customer test data.
+- Preview behavior and German/English switching.
+- Access through the existing FRITZ!Box WireGuard VPN, if the chosen network setup permits it.
+- CPU, memory, storage, and response-time observations.
+- Clear documentation of limitations and failures.
+
+Use lightweight services and avoid adding containers, database servers, or other components unless a measured requirement justifies them. Do not expose the device directly to the public internet. Do not use real customer data during this test.
+
+### Proposed hardware after the Zero W test
+
+The user's current selected shopping list is:
+
+| Component | Selected item | User's purchase review |
+|---|---|---|
+| Single-board computer | Raspberry Pi 5, 4 GB RAM | Passed |
+| Power supply | Official Raspberry Pi 27 W USB-C PSU | Passed |
+| Case/cooling | Raspberry Pi 5 case with fan | Passed |
+| Primary work storage | Crucial BX500, 240 GB SATA SSD | Passed |
+| USB/SATA enclosure | ICY BOX IB-AC703-U3 | Passed |
+| Enclosure price | €9.89 | Confirmed selection |
+
+The user has also confirmed the shipping/total-cost review as Passed. The earlier subtotal of €214.97 excluded final shipping confirmation; do not reuse it as a definitive total.
+
+**Purchase status: BLOCKED / NOT AUTHORIZED. No order has been placed or may be initiated from this record.** The user explicitly wants to postpone the purchase until the configurator has been specified, implemented, and tested on the existing Zero W.
+
+A second external SSD is a possible later backup destination, not part of the current purchase. Ethernet connection to the FRITZ!Box is available as an option. Confirm actual device compatibility, power behavior, and sustained storage operation during setup; the shopping review is not a physical integration test.
+
+### Backup principles
+
+- Draft/configuration data must be backed up automatically before production use.
+- Backups must be encrypted and stored separately from the primary device.
+- A second external SSD may be added later as a separate backup target.
+- Test restoration, not merely backup creation.
+- Define retention and deletion behavior before real customer data is stored.
+- Do not treat the same SSD or the microSD card as an independent backup.
+
+## 6. Proposed delivery sequence
+
+1. Complete and approve this discovery record and the detailed configurator specification.
+2. Inspect Template A's actual schema, runtime validation, and repository tests; map every required configurator field.
+3. Build a minimal prototype and run it on the existing Raspberry Pi Zero W using synthetic data.
+4. Record functional results, resource usage, network/VPN behavior, and limitations.
+5. Refine the architecture and decide the long-term private hosting/backend arrangement.
+6. Only then reconsider purchasing the selected Raspberry Pi 5 setup.
+7. Implement the owner-only MVP and complete Template A integration.
+8. Run the one timed end-to-end benchmark through the finished configurator.
+9. Add and verify Templates B and C through the same architecture.
+10. Complete system QA and user acceptance before the public agency website production launch.
+
+The public agency website release gate remains unchanged: the configurator and all three templates must be completed, tested, and accepted first. Limited internal lead research and acquisition preparation may continue in parallel.
+
+## 7. Explicit non-goals for the MVP
+
+- Public customer access, multi-user roles, or a customer portal.
+- Full CRM, lead pipeline, or customer operations dashboard.
+- Automated scraping or bulk outreach.
+- Automatic customer repository creation or production deployment.
+- Automatic domain/DNS changes.
+- Invoicing, accounting, or payment processing.
+- Real customer data during the Raspberry Pi Zero W prototype test.
+- Public exposure of the internal configurator.
+
+## 8. Open decisions required before implementation
+
+- [ ] Final hosting model: Pi-hosted private application, separate Netlify project, or staged combination.
+- [ ] Whether the Raspberry Pi 5 is intended as the long-term internal host or only as a development/test server.
+- [ ] Backend and persistence provider; Supabase is only a candidate.
+- [ ] Exact authentication/session implementation and MFA approach.
+- [ ] Draft data model and retention/deletion policy.
+- [ ] Backup schedule, encryption, off-device destination, and restore procedure.
+- [ ] Preview isolation and the technical mechanism for loading the existing template safely.
+- [ ] Exact package capability mapping, including any optional third-party features.
+- [ ] Whether the SSD is used for application data, backups, or both (primary and backup must remain separate).
+- [ ] Whether the current separate private repository and Netlify project decision is retained or superseded by the home-hosted approach.
+
+## 9. Acceptance criteria for the specification phase
+
+- [ ] The user has reviewed and approved the product scope and MVP user journey.
+- [ ] Template A's existing schema/runtime contract has been inspected and mapped.
+- [ ] Hosting and backend decisions are resolved and documented without contradicting repository architecture.
+- [ ] Authentication, authorization, privacy, backup, and preview boundaries are specified.
+- [ ] The Zero W test plan and evidence requirements are agreed.
+- [ ] Hardware purchase remains separate and requires a later explicit user decision.
+- [ ] A focused implementation task is created only after the specification is accepted.
