@@ -213,7 +213,7 @@ Before production use with real customer data:
 - Restrict administrative access and remove unused services.
 - Use a reliable power supply and cooling; assess safe shutdown behavior and power-loss risk.
 
-**Known limitation:** With only a second external SSD and no geographically separate copy, the backup does not protect against events that affect both devices at the same location, such as theft, fire, or major water damage. This reduced protection is an explicit initial-stage decision, not an equivalent substitute for an off-site backup. Reassess off-site backup separately before storing substantial or business-critical customer data.
+**Known limitation and scope decision:** The second external SSD at the same location is the only backup destination currently planned. It does not protect against events that affect both devices at that location, such as theft, fire, or major water damage. No additional off-site backup is currently planned or required for the initial business setup; do not keep this as a recurring pre-production action item. If the business performs very well and grows substantially, the owner may reopen the question of an additional backup at another location. This is deferred, not permanently rejected.
 
 The same SSD, its partitions, or the Pi's microSD card do not count as an independent backup. No real customer data may be used until backup and restore acceptance criteria pass.
 
