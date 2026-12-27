@@ -96,6 +96,8 @@ The exact field inventory, conditional fields, required/optional rules, and pack
 - Template A is the first fully supported template.
 - The data model leaves clear extension points for Templates B and C.
 - Package capabilities are modeled centrally and independently of template-specific sections.
+- `docs/architecture.md` is the canonical package definition. Keep package capability data, configurator wording, public DE/EN copy, and roadmap summaries aligned with its prices, inclusions, care allowances, and exclusions. Current monthly care allowances: Starter 15 minutes, Business 30 minutes, Profi / Growth 30 minutes.
+- Profi / Growth includes one-time Google Business Profile review and optimization during setup (with customer access and authorization), Google Maps integration, and a direct Google review link or selected review tool. Ongoing profile administration, review monitoring/replies, recurring posts, active review campaigns, ongoing SEO campaigns, and ranking guarantees are excluded.
 - Compose the selected template and package dynamically in one configurator; do not create nine separate implementations. Evaluate centrally defined package capabilities against the selected template and clearly indicate unavailable capabilities without inventing template fields. The template's own schema and validation contract remain authoritative.
 - Business includes the meaningful Starter capabilities; Profi / Growth includes the meaningful Business capabilities, subject to the agreed package definitions in `docs/architecture.md`.
 
