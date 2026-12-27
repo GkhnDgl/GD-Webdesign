@@ -45,7 +45,7 @@ The existing Raspberry Pi Zero W is the first prototype/feasibility test target 
 
 This decision supersedes the earlier target of hosting the configurator itself in a separate Netlify project. Netlify remains the target for the public agency website and customer websites. The later internal CRM/customer-operations dashboard remains a separate future scope and must not be conflated with this configurator.
 
-The configurator source is intended for a separate private GitHub repository. The Pi hosts the server-side application and private data; authentication and authorization remain mandatory even over VPN. The agreed architecture baseline is local-first operation, Python 3 + Flask + SQLite, password + TOTP authentication, and HTTPS using a local certificate authority. These choices must still pass implementation and Zero W compatibility tests. Media is stored locally in project-scoped directories; initial formats are JPEG, PNG, and WebP, with SVG excluded from the MVP. Auto-save, manual save, and deliberate restorable versions are separate behaviors.
+The configurator source is intended for a separate private GitHub repository. The Pi hosts the server-side application and private data; authentication and authorization remain mandatory even over VPN. The agreed architecture baseline is local-first operation, Python 3 + Flask + SQLite, phased authentication (password-only during development/testing; mandatory password + TOTP before productive operation or real customer data), and HTTPS using a local certificate authority. These choices must still pass implementation and Zero W compatibility tests. Media is stored locally in project-scoped directories; initial formats are JPEG, PNG, and WebP, with SVG excluded from the MVP. Auto-save, manual save, and deliberate restorable versions are separate behaviors.
 
 Require firewall restrictions, encrypted transport, secure sessions, server-side authorization, encrypted off-device backups, and a tested restore procedure before real customer data is stored. The home-hosted service is owner-operated and has no high-availability guarantee; outages of power, router, internet, or the Pi can make it unavailable.
 
@@ -70,9 +70,11 @@ The exact field inventory, conditional fields, required/optional rules, and pack
 ### Authentication and access
 - Owner-only sign-in for the first version.
 - Authorization enforced on every private data operation, not only in the UI.
-- Secure server-side sessions, secure HttpOnly/SameSite cookies, CSRF protection, sign-in rate limiting, and password + TOTP MFA.
+- Secure server-side sessions, secure HttpOnly/SameSite cookies, CSRF protection, and sign-in rate limiting in every phase.
+- During development and testing, TOTP is disabled and the owner signs in with username/password only; keep access restricted to the trusted LAN/WireGuard VPN and do not use real customer data.
+- Before productive operation or entry of real customer data (whichever comes first), require TOTP for every login and disable password-only access. Enroll via QR code and activate only after a valid first code; support Google Authenticator, Microsoft Authenticator, and Aegis. Generate one-time recovery codes and document secure owner-controlled storage and recovery.
 - Initial password minimum: 4 characters, as explicitly accepted by the owner. No mandatory character-class composition or periodic password changes without a security reason; reject commonly used or known-compromised passwords. Store only Argon2id hashes with unique salts; never store or log plaintext passwords.
-- The 4-character minimum is a consciously accepted but materially weaker initial policy. Keep sign-in rate limiting and TOTP MFA. Before using real customer data, explicitly review the minimum length with the owner; any increase (e.g. to 12 characters) requires a separate owner decision.
+- The 4-character minimum is a consciously accepted but materially weaker initial policy. Keep sign-in rate limiting in all phases. Before using real customer data, explicitly review the minimum length with the owner; any increase (e.g. to 12 characters) requires a separate owner decision.
 - One-time recovery codes and a documented owner-controlled recovery process.
 - No public registration or customer portal in the MVP.
 
