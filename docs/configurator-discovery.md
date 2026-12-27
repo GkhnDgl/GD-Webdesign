@@ -7,17 +7,20 @@
 
 ## 1. Purpose and delivery boundary
 
-The first priority is a private internal website configurator for GDesign. It supports the repeatable preparation of customer website configurations. It is not part of the public agency website and must not expose an unauthenticated administration route.
+The first priority is a private internal **GDesign Zentrale**: an overarching application with its own start/dashboard and navigation. The website configurator is its first module and supports the repeatable preparation of customer website configurations. The Zentrale is separate from the public agency website and must not expose an unauthenticated administration route.
 
 The initial delivery focuses on the configurator foundation and the complete workflow for Master Template A. The architecture must allow Templates B and C to be added without creating a separate configurator or package-specific template forks.
 
-The configurator is a separate product from the public agency website. Its implementation, hosting, data, credentials, and access controls must remain isolated from the public website and shared client-neutral templates.
+The GDesign Zentrale is a separate private product from the public agency website. Its implementation, hosting, data, credentials, and access controls must remain isolated from the public website and shared client-neutral templates. Internally, the Zentrale provides the common application shell; functional areas such as the configurator, lead research, and later CRM/customer management remain separate modules with explicit responsibilities and data boundaries.
 
 ## 2. Decisions already recorded
 
 ### Product and scope
 
-- The configurator is private and initially owner-only.
+- The GDesign Zentrale is conceived from the outset as the overarching private application with its own start/dashboard and navigation; the website configurator is the first module.
+- The Zentrale is initially owner-only.
+- Keep functional areas modular: website configurator, future lead research, and later CRM/customer management are distinct modules, not one blended feature set.
+- Lead research is a separate future module for discovering and qualifying prospective businesses. It must not be embedded in the configurator. Any external outreach remains a separate action requiring explicit owner approval.
 - Authentication and server-side authorization are required; a hidden URL is not access control.
 - The first complete template workflow is Master Template A.
 - Template selection and commercial package selection are independent.
@@ -28,7 +31,7 @@ The configurator is a separate product from the public agency website. Its imple
 - Preview must support desktop/mobile and German/English.
 - Saving a draft must never publish a website or imply permission to publish.
 - The timed setup benchmark is performed once through the completed configurator workflow. Do not conduct a redundant manual benchmark beforehand.
-- CRM, customer management, bulk acquisition automation, and automated project generation are deferred; they are not MVP requirements or prerequisites for the agency website launch.
+- The configurator remains the first delivery priority inside the Zentrale. Lead research is a separate later module; the current parallel allowance remains limited to manual/internal lead research and acquisition preparation. A full automated lead-research module, CRM/customer management, bulk outreach, and automated project generation are not part of the configurator MVP or prerequisites for the agency website launch.
 
 ### Existing template contract
 
@@ -53,18 +56,19 @@ Require firewall restrictions, encrypted transport, secure sessions, server-side
 Supabase remains an unapproved candidate only. Do not add a managed backend or extra infrastructure without a cost/security/operational comparison.
 ## 3. MVP user journey
 
-1. Owner signs in to the private configurator.
-2. Owner opens the central project overview, which lists existing website projects and offers creation of another project.
-3. Owner opens an existing project or creates a new one; multiple projects can coexist and be edited independently.
-4. Owner creates a new draft within the selected project and selects an industry/template.
-5. Owner selects a commercial package independently from the template.
-6. Owner enters business identity, contact details, branding, SEO, localized content, services/sections, media references, and supported calls to action as required by the selected template.
-7. The configurator validates the data against the selected template's contract and displays actionable, localized errors.
-8. Owner previews the draft in German and English and at desktop and mobile sizes.
-9. Owner saves the draft and can resume editing later.
-10. Owner reviews the generated configuration and preview.
-11. Owner can explicitly export a draft as a local package containing its configuration and referenced media. Export does not publish or deploy.
-12. Website publishing is a separate future workflow requiring a distinct explicit owner approval. For that future workflow, approved assets are copied into the customer repository and served by the customer website hosting (for example, Netlify), not by the configurator Pi.
+1. Owner signs in to the private GDesign Zentrale.
+2. Owner lands on the Zentrale start/dashboard and opens the Website Configurator module.
+3. The configurator shows its central project overview, which lists existing website projects and offers creation of another project.
+4. Owner opens an existing project or creates a new one; multiple projects can coexist and be edited independently.
+5. Owner creates a new draft within the selected project and selects an industry/template.
+6. Owner selects a commercial package independently from the template.
+7. Owner enters business identity, contact details, branding, SEO, localized content, services/sections, media references, and supported calls to action as required by the selected template.
+8. The configurator validates the data against the selected template's contract and displays actionable, localized errors.
+9. Owner previews the draft in German and English and at desktop and mobile sizes.
+10. Owner saves the draft and can resume editing later.
+11. Owner reviews the generated configuration and preview.
+12. Owner can explicitly export a draft as a local package containing its configuration and referenced media. Export does not publish or deploy.
+13. Website publishing is a separate future workflow requiring a distinct explicit owner approval. For that future workflow, approved assets are copied into the customer repository and served by the customer website hosting (for example, Netlify), not by the configurator Pi.
 
 The exact field inventory, conditional fields, required/optional rules, and package capability mapping remain subject to a schema inspection and a dedicated specification review.
 
@@ -213,9 +217,10 @@ A second external SSD is a possible later backup destination, not part of the cu
 
 The public agency website release gate remains unchanged: the configurator and all three templates must be completed, tested, and accepted first. Limited internal lead research and acquisition preparation may continue in parallel.
 
-## 7. Explicit non-goals for the MVP
+## 7. Explicit non-goals for the configurator MVP
 
 - Public customer access, multi-user roles, or a customer portal.
+- An integrated automated lead-research/acquisition module; this is a separate future Zentrale module.
 - Full CRM, lead pipeline, or customer operations dashboard.
 - Automated scraping or bulk outreach.
 - Automatic customer repository creation or production deployment.
