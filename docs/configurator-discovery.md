@@ -277,3 +277,25 @@ The project status model is also agreed under D-38. Each project has one manuall
 
 
 **EML intake and archive decisions (owner-approved 2026-12-27):** Use one shared Windows-accessible SMB folder for incoming and outgoing `.eml` files. The final Windows path is `\\gdesign-pi\\email-import`; it maps only to `/srv/gdesign/data/email/import/` on the primary application SSD. The `import/` directory itself is the drop location—there is no additional `incoming/` subfolder. A dedicated authenticated owner-only Samba account provides read/write access to that share; the Zentrale service accesses `processing/` and `archive/` locally, and neither is exposed over SMB. The exact storage layout is `/srv/gdesign/data/email/{import,processing,archive/YYYY/MM}`; SQLite remains outside the share in application data. A background scanner polls every 10 seconds and applies D-79's three stable observations 5 seconds apart before reading a file. D-84's bounded retry/recovery policy applies (1, 5, and 15 minutes; then Manual review required). The full Windows/Samba/Pi, restart/crash-recovery, and backup/restore behavior still requires verification on the actual setup. See D-77 through D-99 and the remaining O-41 verification gate.
+
+## O-41 — EML intake verification plan
+
+O-41 is **Partly specified**. The approved operational design is captured in D-77 through D-99 and the master specification. Verification is divided into two distinct phases:
+
+### Phase 1 — prepare and test without the target Pi
+
+- Review a concrete test matrix for SMB path boundaries, stable-copy detection, scanner cadence, retry limits, idempotency, archive integrity, and backup/restore consistency.
+- Use synthetic EML fixtures and temporary directories to exercise parsing, scan/retry behavior, repeated scans, and error cases.
+- Add automated fault-injection and simulated process-restart tests at meaningful processing boundaries, including database-write/archive-move interruption.
+- Verify that a repeated scan or retry cannot create duplicate email records, archive objects, Project History entries, or associations.
+- Define the evidence to capture and list explicitly which claims cannot be established without the actual Windows/Samba/Pi/SSD environment.
+
+Phase 1 is preparation and software-level verification only. It does not prove Windows authentication, real SMB copy behavior, Linux filesystem permissions, Pi reboot recovery, or the actual backup destination.
+
+### Phase 2 — real environment acceptance
+
+On the actual supported Windows PC and Raspberry Pi/SSD setup, verify the UNC path and dedicated Samba account, guest denial, share and filesystem boundaries, slow/interrupted file copies, real 10-second scanner behavior and D-79 stability observations, service restart and Pi reboot recovery, D-84/D-99 retry exhaustion/manual retry, unchanged archive originals, duplicate prevention, and a complete backup/restore into an isolated location. Record the commands/actions, timestamps, expected versus actual results, and evidence for each check.
+
+### Exit gate
+
+Keep O-41 **Partly specified** until Phase 2 passes. Automated tests and simulated crashes from Phase 1 cannot replace actual Windows/Samba/Pi/SSD acceptance. Any failed, untested, or inconclusive check remains open; do not claim end-to-end verification or close O-41 prematurely. No implementation, hardware purchase, production import, or deployment is authorized by this verification plan.
