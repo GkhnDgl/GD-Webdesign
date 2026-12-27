@@ -204,6 +204,10 @@ Before production use with real customer data:
 - Define a recovery checklist for primary SSD failure, backup SSD failure, power loss, router failure, OS corruption, and accidental deletion.
 - If the backup SSD fails or becomes unavailable, display a prominent persistent warning and record the backup destination as unavailable. Do not report new backups as protected until a replacement drive has been configured, encrypted before use, and a complete successful backup run has been verified.
 - Treat all historical backups on a failed or unavailable backup SSD as unavailable until they have been recovered and verified from a usable copy. Do not imply that those restore points remain accessible.
+- **Primary SSD failure recovery:** Treat the configurator as unavailable and do not continue normal operation against a failed or unreliable primary drive. Replace the primary SSD and prepare a clean, supported system/application installation. Keep the failed drive unchanged and do not format or reuse it before any potentially useful data has been assessed.
+- Restore the latest successful, verified backup from the separate backup SSD, restoring the SQLite database and required media as one consistent recovery set. Do not mark the configurator operational merely because files were copied.
+- Before reopening access, verify database integrity, project/draft availability, media files and references, owner authentication, and the DE/EN desktop/mobile preview. Also verify that the backup destination is recognized and a new backup can complete successfully.
+- Record the incident, backup restore point, elapsed recovery time, verification results, and any data loss. The 8-hour RTO remains the recovery target and must be measured in restore exercises.
 - OS and application security updates on a defined maintenance cadence.
 - Restrict administrative access and remove unused services.
 - Use a reliable power supply and cooling; assess safe shutdown behavior and power-loss risk.
