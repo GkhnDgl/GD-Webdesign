@@ -154,6 +154,7 @@ The commercial package and the industry template are separate selections. Every 
 This is the agreed offer structure. It does not imply that Templates B and C have already been implemented; template delivery status remains governed by the roadmap.
 
 ### Agreed package prices and monthly content-care allowance
+This section is the canonical source for package prices, included capabilities, content-care allowances, and service boundaries. Public website copy, translations, roadmap, and configurator documentation must remain aligned with it.
 
 | Package | One-time setup fee | Monthly fee | Monthly content-care allowance |
 |---|---:|---:|---:|
