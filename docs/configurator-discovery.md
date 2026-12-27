@@ -184,6 +184,9 @@ A second external SSD is a possible later backup destination, not part of the cu
 - Do not treat the same SSD or the microSD card as an independent backup.
 - If the backup SSD fails or becomes unavailable, show a prominent persistent warning and mark the backup destination unavailable. New backups count as protected only after a replacement drive is configured, encrypted before use, and a complete successful backup run is verified.
 - Treat historical backups on the failed/unavailable SSD as unavailable until recovered and verified from a usable copy.
+- **Primary SSD failure:** Mark the configurator unavailable. Replace the primary SSD, prepare a clean supported system/application installation, and restore the latest successful verified backup from the separate backup SSD. Restore the database and required media as one consistent recovery set.
+- Preserve the failed primary SSD unchanged until potentially recoverable data has been assessed. Do not format or reuse it prematurely.
+- Before returning to service, verify database integrity, projects/drafts, media and references, owner login, DE/EN desktop/mobile preview, and a successful new backup run. Record the restore point, elapsed recovery time, verification evidence, and any data loss; validate against the 8-hour RTO target.
 
 ## 6. Proposed delivery sequence
 
