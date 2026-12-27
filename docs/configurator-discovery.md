@@ -166,8 +166,11 @@ A second external SSD is a possible later backup destination, not part of the cu
 
 - Initial backup destination: exclusively a second external SSD, physically separate from the primary application SSD.
 - No cloud/off-site backup is to be configured in the initial setup.
+- Encrypt backups before writing them to the second external SSD; destination-drive encryption alone is not sufficient.
+- Store the decryption key separately in a secure password manager or on a separate securely stored medium; never include it on the backup SSD or in the backup set.
+- Limit key access to the owner and document recovery so backups remain decryptable after primary-device failure.
 - Backups must be automated and encrypted before production use with real customer data.
-- Define schedule, retention, monitoring, encryption method, and separate key custody before implementation.
+- Define schedule, retention, and monitoring before implementation.
 - Test restoration, not merely backup creation; document and verify the restore procedure.
 - A second SSD at the same location does not protect against theft, fire, or other events affecting both devices. Reassess off-site backup separately before storing substantial or business-critical customer data.
 - Do not treat the same SSD or the microSD card as an independent backup.
