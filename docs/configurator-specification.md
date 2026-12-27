@@ -346,6 +346,7 @@ The specification is considered complete only when the completion gate in **Sect
 | D-28 | Product/template strategy | Agreed | Template and package selections independent; Template A first, B/C later; all three packages across all three industry templates. |
 | D-29 | Existing Template A contract | Agreed | Reuse existing `config.json`, JSON Schema, and runtime validation; do not create a parallel model. Inspect actual contract before final mapping. |
 | D-30 | Multi-project workspace | Agreed | Support an unrestricted number of independently editable website projects. Provide a central project overview and allow the owner to switch between and resume projects. Project lifecycle details remain open under O-02. |
+| D-31 | GDesign Zentrale product shell | Agreed | Design the application from the outset as an overarching private GDesign Zentrale with its own start/dashboard and navigation. The website configurator is the first module within it; retain its agreed functionality and evolve its architecture into the shared platform rather than restarting it. Other capabilities remain separate modules with clear boundaries and are not automatically part of the configurator MVP. |
 
 ### 15.2 Remaining specification work — ordered by dependency and risk
 
@@ -353,7 +354,7 @@ Priorities: **P0 = must resolve before implementation begins**; **P1 = must reso
 
 | Order | ID | Topic | Priority | Status | Required outcome |
 |---:|---|---|---|---|---|
-| 1 | O-01 | Product scope and MVP user journey | P0 | Partly specified | Final screen-by-screen workflow and navigation. Agreed: unrestricted multi-project workspace, central project overview, create/open/switch/resume projects. Project identity and lifecycle, duplicate, archive/delete, and undo details are resolved under O-02. |
+| 1 | O-01 | Product scope and MVP user journey | P0 | Partly specified | Final screen-by-screen workflow and navigation for the GDesign Zentrale shell and first configurator module. Agreed: the Zentrale has its own start/dashboard and navigation; the configurator is its first module; it supports an unrestricted multi-project workspace with a central project overview and create/open/switch/resume actions. Project identity and lifecycle, duplicate, archive/delete, and undo details are resolved under O-02. |
 | 2 | O-02 | Project identity and lifecycle | P0 | Open | Required project fields, unique identifiers, naming rules, statuses, lifecycle transitions, duplicate behavior, archive/delete and undo policy. |
 | 3 | O-03 | Template/package capability model | P0 | Partly specified | Define package capability matrix and how unavailable/incompatible fields behave across templates; all combinations must be representable. |
 | 4 | O-04 | Template A schema and field mapping | P0 | Verification | Inspect real schema/runtime contract; map every field, required/optional state, default, conditional dependency, and unsupported field. |
