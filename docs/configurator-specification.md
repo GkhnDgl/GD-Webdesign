@@ -378,6 +378,8 @@ The specification is considered complete only when the completion gate in **Sect
 
 | D-46 | Minimal initial customer/contact creation | Agreed | Allow a new customer/prospect project to be created with only the company/customer name (the required project display name). All other customer/contact fields, including contact person, email, phone, website/domain, industry, contact source, and internal notes, are optional at creation and can be added progressively as information becomes available. Do not block creation because research has identified a prospect but contact details are not yet known. The initial save completes only the data-entry checkpoint; it must not imply that first contact or any other external action has occurred. |
 
+| D-47 | Unified entry points for new customer projects | Agreed | Support both manual creation of a customer/prospect project and future creation/import from the separate lead-research module. Both entry paths must create the same project type, use the same required minimum data (customer/company display name), and enter the same standard guided customer workflow at the initial contact-capture phase. Additional customer/contact data can be completed progressively. Automated lead research and import are future Zentrale capabilities, not part of the configurator MVP; no outbound contact is authorized. |
+
 ### 15.2 Remaining specification work — ordered by dependency and risk
 
 Priorities: **P0 = must resolve before implementation begins**; **P1 = must resolve before feature implementation is considered complete / before production data**; **P2 = later MVP hardening or explicitly bounded follow-up**. The order below is the recommended discussion sequence, not a claim that every item blocks the first prototype.
