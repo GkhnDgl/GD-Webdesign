@@ -187,10 +187,11 @@ A full CRM, automated scraping, bulk messaging, customer pipeline dashboard, and
 
 The following work is intentionally outside the release gate:
 
-1. CRM and customer management: lead/customer records, pipeline, research notes, tasks, contracts, domains, website status, service requests, and activity history.
-2. Customer operations: post-contract onboarding channels and operational service tracking.
-3. Controlled project automation: customer repository and Netlify project generation, with explicit confirmation before consequential actions.
-4. Further dashboard roles, customer portal, advanced integrations, and automation.
+1. **Lead research module:** a distinct Zentrale module for structured discovery, research, qualification, and prioritization of prospective businesses. This is separate from the website configurator. Its automated scope, data sources, privacy controls, and sequencing require a later specification.
+2. CRM and customer management: lead/customer records, pipeline, research notes, tasks, contracts, domains, website status, service requests, and activity history.
+3. Customer operations: post-contract onboarding channels and operational service tracking.
+4. Controlled project automation: customer repository and Netlify project generation, with explicit confirmation before consequential actions.
+5. Further dashboard roles, customer portal, advanced integrations, and automation.
 
 Provider choices, data model details, effort, and sequencing for these items will be specified after the configurator and launch priorities are delivered. Do not start a parallel full CRM build that competes with the configurator.
 
@@ -229,6 +230,8 @@ PR #60 is the working documentation PR for completing the configurator specifica
 
 **Current phase:** specification in progress. Agreed baseline decisions are recorded; P0 and P1 details remain. Do not begin substantial implementation until the specification completion gate is met and the owner separately authorizes implementation.
 
-**O-01 decision recorded:** The owner approved an unrestricted multi-project workspace. The configurator will provide a central project overview and allow multiple independent website projects to coexist; the owner can create, open, switch between, and resume projects. Detailed identity and lifecycle rules (including duplication, archiving, deletion, and undo) remain under O-02.
+**O-01 decisions recorded:** The owner approved an overarching private **GDesign Zentrale** with its own start/dashboard and navigation. The website configurator is its first module; the existing configurator scope and agreed decisions are retained and architecturally placed inside the Zentrale rather than restarted. The configurator supports an unrestricted multi-project workspace with a central project overview and independent projects. Detailed project identity and lifecycle rules (including duplication, archiving, deletion, and undo) remain under O-02.
+
+Lead research is a separate future module of the Zentrale, not a feature embedded in the configurator. The current parallel work remains limited to internal/manual lead research and acquisition preparation. Automated lead research, CRM/customer management, and outreach workflows require later module-specific specifications and approvals. No automated or manual outbound contact is authorized by this decision.
 
 The next discussion item is **O-02 — Project identity and lifecycle**, followed by the Template A data contract. The Raspberry Pi Zero W feasibility work remains a later verification gate using synthetic data only. Pi 5 purchase and production setup require separate owner approval.
