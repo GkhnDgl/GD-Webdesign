@@ -191,7 +191,9 @@ Before production use with real customer data:
 - Keep the backup decryption key separately from the backup data, using a secure password manager or a separate securely stored medium. Never place the key on the backup SSD or inside the backup set.
 - Restrict access to the key to the owner and document a recovery method so backups remain decryptable if the primary device fails.
 - Create automated encrypted backups of the database and required private media on the second external SSD.
-- Define the backup schedule, retention policy, and monitoring/alerting before implementation.
+- Run an automated backup every 24 hours. Create an additional on-demand backup before important system, application, or data changes.
+- Retain 7 daily backups, 4 weekly backups, and 6 monthly backups; define the exact rotation and calendar-boundary behavior during implementation so retention is predictable and storage use is bounded.
+- Monitor backup completion and report failures visibly to the owner; do not silently treat a failed or incomplete backup as successful.
 - Document the restore procedure and complete a successful restore test to a separate location/device.
 - Define a recovery checklist for primary SSD failure, backup SSD failure, power loss, router failure, OS corruption, and accidental deletion.
 - OS and application security updates on a defined maintenance cadence.
