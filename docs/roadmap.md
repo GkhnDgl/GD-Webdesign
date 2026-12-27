@@ -38,7 +38,7 @@ Do not treat the Netlify deploy preview, green CI, merged PRs, or a successful G
 
 ### 3.1 Configurator and dashboard
 
-- The configurator is a private online application in its own private repository and separate Netlify project. It is not an `/admin` area of the public agency website.
+- The configurator is a private application in its own private repository, hosted long-term on the owner's Raspberry Pi 5 and accessible only from the home LAN or existing FRITZ!Box WireGuard VPN. It is not an `/admin` area of the public agency website and has no public internet exposure.
 - Authentication is required. The initial application is owner-only.
 - The architecture must be template-independent from the beginning, but the first complete implementation scope is Template A.
 - The configurator form must use the same data shape as the applicable template's `config.json` and reuse its schema/runtime validation rather than creating a parallel content model.
@@ -46,9 +46,9 @@ Do not treat the Netlify deploy preview, green CI, merged PRs, or a successful G
 - Saving a draft is not publishing and is not authorization to publish.
 - Keep package selection independent from industry/template selection. The selected template determines the content structure; the selected package determines commercial capabilities.
 - Supabase remains a candidate for database, authentication, and private storage, not a final provider decision. Evaluate provider plans, access controls, row-level security, backups, retention, and data-processing terms before implementation or production data use.
-- Privileged operations must run server-side, for example through Netlify Functions. Secrets must never be exposed in browser code or committed to Git.
+- The configurator's privileged operations run server-side on the Raspberry Pi. Secrets must never be exposed in browser code or committed to Git. Netlify remains the target for the public agency website and customer websites, not the configurator.
 - Delivery stages: (1) configurator form, validation, save/resume, and preview; (2) customer management/CRM; (3) controlled GitHub/Netlify project generation and further automation. Stages 2 and 3 follow the agency launch unless a later decision changes this sequence.
-- The discovery record and the Raspberry Pi Zero W test plan are maintained in [`docs/configurator-discovery.md`](./configurator-discovery.md). The home-hosted Pi option is not yet reconciled with the separate Netlify project specified in `docs/architecture.md`; resolve this explicitly before implementation.
+- The discovery record, Raspberry Pi Zero W test plan, and detailed Pi 5 hosting specification are maintained in [`docs/configurator-discovery.md`](./configurator-discovery.md) and [`docs/configurator-specification.md`](./configurator-specification.md).
 
 ### 3.2 Three master templates and industry coverage
 
@@ -204,7 +204,7 @@ Provider choices, data model details, effort, and sequencing for these items wil
 - Recalculate effort after R0 and after each phase. If capacity is insufficient, adjust optional scope or dates; do not remove quality gates or user acceptance to preserve a target date.
 - All implementation and documentation changes follow the pull-request workflow in `docs/WORKFLOW.md`, targeting `main`. Do not commit directly to `main` or merge without explicit user review and approval.
 - The selected Raspberry Pi 5 hardware setup is not ordered. The user explicitly withheld purchase approval; do not initiate an order or treat the shopping review as procurement authorization.
-- The home-hosted configurator option must be reconciled with the existing separate private Netlify project architecture before production implementation.
+- The configurator's long-term Pi 5 hosting decision is recorded; its detailed security, persistence, backup, and runtime choices must be completed before implementation.
 
 ## 9. Planning review and next checkpoint
 
@@ -213,6 +213,6 @@ This roadmap records the decisions agreed through 2026-12-26 and the initial con
 At the next checkpoint:
 - Review [`docs/configurator-discovery.md`](./configurator-discovery.md), including the hosting discrepancy and open decisions.
 - Confirm the Raspberry Pi Zero W test scope and required evidence.
-- Resolve hosting, backend, authentication, persistence, backup, and preview decisions.
+- Review the Pi 5 hosting specification and resolve the remaining backend, authentication, persistence, backup, and preview decisions.
 - Re-estimate R1–R6 based on the actual existing Template A implementation and chosen backend/hosting options.
 - Only then create focused implementation tasks for the configurator.

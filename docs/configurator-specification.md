@@ -1,0 +1,268 @@
+# Private Website Configurator — Functional and Technical Specification
+
+**Status:** Draft for user review; not implementation authorization.  
+**Updated:** 2026-12-27  
+**Hosting decision:** Raspberry Pi 5 as the long-term private application host.  
+**Related documents:** [Discovery and Pi test plan](./configurator-discovery.md), [Architecture](./architecture.md), [Roadmap](./roadmap.md)
+
+## 1. Purpose and boundaries
+
+Build one owner-operated configurator for preparing customer website configurations. It is an internal business tool, separate from the public agency website and separate from the later CRM/customer-operations dashboard.
+
+The first complete integration is Master Template A. Templates B and C must be added to the same application later. The configurator does not publish customer websites in the MVP.
+
+The configurator's long-term runtime host is the Raspberry Pi 5 (4 GB RAM) connected to the home network, preferably by Ethernet. Access is restricted to the owner's local network and the existing FRITZ!Box WireGuard VPN. It is not a public-facing service.
+
+The existing Raspberry Pi Zero W is the first prototype/test target only. It is not the intended production host and its performance must not be used to predict Pi 5 capacity.
+
+## 2. Hosting and system architecture
+
+### 2.1 Target deployment
+
+- Source code: a separate private GitHub repository for the configurator. Do not place application secrets or customer data in Git.
+- Runtime: Raspberry Pi 5, 4 GB RAM, Raspberry Pi OS or another supported minimal Linux distribution, subject to the compatibility test.
+- Network: Ethernet to the FRITZ!Box where practical. The owner accesses the application from the home LAN or through the existing WireGuard VPN.
+- Exposure: no public port forwarding, no public admin endpoint, no public DNS requirement, and no direct internet exposure of the application.
+- Application: browser-based UI plus a server-side application/API on the Pi. The server is the authority for authentication, authorization, validation, persistence, and preview access.
+- Storage: primary application data on the selected SSD after physical integration and sustained-operation checks. Do not treat the microSD card as the primary production data store.
+- Updates: deploy reviewed application releases from the private repository through a controlled update procedure. A Git push alone must not silently change a running production instance.
+- Public agency and customer websites remain separate deployments. They are not hosted by this Pi.
+
+The previous target of hosting the configurator in a separate Netlify project is superseded by this explicit user decision. Netlify remains relevant to the public agency website and customer websites, not as the configurator's runtime host.
+
+### 2.2 Network and security boundary
+
+- Permit access only from the trusted home LAN and the WireGuard VPN address/network range.
+- Enforce firewall rules on the Pi and router. Verify that no router port-forwarding rule exposes the configurator.
+- Require application authentication even when a request originates from the LAN or VPN.
+- Enforce authorization on every server-side read and write operation. The MVP has one owner account and no public registration.
+- Use secure, HttpOnly, SameSite session cookies; protect state-changing requests against CSRF; apply rate limits to sign-in; use a strong password and MFA if the selected authentication approach supports it.
+- Use HTTPS between browser and application where practical, including on the LAN/VPN. WireGuard encryption is an additional network boundary, not a substitute for application authentication.
+- Do not store credentials, session secrets, API keys, or private customer assets in frontend code, Git, or logs.
+- Keep the application unavailable by default if VPN/network access is unavailable; do not create an unauthenticated fallback.
+- Record security-relevant events (sign-in attempts, session changes, draft create/update/delete, backup and restore, configuration export) without logging passwords, tokens, or unnecessary personal data.
+
+### 2.3 Backend and persistence decision
+
+The hosting decision is made; the database technology is not yet selected.
+
+Before implementation, compare a lightweight local database (for example SQLite) with a managed database option and, only if justified, a self-hosted server database. Evaluate:
+- operational complexity and maintenance on a single Pi;
+- transactional integrity and recovery after power loss;
+- backup and restore simplicity;
+- access control and encryption options;
+- portability and future migration;
+- total recurring cost and dependency on external services.
+
+Do not add Supabase, containers, PostgreSQL, or other infrastructure by default. Choose the simplest option that meets the verified requirements. If SQLite is selected, keep database access server-side, use transactions, configure safe journaling, and back up using a consistent method.
+
+### 2.4 Availability and operational limitations
+
+This is an owner-operated home-hosted internal tool, not a high-availability service. It depends on home power, router, internet connectivity for remote VPN access, and the Pi itself. During outages, the configurator may be unavailable. Document a recovery procedure and avoid promising customer-facing uptime or using it as a public customer portal.
+
+## 3. User roles and workflow
+
+### MVP role
+
+- One owner account.
+- No customer login, public registration, staff roles, or external sharing.
+- All draft records are private to the owner.
+
+### Main journey
+
+1. Authenticate.
+2. Create a new website draft.
+3. Select an industry template (A initially; B and C added later).
+4. Select a commercial package independently (Starter, Business, Profi / Growth).
+5. Enter the business identity, contact, branding, SEO, localized copy, template-specific sections, media references, CTAs, and legal text.
+6. Receive inline validation feedback and a clear completion status.
+7. Save the draft; reopen and continue later.
+8. Preview the configuration in German and English, at desktop and mobile viewport sizes.
+9. Review and export the generated template configuration when needed for a later, separately approved customer project workflow.
+
+No publish, repository creation, Netlify deployment, domain/DNS change, customer email, invoicing, or payment action is included in the MVP.
+
+## 4. Template and package model
+
+- Template and package are independent dimensions.
+- The selected template determines the schema and content sections.
+- The selected package determines commercial capabilities and package-specific guidance; it must not fork the template or alter the underlying template schema without a documented template requirement.
+- All nine combinations (three packages × three industry templates) are intended to be available after Templates B and C are integrated.
+- Model package capability definitions centrally. Business inherits the meaningful Starter capabilities; Profi / Growth inherits the meaningful Business capabilities, subject to the agreed definitions in `docs/architecture.md`.
+- Do not fabricate unavailable template fields. A template-specific form is generated from an explicit field map and its validated schema.
+
+## 5. Template A field mapping
+
+Use the existing `templates/one-pager-boilerplate/config.json`, `config.schema.json`, and runtime behavior as the initial contract. The configurator must produce a valid configuration in that exact shape.
+
+| Configuration path | UI group | Expected controls / behavior |
+|---|---|---|
+| `business.name` | Business identity | Required text |
+| `business.legalName` | Business identity | Required text |
+| `business.legalForm` | Business identity | Required text/select after supported values are defined |
+| `business.phone` | Contact | Required phone; validate using template contract |
+| `business.email` | Contact | Required email |
+| `business.address.street` | Address | Required text |
+| `business.address.postalCode` | Address | Required text |
+| `business.address.locality` | Address | Required text |
+| `business.address.region` | Address | Optional text |
+| `business.address.country` | Address | Required text |
+| `branding.logo.image` | Branding | Optional asset reference; upload/storage mechanism remains to be selected |
+| `branding.logo.alt.de/en` | Branding | Required localized alt text when logo exists |
+| `branding.primaryColor` | Branding | Required six-digit HEX color |
+| `branding.primaryHoverColor` | Branding | Required six-digit HEX color |
+| `branding.primaryLightColor` | Branding | Required six-digit HEX color |
+| `branding.accentColor` | Branding | Required six-digit HEX color |
+| `seo.title.de/en` | SEO | Required localized text |
+| `seo.description.de/en` | SEO | Required localized text |
+| `content.hero.*` | Hero | Localized badge, title, subtitle; 1–4 metrics with localized value and label |
+| `content.services.*` | Services | Localized section copy; 1–12 services; optional localized highlights, up to 8 per language |
+| `content.process.*` | Process | Localized section copy; 1–8 steps |
+| `content.about.*` | About | Localized section copy; 1–6 features |
+| `content.gallery.*` | Gallery | Localized section copy; 1–12 items with asset, alt, title, description |
+| `content.contact.*` | Contact | Localized eyebrow, title, description |
+| `content.footer.tagline` | Footer | Localized tagline |
+| `ctas[]` | Calls to action | Up to 3; unique ID, allowlisted placement/style/type and localized label |
+| `legal.imprintDetails.de/en` | Legal | Required localized content; owner must review actual business details |
+| `legal.privacyDetails.de/en` | Legal | Required localized content; owner must review actual processing details |
+
+The exact nested object keys and allowed values must be taken from the checked-in JSON Schema. This table is a UI grouping and field map, not a replacement schema. Add automated contract tests that compare generated output with the schema and runtime validator.
+
+### Asset handling
+
+- Do not accept arbitrary filesystem paths or arbitrary remote URLs as trusted assets.
+- Decide whether uploads are stored under a controlled per-draft media directory on the Pi or are referenced from an approved asset library.
+- Validate file type by content where possible, enforce size limits, generate safe filenames, prevent path traversal, and keep uploads outside executable/public application directories.
+- Preview may access only the selected draft's authorized assets.
+- Do not upload real customer assets during the Zero W prototype.
+
+## 6. Localization and validation
+
+- Customer-facing content is stored in both German and English in the configuration.
+- General configurator UI, help text, errors, and accessibility labels use separate `locales/de.json` and `locales/en.json` files.
+- Keep locale key structures aligned and add automated tests for parity.
+- Validate on the client for usability and on the server as the trust boundary.
+- Use the existing JSON Schema as the authoritative structural contract; avoid maintaining an independent handwritten validation rule set.
+- Reuse the template's runtime validation where possible. If the current runtime validator and JSON Schema disagree, resolve the contract discrepancy in a separate reviewed change before relying on it.
+- Render text as text; never interpret customer content as HTML or executable code.
+- Provide field-level errors and a summary; preserve entered data after validation errors.
+- Validate email, phone, HEX colors, stable unique IDs, CTA allowlists, and asset references according to the schema and template runtime.
+
+## 7. Draft lifecycle and data protection
+
+Draft states:
+- `draft`: editable, not approved for export.
+- `ready_for_review`: required fields pass validation; owner review remains required.
+- `approved_for_export`: explicit owner action; still not published and not permission to deploy.
+
+The MVP must not imply that `approved_for_export` is customer approval or publication approval.
+
+Required behavior:
+- Create, list, open, edit, save, and delete drafts.
+- Show saved/unsaved state and last-saved timestamp.
+- Prevent accidental overwrites where two browser sessions edit the same draft (optimistic version check or equivalent).
+- Keep a minimal audit trail for material state changes.
+- Define retention and deletion before real customer data is entered.
+- Minimize personal data; store only information needed to prepare the website configuration.
+- Provide a documented export that contains only the selected draft's configuration and approved assets, not credentials or internal records.
+
+## 8. Preview isolation
+
+- Preview uses the same template contract and rendering behavior as the target template.
+- It must not publish files or make draft content publicly accessible.
+- Serve preview through an authenticated, short-lived, draft-scoped route or equivalent access-controlled mechanism.
+- Prevent indexing (for example, noindex headers/meta) and avoid public cache storage.
+- Validate preview inputs server-side before rendering.
+- Keep preview execution isolated from the configurator origin where practical; do not execute arbitrary customer-supplied scripts or HTML.
+- Support DE/EN and desktop/mobile viewport presets.
+- Clearly label the preview as an internal draft preview.
+
+## 9. Backups, recovery, and maintenance
+
+Before production use with real customer data:
+- Automated encrypted backups of the database and required private media.
+- At least one backup destination physically or administratively separate from the Pi's primary SSD. A second external SSD is a possible later option, not yet purchased.
+- A retention schedule and backup monitoring/alerting method.
+- A documented restore procedure and a successful restore test to a separate location/device.
+- A recovery checklist for SD/SSD failure, power loss, router failure, OS corruption, and accidental deletion.
+- OS and application security updates on a defined maintenance cadence.
+- Restrict administrative access and remove unused services.
+- Use a reliable power supply and cooling; assess safe shutdown behavior and power-loss risk.
+
+The same SSD, its partitions, or the Pi's microSD card do not count as an independent backup. No real customer data may be used until backup and restore acceptance criteria pass.
+
+## 10. Raspberry Pi Zero W prototype and Pi 5 acceptance
+
+### Zero W prototype scope
+
+Use synthetic data only. Verify:
+- clean OS setup and repeatable boot;
+- application starts and restarts reliably;
+- owner login and authorization;
+- create/edit/save/reopen a draft;
+- server-side schema validation and generated JSON;
+- DE/EN switching and basic preview;
+- access from LAN and, if feasible, WireGuard VPN;
+- no public port exposure;
+- memory, CPU, storage and response-time observations;
+- behavior after reboot and simulated network interruption.
+
+Record exact software versions, test steps, elapsed time, resource observations, failures, and screenshots/log excerpts with secrets removed. Mark unsupported or too-slow behavior honestly; the Zero W is only a feasibility gate.
+
+### Pi 5 target acceptance
+
+After the Zero W prototype and a later explicit hardware purchase approval:
+- verify Ethernet connectivity and VPN-only remote access;
+- verify SSD detection, filesystem, sustained reads/writes, temperature and power stability;
+- run the same functional suite on Pi 5;
+- test expected owner workflow responsiveness with representative synthetic drafts;
+- test service restart, OS reboot, backup, restore, and loss-of-network behavior;
+- verify firewall state and absence of public exposure;
+- record CPU/RAM/disk usage under representative use.
+
+No hardware order is authorized by this specification.
+
+## 11. Non-functional requirements
+
+- Mobile-first, accessible interface with keyboard operation and clear focus.
+- Responsive layout at 375/390 px mobile, tablet, and desktop breakpoints.
+- Avoid unnecessary dependencies; use the existing project stack where appropriate (semantic HTML, Tailwind CSS, vanilla JavaScript, JSON i18n), unless a server-side runtime is justified and explicitly documented.
+- Keep UI, template field maps, package capability definitions, persistence, and preview responsibilities separated.
+- Automated tests for schema contract, validation, draft lifecycle, authorization, localization parity, and preview access boundaries.
+- No secrets or real customer data in source control, fixtures, logs, or test output.
+
+## 12. Explicitly deferred
+
+- Customer portal, multi-user roles, staff access.
+- Full CRM, lead pipeline, acquisition automation, customer operations dashboard.
+- Automatic customer repository creation, Netlify project creation, domain/DNS changes, or publishing.
+- Public internet access to the configurator.
+- Billing, payments, accounting, or contract management.
+- AI-generated copy without owner review.
+- Real customer data before security, retention, backup, and restore acceptance.
+
+## 13. Open decisions before implementation
+
+- [ ] Select the server-side application runtime and service manager after the Zero W feasibility prototype.
+- [ ] Select the database/persistence technology using the criteria in section 2.3.
+- [ ] Select the authentication/session implementation and MFA approach.
+- [ ] Decide internal HTTPS/certificate handling for LAN and VPN clients.
+- [ ] Decide asset upload limits, storage layout, and file validation strategy.
+- [ ] Define draft retention/deletion policy.
+- [ ] Define backup destination, schedule, encryption key custody, retention, and monitoring.
+- [ ] Define Pi OS update and recovery/restore procedures.
+- [ ] Resolve any mismatch between Template A JSON Schema and its current runtime validator.
+- [ ] Complete exact package capability mapping for all three packages.
+- [ ] Confirm the private repository name and access model.
+
+## 14. Acceptance criteria for this specification
+
+- [ ] User approves the Pi 5 as the long-term private configurator host, reachable only over LAN/WireGuard.
+- [ ] User approves the Pi Zero W as the first prototype target only.
+- [ ] Template A fields are mapped to the existing configuration contract.
+- [ ] Template/package independence and the nine-combination target are explicit.
+- [ ] Authentication, authorization, network isolation, preview isolation, and data handling are specified.
+- [ ] Backup and restore gates are defined before real customer data use.
+- [ ] No publishing or production customer deployment is included in the MVP.
+- [ ] Hardware purchase remains blocked pending separate explicit approval.
+- [ ] Implementation begins only after the specification is reviewed and accepted.
