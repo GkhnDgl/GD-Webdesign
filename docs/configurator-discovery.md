@@ -71,6 +71,7 @@ The exact field inventory, conditional fields, required/optional rules, and pack
 - Owner-only sign-in for the first version.
 - Authorization enforced on every private data operation, not only in the UI.
 - Secure server-side sessions, secure HttpOnly/SameSite cookies, CSRF protection, and sign-in rate limiting in every phase.
+- Expire sessions after 30 minutes of inactivity and enforce a 12-hour absolute maximum lifetime, regardless of activity. After expiry, require password sign-in and, in the production/TOTP phase, a valid TOTP code.
 - During development and testing, TOTP is disabled and the owner signs in with username/password only; keep access restricted to the trusted LAN/WireGuard VPN and do not use real customer data.
 - Before productive operation or entry of real customer data (whichever comes first), require TOTP for every login and disable password-only access. Enroll via QR code and activate only after a valid first code; support Google Authenticator, Microsoft Authenticator, and Aegis. Generate one-time recovery codes and document secure owner-controlled storage and recovery.
 - Initial password minimum: 4 characters, as explicitly accepted by the owner. No mandatory character-class composition or periodic password changes without a security reason; reject commonly used or known-compromised passwords. Store only Argon2id hashes with unique salts; never store or log plaintext passwords.
