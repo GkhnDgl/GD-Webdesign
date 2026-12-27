@@ -129,11 +129,14 @@ The exact nested object keys and allowed values must be taken from the checked-i
 
 - Uploads are stored locally on the Pi in a controlled, project-scoped media area. SQLite stores file references and metadata only.
 - The initial accepted formats are JPEG, PNG, and WebP. SVG is excluded from the MVP to avoid active-content risks.
+- MVP upload limits: **20 MB per file**, **8,000 px maximum width**, **8,000 px maximum height**, **100 media files per project**, and **250 MB total media storage per project**. Enforce limits server-side and reject files that exceed any individual or project quota.
 - Do not accept arbitrary filesystem paths or arbitrary remote URLs as trusted assets.
-- Validate actual file content (not only the supplied extension or MIME type), enforce configurable size limits, generate safe filenames, prevent path traversal, and keep uploads outside executable application directories.
+- Validate actual file content (not only the supplied extension or MIME type), safely decode images, enforce file-size and dimension limits, generate safe uniform filenames, prevent path traversal, and keep uploads outside executable application directories.
+- Keep the original uploaded files in private local storage. Generate optimized website-ready image variants for preview/export; strip EXIF metadata, especially GPS/location data, from the generated website variants. Do not expose the private originals in exports.
+- Validate every referenced asset before export. Export only assets referenced by the selected draft and explicitly approved for export; omit unused project media.
 - Preview may access only the selected draft's authorized assets.
 - Do not upload real customer assets during the Zero W prototype.
-- Define image dimension limits, per-file and per-project size limits, storage quotas, and cleanup behavior before implementation.
+- Verify the limits, image processing, storage behavior, and performance on the Zero W prototype; repeat relevant compatibility/performance checks on the Pi 5 before production use.
 
 ## 6. Localization and validation
 
