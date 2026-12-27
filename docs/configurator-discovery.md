@@ -187,6 +187,7 @@ A second external SSD is a possible later backup destination, not part of the cu
 - **Primary SSD failure:** Mark the configurator unavailable. Replace the primary SSD, prepare a clean supported system/application installation, and restore the latest successful verified backup from the separate backup SSD. Restore the database and required media as one consistent recovery set.
 - Preserve the failed primary SSD unchanged until potentially recoverable data has been assessed. Do not format or reuse it prematurely.
 - Before returning to service, verify database integrity, projects/drafts, media and references, owner login, DE/EN desktop/mobile preview, and a successful new backup run. Record the restore point, elapsed recovery time, verification evidence, and any data loss; validate against the 8-hour RTO target.
+- **Both primary and backup SSD unavailable:** Treat this as a potential complete data-loss incident. Preserve both drives; do not format, initialize, or reuse them. Assess recoverability (including specialist recovery where justified) and search for another independently verified copy. Restore only from data that has been recovered and verified. Never present an empty rebuild as successful recovery. If no usable data can be recovered, document the permanent-loss risk and obtain the owner's separate decision before a clean rebuild; RPO/RTO targets are not assumed achievable.
 
 ## 6. Proposed delivery sequence
 
