@@ -229,4 +229,6 @@ PR #60 is the working documentation PR for completing the configurator specifica
 
 **Current phase:** specification in progress. Agreed baseline decisions are recorded; P0 and P1 details remain. Do not begin substantial implementation until the specification completion gate is met and the owner separately authorizes implementation.
 
-The immediate next discussion item is **O-01 — Product scope and MVP user journey**, followed by project lifecycle and the Template A data contract. The Raspberry Pi Zero W feasibility work remains a later verification gate using synthetic data only. Pi 5 purchase and production setup require separate owner approval.
+**O-01 decision recorded:** The owner approved an unrestricted multi-project workspace. The configurator will provide a central project overview and allow multiple independent website projects to coexist; the owner can create, open, switch between, and resume projects. Detailed identity and lifecycle rules (including duplication, archiving, deletion, and undo) remain under O-02.
+
+The next discussion item is **O-02 — Project identity and lifecycle**, followed by the Template A data contract. The Raspberry Pi Zero W feasibility work remains a later verification gate using synthetic data only. Pi 5 purchase and production setup require separate owner approval.
